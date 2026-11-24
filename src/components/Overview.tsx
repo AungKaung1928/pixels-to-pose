@@ -31,7 +31,6 @@ const VALUE: Record<ChapterId, string> = {
 const TEXT = {
   en: {
     intro: 'Course 1, Pixels to Pose: seven steps from camera pixels to a scored pose. Each card shows one number, measured except the pixel size (chapter 1, a formula); open a chapter to change the setting behind it.',
-    next: 'Next course, planned: LiDAR point clouds from a public recording. No lessons yet.',
     note: {
       camera: `table width one pixel covers at ${DEFAULT.d} m, ${DEFAULT.res} px (pinhole formula)`,
       detect: 'median error: best uncalibrated classical baseline → learned',
@@ -44,7 +43,6 @@ const TEXT = {
   },
   ja: {
     intro: 'コース 1「Pixels to Pose」: カメラの画素から評価済みの姿勢までの 7 ステップ。各カードは数値を 1 つ示します (第 1 章の画素サイズは式から計算、他は計測値)。章を開くと、その数値の設定を変えられます。',
-    next: '次のコース（計画中）: 公開データの LiDAR 点群。レッスンはまだありません。',
     note: {
       camera: `${DEFAULT.d} m、${DEFAULT.res} px で 1 画素が覆うテーブルの幅 (ピンホールの式)`,
       detect: '誤差の中央値: 補正なしの最良の古典的ベースライン → 学習',
@@ -64,7 +62,6 @@ export function Overview({ title, labels }: { title: string; labels: Record<Chap
     <section className="overview" id="overview">
       <h1>{title}</h1>
       <p>{t.intro}</p>
-      <p>{t.next}</p>
       <ol className="ov-grid">
         {CHAPTER_IDS.map((id, i) => (
           <li key={id}>
