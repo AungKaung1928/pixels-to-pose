@@ -1,8 +1,8 @@
-# Pixels to Pose
+# Robot Perception
 
 **Live: https://pixels-to-pose.vercel.app** · English / 日本語
 
-How a robot turns camera pixels into a scored pose, in seven chapters where every number is measured. For example, a 27k-parameter soft-argmax head finds the cube to 0.59 mm median error.
+Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in seven chapters where every number is measured. For example, a 27k-parameter soft-argmax head finds the cube to 0.59 mm median error.
 
 <img src="docs/media/demo.gif" width="720" alt="The overview film strip, then each of the seven chapters in turn, with its stage lit in the pipeline strip">
 

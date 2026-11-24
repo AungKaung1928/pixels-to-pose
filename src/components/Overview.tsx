@@ -30,7 +30,7 @@ const VALUE: Record<ChapterId, string> = {
 
 const TEXT = {
   en: {
-    intro: 'Seven steps from camera pixels to a scored pose. Each card shows one measured number; open a chapter to change the setting behind it.',
+    intro: 'Course 1, Pixels to Pose: seven steps from camera pixels to a scored pose. Each card shows one measured number; open a chapter to change the setting behind it.',
     note: {
       camera: `table width one pixel covers at ${DEFAULT.d} m, ${DEFAULT.res} px`,
       detect: 'median error: best classical → learned',
@@ -42,7 +42,7 @@ const TEXT = {
     },
   },
   ja: {
-    intro: 'カメラの画素から評価済みの姿勢までの 7 ステップ。各カードは計測した数値を 1 つ示します。章を開くと、その数値の設定を変えられます。',
+    intro: 'コース 1「Pixels to Pose」: カメラの画素から評価済みの姿勢までの 7 ステップ。各カードは計測した数値を 1 つ示します。章を開くと、その数値の設定を変えられます。',
     note: {
       camera: `${DEFAULT.d} m、${DEFAULT.res} px で 1 画素が覆うテーブルの幅`,
       detect: '誤差の中央値: 最良の古典的手法 → 学習',

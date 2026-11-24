@@ -85,7 +85,7 @@ export default function App() {
     <LangContext.Provider value={lang}>
       <div className="page">
         <header className="top">
-          <p className="brand">Pixels to Pose</p>
+          <p className="brand">Robot Perception</p>
           <span className="frame-count num" aria-hidden="true">
             {open ? String(CHAPTER_IDS.indexOf(open) + 1).padStart(2, '0') : '--'} / {String(CHAPTER_IDS.length).padStart(2, '0')}
           </span>
