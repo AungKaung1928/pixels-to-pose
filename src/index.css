@@ -236,7 +236,9 @@ main {
 }
 
 @media (max-width: 600px) {
+  /* At 320 px name + counter + both language buttons are wider than the strip: the buttons take a second row. */
   .top {
+    flex-wrap: wrap;
     gap: 10px;
     padding-inline: 12px;
   }
