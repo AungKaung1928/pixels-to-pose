@@ -17,7 +17,7 @@ const T = {
     table: 'All variants',
     cols: ['Variant', 'mAP@[.5:.95]', 'ms, 1 thread', 'ms, 4 threads', 'MB'],
     caveat:
-      'Simulated cluttered table, 2000 validation images, 8992 objects. Model time only, batch 1, one idle x86 CPU; decoding adds 0.18 ms. Not measured on a Jetson or any accelerator. The classical time comes from another session: timed together in one Python process, classical took 1.80 ms, INT8 1.56 ms as a model and 1.94 ms end to end, so in Python INT8 wins as a model but not end to end. With the same INT8 graph and the decode written in C++, INT8 end to end was under the classical pipeline in all six timing runs, by 0.5–7.8 %.',
+      'Simulated cluttered table, 2000 validation images, 8992 objects; one training seed (0), validation images rendered from a separate seed. Model time only, batch 1, one idle x86 CPU; decoding adds 0.18 ms. Not measured on a Jetson or any accelerator. The classical time comes from another session: timed together in one Python process, classical took 1.80 ms, INT8 1.56 ms as a model and 1.94 ms end to end, so in Python INT8 wins as a model but not end to end. With the same INT8 graph and the decode written in C++, INT8 end to end was under the classical pipeline in all six timing runs, by 0.5–7.8 %.',
   },
   ja: {
     eyebrow: 'エッジへの展開',
@@ -33,7 +33,7 @@ const T = {
     table: 'すべての構成',
     cols: ['構成', 'mAP@[.5:.95]', 'ms (1 スレッド)', 'ms (4 スレッド)', 'MB'],
     caveat:
-      'シミュレーションの散らかったテーブル、検証画像 2000 枚、物体 8992 個。モデル時間のみ、バッチ 1、アイドル状態の x86 CPU 1 台。デコードに 0.18 ms 加わります。Jetson やアクセラレータでは計測していません。古典的手法の時間は別のセッションで計測したものです。1 つの Python プロセスで同時に計測すると、古典的手法 1.80 ms、INT8 はモデルのみで 1.56 ms、end-to-end で 1.94 ms でした。Python では INT8 はモデル単体では速いものの、end-to-end では古典的手法より遅くなります。同じ INT8 グラフでデコードを C++ で書くと、6 回の計測すべてで INT8 の end-to-end は古典的手法より速く、差は 0.5–7.8 % でした。',
+      'シミュレーションの散らかったテーブル、検証画像 2000 枚、物体 8992 個。学習シードは 1 つ (0)、検証画像は別のシードで生成しています。モデル時間のみ、バッチ 1、アイドル状態の x86 CPU 1 台。デコードに 0.18 ms 加わります。Jetson やアクセラレータでは計測していません。古典的手法の時間は別のセッションで計測したものです。1 つの Python プロセスで同時に計測すると、古典的手法 1.80 ms、INT8 はモデルのみで 1.56 ms、end-to-end で 1.94 ms でした。Python では INT8 はモデル単体では速いものの、end-to-end では古典的手法より遅くなります。同じ INT8 グラフでデコードを C++ で書くと、6 回の計測すべてで INT8 の end-to-end は古典的手法より速く、差は 0.5–7.8 % でした。',
   },
 }
 

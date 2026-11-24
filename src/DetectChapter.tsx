@@ -20,7 +20,7 @@ const T = {
     yes: 'yes',
     no: 'no',
     note: 'The red-hue rule looks accurate on the images where it works (3.48 mm) but only finds the cube in 10.9 % of them: a wrong assumption fails silently. Half the CNN’s apparent lead over OpenCV was a calibration offset that one fitted number removes.',
-    source: 'mujoco-cube-pose-cnn README, Results (hard regime, 2000 validation images, CPU)',
+    source: 'mujoco-cube-pose-cnn README, Results (hard regime, 2000 validation images, CPU; CNN rows: one training seed, 0)',
     steps: [
       'Set the position error your robot can accept.',
       'The cheapest method that meets it, by time per image.',
@@ -43,7 +43,7 @@ const T = {
     yes: '合格',
     no: '不合格',
     note: '赤色相のルールは、うまくいった画像では正確に見えます (3.48 mm) が、キューブを見つけられるのは 10.9 % の画像だけです。誤った仮定は気づかれずに失敗します。OpenCV に対する CNN の見かけの優位の半分は、フィットした数値 1 つで消えるキャリブレーションのずれでした。',
-    source: 'mujoco-cube-pose-cnn README の結果 (hard 条件、検証画像 2000 枚、CPU)',
+    source: 'mujoco-cube-pose-cnn README の結果 (hard 条件、検証画像 2000 枚、CPU、CNN は学習シード 1 つ: 0)',
     steps: [
       'ロボットが許容できる位置誤差を設定します。',
       '条件を満たす手法のうち、画像 1 枚の時間が最も短いもの。',

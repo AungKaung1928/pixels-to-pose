@@ -18,7 +18,7 @@ const T = {
     sim: 'renders',
     real: 'photos',
     map: 'mAP@[.5:.95]',
-    note: 'Randomisation is what makes the sim model robust inside the sim (0.18 → 0.91 on randomised renders). On photos both models are near zero at every threshold, and the randomised model finds only 9 % of objects at IoU 0.5 even when the class is ignored. Textured objects, a frozen pretrained backbone and distractors are coded as next tests; none is measured yet.',
+    note: 'Randomisation is what makes the sim model robust inside the sim (0.18 → 0.91 on randomised renders). On photos both models are near zero at every threshold, and the randomised model finds only 9 % of objects at IoU 0.5 even when the class is ignored. Textured objects, a frozen pretrained backbone and distractors are coded as next tests; none is measured yet. Both detectors come from one training seed (0); the photos are a public dataset, not taken on a robot.',
     source: 'mujoco-clutter-detect docs/RESULTS.md Step 7 and runs/ap_by_iou.json',
   },
   ja: {
@@ -35,7 +35,7 @@ const T = {
     sim: 'レンダリング',
     real: '写真',
     map: 'mAP@[.5:.95]',
-    note: 'ランダム化はシミュレーションの中では効きます (ランダム化したレンダリングで 0.18 → 0.91)。写真ではどちらのモデルもすべてのしきい値でほぼ 0 で、ランダム化したモデルでもクラスを無視した IoU 0.5 の再現率は 9 % です。テクスチャ付きの物体、事前学習済みバックボーンの固定、ディストラクタは次の検証として実装済みですが、まだ計測していません。',
+    note: 'ランダム化はシミュレーションの中では効きます (ランダム化したレンダリングで 0.18 → 0.91)。写真ではどちらのモデルもすべてのしきい値でほぼ 0 で、ランダム化したモデルでもクラスを無視した IoU 0.5 の再現率は 9 % です。テクスチャ付きの物体、事前学習済みバックボーンの固定、ディストラクタは次の検証として実装済みですが、まだ計測していません。どちらの検出器も学習シードは 1 つ (0) です。写真は公開データセットで、ロボットで撮影したものではありません。',
     source: 'mujoco-clutter-detect docs/RESULTS.md Step 7 と runs/ap_by_iou.json',
   },
 }

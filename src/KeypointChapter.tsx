@@ -26,7 +26,7 @@ const T = {
     cols: ['Head', 'Parameters', 'Error, median', 'Error, p95', 'Time per image'],
     heads: { flatten: 'Flatten the feature maps, then dense layers', softargmax: 'Spatial soft-argmax' },
     tableNote:
-      'Same backbone and data; the soft-argmax head is 5× smaller, 2.6× faster and more accurate. Simulated overhead camera, 2000 validation images, PyTorch on CPU.',
+      'Same backbone and data; the soft-argmax head is 5× smaller, 2.6× faster and more accurate. Simulated overhead camera, 2000 validation images, PyTorch on CPU, model time for one image. One training seed (0); the validation images are rendered from a separate seed.',
     source1: 'mujoco-cube-pose-cnn docs/RESULTS.md, What the numbers actually say, point 5',
     source2: 'Levine et al. 2016, spatial softmax (arXiv 1504.00702)',
   },
@@ -47,7 +47,7 @@ const T = {
     cols: ['ヘッド', 'パラメータ数', '誤差 (中央値)', '誤差 (p95)', '画像 1 枚の時間'],
     heads: { flatten: '特徴マップを平坦化して全結合層', softargmax: '空間 soft-argmax' },
     tableNote:
-      'バックボーンとデータは同じです。soft-argmax ヘッドは 5 分の 1 の大きさで 2.6 倍速く、より正確です。シミュレーションの真上カメラ、検証画像 2000 枚、CPU 上の PyTorch。',
+      'バックボーンとデータは同じです。soft-argmax ヘッドは 5 分の 1 の大きさで 2.6 倍速く、より正確です。シミュレーションの真上カメラ、検証画像 2000 枚、CPU 上の PyTorch、画像 1 枚のモデル時間。学習シードは 1 つ (0)、検証画像は別のシードで生成しています。',
     source1: 'mujoco-cube-pose-cnn docs/RESULTS.md の What the numbers actually say、5',
     source2: 'Levine et al. 2016、spatial softmax (arXiv 1504.00702)',
   },
