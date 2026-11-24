@@ -253,6 +253,11 @@ main {
   white-space: nowrap;
 }
 
+/* --focus is the film colour in light mode: on the strip the ring must be the light print colour. */
+.top :focus-visible {
+  outline-color: var(--on-film);
+}
+
 .top .lang button {
   border-color: var(--on-film-2);
   background: transparent;
