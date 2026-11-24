@@ -5,7 +5,7 @@ describe('classical or learned (mujoco-cube-pose-cnn README)', () => {
   it('the fixed-hue rule never passes: it finds the cube in 10.9 % of images', () => {
     expect(passing(100, 'median').map((m) => m.id)).not.toContain('hue')
   })
-  it('if 2 mm median is good enough, one calibrated scalar wins (0.06 ms vs 0.12 ms)', () => {
+  it('if 2 mm median is good enough, one scalar fitted on training data wins (0.06 ms vs 0.12 ms)', () => {
     expect(cheapest(2, 'median')?.id).toBe('calib')
   })
   it('the README says the speed gap shrinks from 11x to 3.8x with ONNX Runtime', () => {
