@@ -22,7 +22,7 @@ export const rows: Row[] = [
 ]
 
 export const source = {
-  label: 'mujoco-clutter-detect README, results table',
+  label: 'mujoco-clutter-detect README, results table; docs/RESULTS.md, one-process and C++ timing',
   ref: 'https://github.com/AungKaung1928/mujoco-clutter-detect',
 }
 
