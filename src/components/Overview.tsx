@@ -24,7 +24,7 @@ const VALUE: Record<ChapterId, string> = {
   keypoints: `${HEADS[0].median.toFixed(2)} → ${HEADS[1].median.toFixed(2)} mm`,
   map: `${shift7.ap50.toFixed(2)} / ${shift7.map.toFixed(2)}`,
   peaks: `${DECODE_MS} ms`,
-  real: `${realGap.hard.simMap.toFixed(2)} → ${realGap.hard.realMap.toFixed(2)}`,
+  real: `${realGap.hard.simMap.toFixed(2)} → ${realGap.hard.realMap.toFixed(3)}`,
   int8: `${speedup(row('fp32'), row('int8-static')).toFixed(1)}×`,
 }
 
