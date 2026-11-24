@@ -35,7 +35,7 @@ const T = {
       'Both measured methods land below one pixel.',
     ],
     note: 'Floor = pixel size / √(pixels covered). It bounds quantisation only; lighting, blur and the method add their own error.',
-    source: 'mujoco-cube-pose-cnn README (task definition and results) and scene.xml camera `top`',
+    source: 'mujoco-cube-pose-cnn docs/RESULTS.md (task definition, results) and scene.xml camera `top`',
   },
   ja: {
     eyebrow: 'カメラモデル',
@@ -60,7 +60,7 @@ const T = {
       '計測した 2 つの手法はどちらも 1 ピクセルより小さい誤差です。',
     ],
     note: '下限 = ピクセルの大きさ / √(覆うピクセル数)。量子化だけの下限で、照明、ぼけ、手法そのものの誤差は別に加わります。',
-    source: 'mujoco-cube-pose-cnn README (タスク定義と結果)、scene.xml のカメラ `top`',
+    source: 'mujoco-cube-pose-cnn docs/RESULTS.md (タスク定義と結果)、scene.xml のカメラ `top`',
   },
 }
 

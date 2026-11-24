@@ -1,6 +1,6 @@
 // AP per IoU threshold (0.50 ... 0.95), mean over classes, from mujoco-clutter-detect
 // runs/ap_by_iou.json (commit ef6e55c): the two scratch detectors scored on hard/val renders
-// (2,000 images) and on 50 real HOPE photos (eval_real_hope.py, README Step 7).
+// (2,000 images) and on 50 real HOPE photos (eval_real_hope.py, docs/RESULTS.md Step 7).
 export type Curve = { sim: number[]; real: number[]; simMap: number; realMap: number }
 
 export const realGap: Record<'easy' | 'hard', Curve> = {

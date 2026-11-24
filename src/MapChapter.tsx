@@ -20,7 +20,7 @@ const T = {
     table: 'Measured on the real evaluation code: every box shifted by d px',
     cols: ['Shift', 'IoU for a 28 px box', 'mAP@[.5:.95]', 'AP50'],
     note: 'At 4 px AP50 is still 1.0 while mAP has lost more than half. The measured mAP falls faster than the 28 px box suggests, partly because smaller objects lose more IoU for the same shift.',
-    source: 'mujoco-clutter-detect README, metric checks (controlled degradation)',
+    source: 'mujoco-clutter-detect docs/RESULTS.md, Step 2a, the AP metric (controlled degradation)',
   },
   ja: {
     eyebrow: '検出器の採点',
@@ -36,7 +36,7 @@ const T = {
     table: '実際の評価コードでの計測: すべてのボックスを d px ずらした場合',
     cols: ['ずれ', '28 px ボックスの IoU', 'mAP@[.5:.95]', 'AP50'],
     note: '4 px では AP50 はまだ 1.0 ですが、mAP は半分以上を失っています。計測した mAP が 28 px ボックスの計算より速く落ちる理由の一つは、小さい物体ほど同じずれで IoU を多く失うことです。',
-    source: 'mujoco-clutter-detect README、メトリクスの検証 (制御した劣化)',
+    source: 'mujoco-clutter-detect docs/RESULTS.md の Step 2a、AP 指標の検証 (制御した劣化)',
   },
 }
 

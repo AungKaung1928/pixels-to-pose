@@ -1,5 +1,5 @@
 // IoU of a w x h box and the same box shifted d px along x: (w - d) / (w + d) for 0 <= d < w
-// (mujoco-clutter-detect README, metric checks). COCO AP@[.5:.95] averages AP over the IoU
+// (mujoco-clutter-detect docs/RESULTS.md, Step 2a). COCO AP@[.5:.95] averages AP over the IoU
 // thresholds 0.50, 0.55, ..., 0.95.
 
 export function iouShift(w: number, d: number): number {
@@ -13,7 +13,7 @@ export function passedThresholds(iou: number): number[] {
   return THRESHOLDS.filter((t) => iou >= t - 1e-9)
 }
 
-/** Measured on the real detector pipeline, every box shifted by d px (README table). */
+/** Measured on the real detector pipeline, every box shifted by d px (docs/RESULTS.md table). */
 export const measured = [
   { d: 0, map: 1.0, ap50: 1.0 },
   { d: 2, map: 0.7309, ap50: 1.0 },
