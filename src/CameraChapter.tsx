@@ -25,7 +25,7 @@ const T = {
     floor: 'Averaged quantisation floor',
     px: 'pixels',
     results: (calib: string, cnn: string) =>
-      `Measured at the default setting: OpenCV with one calibrated scalar ${calib}, a 27k-parameter CNN ${cnn} median position error.`,
+      `Measured at the default setting: OpenCV with one scalar fitted on training data ${calib}, a 27k-parameter CNN ${cnn} median position error.`,
     belowPixel: 'Both are below one pixel.',
     reset: 'Back to the measured setting',
     steps: [
@@ -50,7 +50,7 @@ const T = {
     floor: '平均化した量子化の下限',
     px: 'ピクセル',
     results: (calib: string, cnn: string) =>
-      `既定の設定での計測値: キャリブレーションしたスカラー 1 つを加えた OpenCV で ${calib}、27k パラメータの CNN で ${cnn} (位置誤差の中央値)。`,
+      `既定の設定での計測値: 訓練データで合わせたスカラー 1 つを加えた OpenCV で ${calib}、27k パラメータの CNN で ${cnn} (位置誤差の中央値)。`,
     belowPixel: 'どちらも 1 ピクセル未満です。',
     reset: '計測した設定に戻す',
     steps: [

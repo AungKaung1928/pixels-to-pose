@@ -1,15 +1,15 @@
 # Robot Perception
 
-**Live: https://pixels-to-pose.vercel.app** · English / 日本語
+**Live: https://pixels-to-pose.vercel.app** · English / 日本語 (Burmese pending)
 
-Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in seven chapters where every number is measured. For example, a 27k-parameter soft-argmax head finds the cube to 0.59 mm median error.
+Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in seven chapters where every number except the chapter 1 pixel size (a formula) is measured. For example, a 27k-parameter soft-argmax head finds the cube to 0.59 mm median error.
 
 <img src="docs/media/demo.gif" width="720" alt="The overview film strip, then each of the seven chapters in turn, with its stage lit in the pipeline strip">
 
-| Chapter | Measured number on its card |
+| Chapter | Number on its card |
 |---|---|
-| 1. How big is one pixel? | 2.72 mm/px: table width one pixel covers at 0.42 m, 128 px |
-| 2. Classical or learned? | 3.41 → 0.59 mm median error, best classical → learned |
+| 1. How big is one pixel? | 2.72 mm/px: table width one pixel covers at 0.42 m, 128 px (computed from the pinhole formula, not measured) |
+| 2. Classical or learned? | 3.41 → 0.59 mm median error, best uncalibrated classical baseline → learned (OpenCV with one scalar fitted on training data: 1.91 mm, same validation split) |
 | 3. Ask for a coordinate | 0.75 → 0.59 mm median error, flatten head → soft-argmax |
 | 4. What mAP sees | 0.69 / 0.14 AP50 / mAP for a 7 px box shift |
 | 5. Max-pool is the NMS | 0.18 ms to decode peaks with a max-pool |
