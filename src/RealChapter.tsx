@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { realGap } from './content/real'
+import { useAutoplay } from './lib/autoplay'
 import { THRESHOLDS } from './lib/iou'
 import { useLang } from './i18n'
 
@@ -43,6 +44,8 @@ const T = {
 export function RealChapter() {
   const t = T[useLang()]
   const [i, setI] = useState(0)
+  // Sweeps the IoU threshold 0.50 -> 0.95 once on its own (lib/autoplay.ts) so the sim/real gap is seen moving.
+  useAutoplay(i, setI, THRESHOLDS.length - 1, 900, 1200)
   const thr = THRESHOLDS[i].toFixed(2)
   return (
     <>
