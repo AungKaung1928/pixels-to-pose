@@ -40,14 +40,15 @@ const CHROME = findChrome()
 const chromePath = (p) =>
   CHROME.endsWith('.exe') ? spawnSync('wslpath', ['-w', p], { encoding: 'utf8' }).stdout.trim() : p
 
-function load(path, { lang = 'en', shot } = {}) {
+function load(path, { lang = 'en', shot, budget = 4000, reduce = false } = {}) {
   const args = [
     '--headless=new',
     '--disable-gpu',
     '--no-first-run',
     `--lang=${lang}`, // Windows and macOS Chrome
     `--accept-lang=${lang}`, // Linux Chrome ignores --lang; this sets navigator.languages
-    '--virtual-time-budget=4000',
+    `--virtual-time-budget=${budget}`,
+    ...(reduce ? ['--force-prefers-reduced-motion'] : []),
     '--enable-logging=stderr',
     '--window-size=1280,1600',
   ]
@@ -181,9 +182,15 @@ try {
     if (!/<(table|svg|input)/.test(e)) bad.push('no table, figure or control')
     const marks = (e.match(/class="mark"/g) ?? []).length
     if (marks !== (ch.marks ?? 0)) bad.push(`${marks} measured ticks on sliders, expected ${ch.marks ?? 0}`)
-    // Steps: the first step is open, its counter reads 1 / n, exactly one part is lit.
+    // Steps: exactly one part is lit; they play on their own (step 2 within 1 s, no click); reduced motion keeps step 1.
     const lits = (e.match(/data-lit="true"/g) ?? []).length
-    if (ch.steps && !new RegExp(`class="steps-count">Step 1 / ${ch.steps}<`).test(e)) bad.push(`no "Step 1 / ${ch.steps}" counter`)
+    const stepOf = (dom) => mainOf(dom).match(/class="steps-count">Step (\d+) \/ (\d+)</)
+    if (ch.steps) {
+      const still = stepOf(load(hash, { reduce: true }).dom)
+      const early = stepOf(load(hash, { budget: 1000 }).dom)
+      if (still?.[1] !== '1' || still?.[2] !== String(ch.steps)) bad.push(`reduced motion: counter ${still?.[0] ?? 'missing'}, expected Step 1 / ${ch.steps}`)
+      if (early?.[1] !== '2') bad.push(`figure does not move within 1 s without a click (counter ${early?.[0] ?? 'missing'})`)
+    }
     if (lits !== (ch.steps ? 1 : 0)) bad.push(`${lits} parts lit, expected ${ch.steps ? 1 : 0}`)
     // Every number cites its source: the chapter links at least one of the author's repos or a paper.
     if (!/<a [^>]*href="https:\/\/(github\.com\/AungKaung1928\/|arxiv\.org\/)/.test(e)) bad.push('no source link (repo or arXiv)')
