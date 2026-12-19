@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { cheapest, methods } from './content/detect'
+import { cheapest, detectPct, methods } from './content/detect'
 import type { Stat } from './content/detect'
 import { Steps } from './components/Steps'
 import { useLang } from './i18n'
@@ -99,11 +99,11 @@ export function DetectChapter() {
             </thead>
             <tbody>
               {methods.map((m) => {
-                const ok = m.detect === 1 && m[stat] <= tol
+                const ok = m.detected === m.n && m[stat] <= tol
                 return (
                   <tr key={m.id} className={best?.id === m.id ? 'best' : undefined}>
                     <th scope="row">{m.label[lang]}</th>
-                    <td className="num">{(m.detect * 100).toFixed(1)} %</td>
+                    <td className="num">{detectPct(m)} %</td>
                     <td className="num">{m.median.toFixed(2)} mm</td>
                     <td className="num">{m.p95.toFixed(2)} mm</td>
                     <td className="num">{m.ms.toFixed(2)} ms</td>

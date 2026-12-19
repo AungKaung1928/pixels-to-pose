@@ -6,6 +6,6 @@ import { methods } from './content/detect'
 describe('README headline number', () => {
   it('quotes the soft-argmax head parameters and median error from src/content/detect.ts', () => {
     const m = methods.find((x) => x.id === 'softargmax')!
-    expect(readme).toContain(`${m.params / 1000}k-parameter soft-argmax head finds the cube to ${m.median} mm median error`)
+    expect(readme).toContain(`${Math.round(m.params / 1000)}k-parameter soft-argmax head finds the cube to ${m.median.toFixed(2)} mm median error`)
   })
 })
