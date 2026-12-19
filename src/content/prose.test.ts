@@ -15,6 +15,14 @@ describe('Detect / Camera / Keypoint text numbers come from mujoco-cube-pose-cnn
     expect(count(detectSrc, `${detectPct(by('hue'))} %`)).toBe(2)
     expect(count(detectSrc, `${onnx.latency_ms['1'].toFixed(2)} ms`)).toBe(2)
   })
+  it('Detect: one fitted scalar removes about half of the CNN lead over OpenCV (saturation rule)', () => {
+    const lead = by('sat').median - by('softargmax').median
+    const removed = by('sat').median - by('calib').median
+    expect(removed / lead).toBeGreaterThan(0.45)
+    expect(removed / lead).toBeLessThan(0.6)
+    expect(detectSrc).toContain('Half the CNN’s apparent lead over OpenCV was a radial bias')
+    expect(detectSrc).toContain('CNN の見かけの優位の半分は')
+  })
   it('Camera: 27k-parameter CNN', () => {
     expect(count(cameraSrc, `${Math.round(by('softargmax').params / 1000)}k`)).toBe(2)
   })
