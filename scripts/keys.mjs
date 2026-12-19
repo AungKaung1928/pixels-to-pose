@@ -145,18 +145,28 @@ try {
   )
   report('Steps: Next ×3 on #/camera → step 4 / 4, results line lit, Next disabled', stepped === 'Step 4 / 4 | 1 | true | true' ? [] : [`got ${stepped}`])
 
-  // Every Tab stop on a chapter page shows focus: a CSS outline, or the stroke the pipeline nodes draw instead.
-  await open('#/camera')
-  const hidden = []
-  for (let k = 0; k < 20; k++) {
-    await press('Tab')
-    const f = await js(`(() => { const a = document.activeElement; if (!a || a === document.body) return 'body'
-      const node = a.closest('.pipe-node'); const s = getComputedStyle(a)
-      const ok = node ? getComputedStyle(node.querySelector('rect')).strokeWidth === '3px' : s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2
-      return (ok ? 'ok ' : 'NO ') + (a.id || a.tagName) })()`)
-    if (f.startsWith('NO')) hidden.push(f.slice(3))
+  // Every Tab stop on every chapter page shows focus: a CSS outline, or the stroke the pipeline nodes draw instead.
+  // Tab until focus leaves the page (back to body), so every stop is visited; fail if that takes more than 80 presses.
+  for (const id of ['camera', 'detect', 'keypoints', 'map', 'peaks', 'real', 'int8']) {
+    await open(`#/${id}`)
+    const hidden = new Set()
+    let stops = 0
+    let wrapped = false
+    for (let k = 0; k < 80 && !wrapped; k++) {
+      await press('Tab')
+      const f = await js(`(() => { const a = document.activeElement; if (!a || a === document.body) return 'body'
+        const node = a.closest('.pipe-node'); const s = getComputedStyle(a)
+        const ok = node ? getComputedStyle(node.querySelector('rect')).strokeWidth === '3px' : s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2
+        return (ok ? 'ok ' : 'NO ') + (a.id || a.tagName + '.' + (a.className?.baseVal ?? a.className) + ':' + (a.textContent ?? '').trim().slice(0, 20)) })()`)
+      if (f === 'body') wrapped = stops > 0
+      else stops++
+      if (f.startsWith('NO')) hidden.add(f.slice(3))
+    }
+    report(`every Tab stop on #/${id} shows focus (${stops} stops)`, [
+      ...(wrapped ? [] : [`focus never left the page after ${stops} stops`]),
+      ...(hidden.size ? [`no visible focus: ${[...hidden].join(', ')}`] : []),
+    ])
   }
-  report('every Tab stop on #/camera shows focus (20 stops)', hidden.length ? [`no visible focus: ${hidden.join(', ')}`] : [])
 
   // Language toggle: clicking 日本語 switches the title and <html lang>, and the choice survives a reload.
   await open('#/map')
