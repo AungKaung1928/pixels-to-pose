@@ -19,6 +19,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Data files equal their public source files at the pinned commits
+        run: node scripts/sources.mjs
       - run: npm run lint
       - run: npm test
       - run: npm run build

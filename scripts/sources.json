@@ -1,0 +1,112 @@
+{
+  "ap_by_iou.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "ef6e55c99b0c938afe318eb6ab5aaf563a5b82c1",
+    "path": "runs/ap_by_iou.json"
+  },
+  "cube/baseline_red.json": {
+    "repo": "AungKaung1928/mujoco-cube-pose-cnn",
+    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "path": "runs/baseline_red/metrics.json"
+  },
+  "cube/baseline_sat.json": {
+    "repo": "AungKaung1928/mujoco-cube-pose-cnn",
+    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "path": "runs/baseline_sat/metrics.json"
+  },
+  "cube/baseline_v2.json": {
+    "repo": "AungKaung1928/mujoco-cube-pose-cnn",
+    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "path": "runs/baseline_v2/metrics.json"
+  },
+  "cube/hard_flat.json": {
+    "repo": "AungKaung1928/mujoco-cube-pose-cnn",
+    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "path": "runs/hard_flat/metrics.json"
+  },
+  "cube/hard_softargmax.json": {
+    "repo": "AungKaung1928/mujoco-cube-pose-cnn",
+    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "path": "runs/hard_softargmax/metrics.json"
+  },
+  "cube/onnx_report.json": {
+    "repo": "AungKaung1928/mujoco-cube-pose-cnn",
+    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "path": "runs/hard_softargmax/onnx_report.json"
+  },
+  "int8/baseline_hard.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/baseline_hard.json"
+  },
+  "int8/cpp/cpp_ort_classical.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/cpp_ort_classical.json"
+  },
+  "int8/cpp/cpp_ort_classical_r2.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/cpp_ort_classical_r2.json"
+  },
+  "int8/cpp/cpp_ort_classical_r3.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/cpp_ort_classical_r3.json"
+  },
+  "int8/cpp/cpp_ort_classical_r4.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/cpp_ort_classical_r4.json"
+  },
+  "int8/cpp/cpp_ort_classical_r5.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/cpp_ort_classical_r5.json"
+  },
+  "int8/cpp/cpp_ort_classical_r6.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/cpp_ort_classical_r6.json"
+  },
+  "int8/edge_vs_classical.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/edge_vs_classical.json"
+  },
+  "int8/prune_25.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/prune_25.json"
+  },
+  "int8/prune_50.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/prune_50.json"
+  },
+  "int8/quant_dynamic.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/quant_dynamic.json"
+  },
+  "int8/quant_minmax.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/quant_minmax.json"
+  },
+  "onnx.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/onnx.json"
+  },
+  "real_hope.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
+    "path": "runs/real_hope.json"
+  },
+  "sanity_ap.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "07a11bb7d95d2a452f35104dc98d7097d92afcb4",
+    "path": "runs/sanity_ap.json"
+  }
+}
