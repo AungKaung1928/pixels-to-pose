@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { heatmap, peaks } from './lib/maxpool'
 import { DECODE_MS, PEAK_GRID } from './content/peaks'
+import { useAutoplay } from './lib/autoplay'
 import { useLang } from './i18n'
 
 const { n: N, sigma: SIGMA, thr: THR } = PEAK_GRID
@@ -46,6 +47,8 @@ const T = {
 export function PeakChapter() {
   const t = T[useLang()]
   const [s, setS] = useState(PEAK_GRID.sep)
+  // Pulls the two centres apart on its own, 0.2 cells per step up to 3 cells (lib/autoplay.ts); reduced motion keeps the opening frame.
+  useAutoplay(Math.round(s / 0.2), (i) => setS(Number((i * 0.2).toFixed(1))), 15, 900, 900)
   const a = PEAK_GRID.first
   const b: [number, number] = [a[0] + s, a[1]]
   const h = heatmap(N, [a, b], SIGMA)

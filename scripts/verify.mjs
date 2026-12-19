@@ -14,9 +14,9 @@ const OUT = join(ROOT, 'verify-out')
 const CHAPTERS = [
   { id: 'camera', svg: false, marks: 2, steps: 4 },
   { id: 'detect', svg: false, steps: 4 },
-  { id: 'keypoints', svg: true },
+  { id: 'keypoints', svg: true, play: ['kp-pos', '7.40', '7.60'] },
   { id: 'map', svg: true, marks: 5, play: ['map-shift', '4', '5'] },
-  { id: 'peaks', svg: true },
+  { id: 'peaks', svg: true, play: ['peak-sep', '0.6', '0.8'] },
   { id: 'real', svg: false, play: ['real-thr', '0.50', '0.55'] },
   { id: 'int8', svg: false },
 ]

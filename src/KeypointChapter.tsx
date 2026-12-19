@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { argmax, blob, softArgmax, softmax } from './lib/softargmax'
 import { HEADS, KP_DEFAULT } from './content/keypoints'
+import { useAutoplay } from './lib/autoplay'
 import { useLang } from './i18n'
 
 const N = KP_DEFAULT.cells
@@ -58,6 +59,8 @@ export function KeypointChapter() {
   const t = T[lang]
   const [x0, setX0] = useState(KP_DEFAULT.x0)
   const [beta, setBeta] = useState(KP_DEFAULT.beta)
+  // Slides the blob 0.2 cells per step on its own (lib/autoplay.ts) so the soft-argmax readout tracks it between cells.
+  useAutoplay(Math.round((x0 - KP_DEFAULT.x0) / 0.2), (i) => setX0(Number((KP_DEFAULT.x0 + i * 0.2).toFixed(2))), 25, 900, 900)
   const f = blob(N, x0)
   const w = softmax(f, beta)
   const a = argmax(f)
