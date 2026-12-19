@@ -1,6 +1,6 @@
 // Presses real keys in headless Chrome (DevTools protocol) and exits non-zero when keyboard use is broken:
 // arrow keys move between chapters, arrows inside a slider stay in the slider, Play walks the
-// chapters and step buttons walk a chapter. Needs Node 22+ (built-in WebSocket) and a Chrome whose debug port this
+// chapters, step buttons walk a chapter, and every Tab stop on every chapter shows focus. Needs Node 22+ (built-in WebSocket) and a Chrome whose debug port this
 // process can reach (Linux CI). Run after `npm run build`.
 import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
