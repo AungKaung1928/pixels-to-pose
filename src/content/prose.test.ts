@@ -29,7 +29,9 @@ describe('Detect / Camera / Keypoint text numbers come from mujoco-cube-pose-cnn
   it('Keypoints: soft-argmax head 5x smaller, 2.6x faster than flatten', () => {
     const smaller = Math.round(by('flatten').params / by('softargmax').params)
     const faster = (by('flatten').ms / by('softargmax').ms).toFixed(1)
-    expect(keypointSrc).toContain(`${smaller}× smaller, ${faster}× faster`)
+    expect(keypointSrc).toContain(`${smaller}× smaller, ${faster}× faster and more accurate`)
+    expect(by('softargmax').median).toBeLessThan(by('flatten').median)
+    expect(by('softargmax').p95).toBeLessThan(by('flatten').p95)
     expect(keypointSrc).toContain(`${smaller} 分の 1`)
     expect(keypointSrc).toContain(`${faster} 倍`)
   })

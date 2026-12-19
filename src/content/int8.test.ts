@@ -19,6 +19,11 @@ describe('INT8 chapter numbers (mujoco-clutter-detect runs/*.json)', () => {
     expect(by('int8-static').map - by('fp32').map).toBeCloseTo(-0.001, 4)
     expect(by('int8-static').ms1).toBeLessThan(by('classical').ms1)
   })
+  it('intro: learned beats classical on mAP but fp32 is slower on one thread; INT8 wins the time back', () => {
+    expect(by('fp32').map).toBeGreaterThan(by('classical').map + 0.3)
+    expect(by('fp32').ms1).toBeGreaterThan(by('classical').ms1)
+    expect(by('int8-static').ms1).toBeLessThan(by('classical').ms1)
+  })
   it('pruning costs more accuracy than INT8', () => {
     expect(by('prune50').map).toBeLessThan(by('int8-static').map - 0.06)
   })
