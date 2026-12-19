@@ -22,6 +22,9 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | English / Japanese | header buttons, browser language | every chapter title differs between `en` and `ja` |
 | Phone width | 390 px | no sideways page scroll on the overview or any chapter, either language |
 | No runtime errors | whole page | no console errors in either language |
+| Figures move on their own | every chapter, within 1 s, no click; any key or pointer stops; Replay restarts (Real, Map, Peaks, Keypoints); none under reduced motion | verify.mjs: slider value still / after 1 s; keys.mjs: key stops, Replay restarts, Int8 bars animate, no Replay under reduced motion |
+| Visible keyboard focus | every Tab stop on all 7 chapters | keys.mjs tabs each chapter until focus leaves the page |
+| Data equals its source | every file in `src/data` | unit tests pin sha256; scripts/sources.mjs refetches each source file at its pinned commit |
 
 `scripts/keys.mjs` (CI, Node 22+, Linux Chrome) presses real keys over the DevTools protocol: arrow keys between
 chapters, left from chapter 1 to the overview, arrows inside a slider stay in the chapter, Play advances one chapter
