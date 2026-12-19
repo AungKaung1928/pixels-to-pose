@@ -3,13 +3,12 @@ import { averagedFloor, metresPerPixel, silhouettePixels } from './lib/camera'
 import { Marks } from './components/Marks'
 import { Steps } from './components/Steps'
 import { DEFAULT, RESOLUTIONS } from './content/camera'
+import { methods } from './content/detect'
 import { useLang } from './i18n'
 
-const CUBE = 0.06 // m, cube side in the mujoco-cube-pose-cnn scene
-const RESULTS = [
-  { id: 'calibrated', mm: 1.91 },
-  { id: 'cnn', mm: 0.59 },
-]
+const CUBE = 0.06 // m, cube side in the mujoco-cube-pose-cnn scene (common.py CUBE_HALF = 0.03)
+// Median position errors at the default setting: the calibrated OpenCV and soft-argmax CNN rows of the detect data.
+const RESULTS = (['calib', 'softargmax'] as const).map((id) => methods.find((m) => m.id === id)!.median.toFixed(2))
 
 const T = {
   en: {
@@ -121,7 +120,7 @@ export function CameraChapter() {
           </div>
         </dl>
         <p data-lit={lit(3)}>
-          {t.results(`${RESULTS[0].mm} mm`, `${RESULTS[1].mm} mm`)}{' '}
+          {t.results(`${RESULTS[0]} mm`, `${RESULTS[1]} mm`)}{' '}
           {isDefault ? (
             t.belowPixel
           ) : (
