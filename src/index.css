@@ -415,6 +415,15 @@ main {
   inset-block: 0;
   left: 0;
   background: var(--ink-3);
+  transform-origin: left;
+  /* Bars grow to their latency on open, so the slow ones are seen to take longer. */
+  animation: bar-grow 900ms ease-out both;
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 .bar.win {
@@ -478,6 +487,9 @@ tbody th {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+  .bar {
+    animation: none;
   }
 }
 

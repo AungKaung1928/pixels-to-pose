@@ -168,6 +168,19 @@ try {
     ])
   }
 
+  // Int8 bars grow to their latency on open (CSS animation); under reduced motion they are drawn at full width at once.
+  const anim = `[...document.querySelectorAll('.bar')].map((b) => b.getAnimations().map((a) => a.animationName).join('+')).join(',')`
+  await open('#/int8')
+  const moving = await js(anim)
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+  await open('#/int8')
+  const still = await js(anim)
+  await send('Emulation.setEmulatedMedia', { features: [] })
+  report('Int8 bars grow on open; none animate under reduced motion', [
+    ...(moving && moving.split(',').every((x) => x === 'bar-grow') ? [] : [`on open: '${moving}', expected bar-grow on every bar`]),
+    ...(still && still.split(',').every((x) => x === '') ? [] : [`reduced motion: '${still}', expected no animation`]),
+  ])
+
   // Language toggle: clicking 日本語 switches the title and <html lang>, and the choice survives a reload.
   await open('#/map')
   const enTitle = await js(`document.querySelector('h1').textContent`)
