@@ -1053,6 +1053,14 @@ td.num {
 :lang(ja) .chapter:not([data-touched]) .intro + .panel .controls > label:first-child::after {
   content: '\2190  ドラッグ  \2192' / '';
 }
+/* Narrow screens: a long label wraps under the top-right corner, so the hint sits just above the label instead. */
+@media (max-width: 600px) {
+  .chapter:not([data-touched]) .intro + .panel .controls > label:first-child::after {
+    top: auto;
+    bottom: 100%;
+    margin-bottom: 4px;
+  }
+}
 
 /* Wide screens: title left, intro right, so the chapter's figure starts inside the first screen. */
 @media (min-width: 1000px) {
