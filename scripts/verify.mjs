@@ -15,9 +15,9 @@ const CHAPTERS = [
   { id: 'camera', svg: false, marks: 2, steps: 4 },
   { id: 'detect', svg: false, steps: 4 },
   { id: 'keypoints', svg: true },
-  { id: 'map', svg: true, marks: 5 },
+  { id: 'map', svg: true, marks: 5, play: ['map-shift', '4', '5'] },
   { id: 'peaks', svg: true },
-  { id: 'real', svg: false, sweep: true },
+  { id: 'real', svg: false, play: ['real-thr', '0.50', '0.55'] },
   { id: 'int8', svg: false },
 ]
 
@@ -191,13 +191,14 @@ try {
       if (still?.[1] !== '1' || still?.[2] !== String(ch.steps)) bad.push(`reduced motion: counter ${still?.[0] ?? 'missing'}, expected Step 1 / ${ch.steps}`)
       if (early?.[1] !== '2') bad.push(`figure does not move within 1 s without a click (counter ${early?.[0] ?? 'missing'})`)
     }
-    // IoU sweep: threshold 0.50 under reduced motion, already 0.55 after 1 s without a click.
-    if (ch.sweep) {
-      const thrOf = (dom) => mainOf(dom).match(/for="real-thr">[^<]*<b class="num">([\d.]+)</)?.[1]
-      const still = thrOf(load(hash, { reduce: true }).dom)
-      const early = thrOf(load(hash, { budget: 1000 }).dom)
-      if (still !== '0.50') bad.push(`reduced motion: threshold ${still}, expected 0.50`)
-      if (early !== '0.55') bad.push(`figure does not move within 1 s without a click (threshold ${early})`)
+    // Slider plays on its own: its value is the still frame under reduced motion and has moved one step after 1 s, no click.
+    if (ch.play) {
+      const [id, still0, early0] = ch.play
+      const valOf = (dom) => mainOf(dom).match(new RegExp(`for="${id}">[^<]*<b class="num">([\\d.]+)`))?.[1]
+      const still = valOf(load(hash, { reduce: true }).dom)
+      const early = valOf(load(hash, { budget: 1000 }).dom)
+      if (still !== still0) bad.push(`reduced motion: ${id} ${still}, expected ${still0}`)
+      if (early !== early0) bad.push(`figure does not move within 1 s without a click (${id} ${early}, expected ${early0})`)
     }
     if (lits !== (ch.steps ? 1 : 0)) bad.push(`${lits} parts lit, expected ${ch.steps ? 1 : 0}`)
     // Every number cites its source: the chapter links at least one of the author's repos or a paper.

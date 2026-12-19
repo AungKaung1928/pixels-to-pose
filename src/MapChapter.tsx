@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Marks } from './components/Marks'
 import { THRESHOLDS, iouShift, measured, passedThresholds } from './lib/iou'
+import { useAutoplay } from './lib/autoplay'
 import { useLang } from './i18n'
 
 const W = 28 // px, median object side in the clutter-detect validation set
@@ -43,6 +44,8 @@ const T = {
 export function MapChapter() {
   const t = T[useLang()]
   const [d, setD] = useState(4)
+  // Opens on 4 px (still frame under reduced motion), then walks the shift up to 12 px on its own (lib/autoplay.ts).
+  useAutoplay(d, setD, 12, 900, 900)
   const iou = iouShift(W, d)
   const passed = passedThresholds(iou)
   const S = 5 // svg px per image px
