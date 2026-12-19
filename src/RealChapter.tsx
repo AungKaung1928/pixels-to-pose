@@ -9,7 +9,7 @@ const T = {
     eyebrow: 'Sim to real',
     title: 'Same detector, real photos',
     intro:
-      'The clutter detector was trained only on renders. Here it meets 50 labelled photos of toy groceries (HOPE): cans count as cylinders, cardboard packs as boxes. The photos are cropped to the sim camera’s view, so objects come out at the sim’s own size, 28 px.',
+      'The clutter detector was trained only on renders. Here it meets 50 labelled photos of toy groceries (HOPE): cans count as cylinders, cardboard packs as boxes. The photos are cropped to a centred square near the sim camera’s 45° view (42.5°, the full photo height) and resized to 192 px, but the real camera’s height and tilt are not the sim’s, so objects are not the same size as in the renders.',
     thr: 'IoU threshold',
     chart: (t: string) => `Average precision at IoU ${t}, renders against photos`,
     rows: {
@@ -26,7 +26,7 @@ const T = {
     eyebrow: 'シミュレーションから実世界へ',
     title: '同じ検出器で実写真を見る',
     intro:
-      'このクラッター検出器はレンダリング画像だけで学習しました。ここではおもちゃの食料品を写した 50 枚のラベル付き写真 (HOPE) で評価します。缶は円柱、紙箱は箱として数えます。写真はシミュレーションのカメラと同じ画角に切り出すので、物体の大きさはシミュレーションと同じ 28 px になります。',
+      'このクラッター検出器はレンダリング画像だけで学習しました。ここではおもちゃの食料品を写した 50 枚のラベル付き写真 (HOPE) で評価します。缶は円柱、紙箱は箱として数えます。写真はシミュレーションのカメラの 45° に近い中央の正方形 (写真の高さいっぱいの 42.5°) に切り出して 192 px に縮小しますが、実カメラの高さと傾きはシミュレーションと異なるため、物体の大きさはレンダリング画像と同じにはなりません。',
     thr: 'IoU しきい値',
     chart: (t: string) => `IoU ${t} での平均適合率 (レンダリング画像と写真の比較)`,
     rows: {
