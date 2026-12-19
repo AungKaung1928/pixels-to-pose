@@ -1,32 +1,11 @@
-import { DEFAULT } from '../content/camera'
-import { HEADS } from '../content/keypoints'
-import { DECODE_MS } from '../content/peaks'
 import { chapterKind } from '../content/pipeline'
-import { methods } from '../content/detect'
-import { rows, speedup } from '../content/int8'
-import { realGap } from '../content/real'
+import { DEFAULT } from '../content/camera'
+import { VALUE, shift7 } from '../content/overview'
 import { useLang } from '../i18n'
 import { Thumb } from './Thumb'
-import { metresPerPixel } from '../lib/camera'
-import { measured } from '../lib/iou'
 import { CHAPTER_IDS } from '../lib/route'
 import type { ChapterId } from '../lib/route'
 
-// Every value is computed from the data the chapter itself shows; nothing here is typed by hand.
-const row = (id: string) => rows.find((r) => r.id === id)!
-const shift7 = measured.find((m) => m.d === 7)!
-const classicalBest = Math.min(...methods.filter((m) => m.params === 0).map((m) => m.median))
-const learned = methods.find((m) => m.id === 'softargmax')!.median
-
-const VALUE: Record<ChapterId, string> = {
-  camera: `${(metresPerPixel(DEFAULT.d, DEFAULT.fov, DEFAULT.res) * 1000).toFixed(2)} mm/px`,
-  detect: `${classicalBest.toFixed(2)} → ${learned.toFixed(2)} mm`,
-  keypoints: `${HEADS[0].median.toFixed(2)} → ${HEADS[1].median.toFixed(2)} mm`,
-  map: `${shift7.ap50.toFixed(2)} / ${shift7.map.toFixed(2)}`,
-  peaks: `${DECODE_MS} ms`,
-  real: `${realGap.hard.simMap.toFixed(2)} → ${realGap.hard.realMap.toFixed(3)}`,
-  int8: `${speedup(row('fp32'), row('int8-static')).toFixed(1)}×`,
-}
 
 const TEXT = {
   en: {
