@@ -8,7 +8,7 @@ Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in
 
 | Chapter | Number on its card |
 |---|---|
-| 1. How big is one pixel? | 2.72 mm/px: table width one pixel covers at 0.42 m, 128 px (computed from the pinhole formula, not measured) |
+| 1. How big is one pixel? | 2.72 mm/px: width one pixel covers on the cube-centre plane 0.42 m from the lens, 128 px (computed from the pinhole formula, not measured) |
 | 2. Classical or learned? | 3.41 → 0.59 mm median error, best uncalibrated classical baseline → learned (OpenCV with one scalar fitted on training data: 1.91 mm, same validation split) |
 | 3. Ask for a coordinate | 0.75 → 0.59 mm median error, flatten head → soft-argmax |
 | 4. What mAP sees | 0.69 / 0.14 AP50 / mAP for a 7 px box shift |
