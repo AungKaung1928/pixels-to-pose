@@ -5,6 +5,17 @@ import edgeRaw from '../data/int8/edge_vs_classical.json?raw'
 import raw from '../data/onnx.json?raw'
 import hopeRaw from '../data/real_hope.json?raw'
 import { DECODE_MS, DECODE_SOURCE } from './peaks'
+
+// Byte copies of mujoco-clutter-detect runs/cpp_ort_classical{,_r2..r6}.json at commit 3c75d16 (six C++ timing runs).
+const cppFiles = import.meta.glob('../data/int8/cpp/*.json', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+const CPP_SHA256: Record<string, string> = {
+    'cpp_ort_classical.json': 'dde3e6a3bd395138ca2d50bebd7704b2ac6169073f4158d2d3e49158c1c64ca7',
+    'cpp_ort_classical_r2.json': 'dadc318aeaf41e5955745b3b4b5cfa231bffa8b598b4701215aae66fc8e39b6d',
+    'cpp_ort_classical_r3.json': '814353fe6d033da4cc8b23f99b635f7c1c3b4fa71110c8bb9146646d2f614786',
+    'cpp_ort_classical_r4.json': '9324f9c8d04c5f6ad91fd1baa2691ed35cc45fd2b76c760af513afb71c2cbc81',
+    'cpp_ort_classical_r5.json': 'a7bd2c6752fa6718e49832ffe75d031eef5ea6aa4c423c4b95c26219469ec0ae',
+    'cpp_ort_classical_r6.json': '2171b64e7843e758c291521bd4338b12c59c0d94e6b65304ee404e49c4fab959',
+}
 import { realGap } from './real'
 
 describe('numbers typed inside chapter prose match the data files', () => {
@@ -47,5 +58,24 @@ describe('prose numbers backed by files only the tests read', () => {
     const pct = Math.round(JSON.parse(hopeRaw).models['det_hard_none.pt'].agnostic_recall50 * 100)
     expect(realSrc).toContain(`finds only ${pct} % of objects at IoU 0.5`)
     expect(realSrc.split(`${pct} %`).length - 1).toBe(2)
+  })
+})
+
+describe('Int8 caveat: C++ end to end under classical in all six runs', () => {
+  const runs = Object.entries(cppFiles)
+  it('six files, hashes match', async () => {
+    expect(runs).toHaveLength(6)
+    for (const [path, raw] of runs) expect(await sha(raw)).toBe(CPP_SHA256[path.split('/').pop()!])
+  })
+  it('margin (classical - C++) / classical spans the range quoted in EN and JA', () => {
+    const m = runs.map(([, raw]) => {
+      const d = JSON.parse(raw)
+      const c = d.classical_ms_p50.e2e_ms
+      return ((c - d.cpp_ms_p50.e2e_ms) / c) * 100
+    })
+    expect(m.every((x) => x > 0)).toBe(true)
+    const range = `${Math.min(...m).toFixed(1)}–${Math.max(...m).toFixed(1)} %`
+    expect(range).toBe('0.5–7.8 %')
+    expect(int8Src.split(range).length - 1).toBe(2)
   })
 })
