@@ -3,6 +3,8 @@ import cameraSrc from '../CameraChapter.tsx?raw'
 import detectSrc from '../DetectChapter.tsx?raw'
 import keypointSrc from '../KeypointChapter.tsx?raw'
 import onnx from '../data/cube/onnx_report.json'
+import { metresPerPixel } from '../lib/camera'
+import { DEFAULT } from './camera'
 import { detectPct, methods } from './detect'
 
 // Numbers typed into chapter text (EN and JA each), checked against the hash-pinned data files.
@@ -22,6 +24,12 @@ describe('Detect / Camera / Keypoint text numbers come from mujoco-cube-pose-cnn
     expect(removed / lead).toBeLessThan(0.6)
     expect(detectSrc).toContain('Half the CNN’s apparent lead over OpenCV was a radial bias')
     expect(detectSrc).toContain('CNN の見かけの優位の半分は')
+  })
+  it("Camera: 'both are below one pixel' at the default setting", () => {
+    const pixelMm = metresPerPixel(DEFAULT.d, DEFAULT.fov, DEFAULT.res) * 1000
+    expect(by('calib').median).toBeLessThan(pixelMm)
+    expect(by('softargmax').median).toBeLessThan(pixelMm)
+    expect(cameraSrc).toContain("belowPixel: 'Both are below one pixel.'")
   })
   it('Camera: 27k-parameter CNN', () => {
     expect(count(cameraSrc, `${Math.round(by('softargmax').params / 1000)}k`)).toBe(2)
