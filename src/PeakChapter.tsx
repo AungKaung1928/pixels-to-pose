@@ -24,7 +24,7 @@ const T = {
     real:
       `mujoco-clutter-detect places objects at least 0.075 m apart; its docs/RESULTS.md states that this keeps every centre in its own cell, so peak picking there is exact and the pipeline has no box-overlap suppression at all. Decoding (max-pool, top-k, gather) takes ${DECODE_MS} ms.`,
     illus: `Grid size, blob width and the 0.3 threshold here are an illustration; the 0.075 m spacing and ${DECODE_MS} ms are from the repository.`,
-    source: 'mujoco-clutter-detect README (decode time) and docs/RESULTS.md Step 3 (detector design); CenterNet, arXiv 1904.07850',
+    source: 'mujoco-clutter-detect runs/onnx.json (decode time) and docs/RESULTS.md Step 3 (detector design); CenterNet, arXiv 1904.07850',
   },
   ja: {
     eyebrow: 'ヒートマップからボックスへ',
@@ -41,7 +41,7 @@ const T = {
     real:
       `mujoco-clutter-detect では物体同士を 0.075 m 以上離して配置します。docs/RESULTS.md によると、これで各中心が別のセルに入るため、ピーク抽出は厳密で、パイプラインにボックス重なりの抑制はまったくありません。デコード (max-pool、top-k、gather) は ${DECODE_MS} ms です。`,
     illus: `ここでのグリッドの大きさ、山の幅、しきい値 0.3 は説明用です。0.075 m の間隔と ${DECODE_MS} ms はリポジトリの値です。`,
-    source: 'mujoco-clutter-detect README (デコード時間)、docs/RESULTS.md Step 3 (検出器の設計)、CenterNet arXiv 1904.07850',
+    source: 'mujoco-clutter-detect runs/onnx.json (デコード時間)、docs/RESULTS.md Step 3 (検出器の設計)、CenterNet arXiv 1904.07850',
   },
 }
 

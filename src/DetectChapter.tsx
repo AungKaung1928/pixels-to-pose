@@ -20,7 +20,7 @@ const T = {
     yes: 'yes',
     no: 'no',
     note: 'The red-hue rule looks accurate on the images where it works (3.48 mm) but only finds the cube in 10.9 % of them: a wrong assumption fails silently. Half the CNN’s apparent lead over OpenCV was a radial bias that one scalar fitted on training data removes. Times are from one laptop and move between runs (ONNX Runtime, 1 thread: 0.19 to 0.27 ms); the error columns do not.',
-    source: 'mujoco-cube-pose-cnn README, Results (hard regime, 2000 validation images, CPU; CNN rows: one training seed, 0)',
+    source: 'mujoco-cube-pose-cnn runs/*/metrics.json and onnx_report.json; README Results for 4 rerun latencies (hard regime, 2000 validation images, CPU; CNN rows: one training seed, 0)',
     steps: [
       'Set the position error your robot can accept.',
       'The cheapest method that meets it, by time per image.',
@@ -43,7 +43,7 @@ const T = {
     yes: '合格',
     no: '不合格',
     note: '赤色相のルールは、うまくいった画像では正確に見えます (3.48 mm) が、キューブを見つけられるのは 10.9 % の画像だけです。誤った仮定は気づかれずに失敗します。OpenCV に対する CNN の見かけの優位の半分は、学習データでフィットしたスカラー 1 つで消える半径方向のバイアスでした。時間は 1 台のノート PC での計測で、実行ごとに変わります (ONNX Runtime 1 スレッド: 0.19〜0.27 ms)。誤差の列は変わりません。',
-    source: 'mujoco-cube-pose-cnn README の結果 (hard 条件、検証画像 2000 枚、CPU、CNN は学習シード 1 つ: 0)',
+    source: 'mujoco-cube-pose-cnn runs/*/metrics.json と onnx_report.json、再計測の 4 つの時間は README の結果 (hard 条件、検証画像 2000 枚、CPU、CNN は学習シード 1 つ: 0)',
     steps: [
       'ロボットが許容できる位置誤差を設定します。',
       '条件を満たす手法のうち、画像 1 枚の時間が最も短いもの。',
