@@ -16,6 +16,6 @@ Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in
 | 6. Same detector, real photos | 0.91 → 0.006 mAP, renders → real photos |
 | 7. Shrink the detector | 2.6× faster with INT8, one CPU thread |
 
-The numbers come from [mujoco-cube-pose-cnn](https://github.com/AungKaung1928/mujoco-cube-pose-cnn) and [mujoco-clutter-detect](https://github.com/AungKaung1928/mujoco-clutter-detect), plus Levine et al. 2016 (spatial softmax, [arXiv 1504.00702](https://arxiv.org/abs/1504.00702)) and Zhou et al. 2019 (CenterNet, [arXiv 1904.07850](https://arxiv.org/abs/1904.07850)). Tests keep the page, this README and the data in agreement.
+The numbers come from [mujoco-cube-pose-cnn](https://github.com/AungKaung1928/mujoco-cube-pose-cnn) and [mujoco-clutter-detect](https://github.com/AungKaung1928/mujoco-clutter-detect), plus Levine et al. 2016 (spatial softmax, [arXiv 1504.00702](https://arxiv.org/abs/1504.00702)) and Zhou et al. 2019 (CenterNet, [arXiv 1904.07850](https://arxiv.org/abs/1904.07850)). Tests keep the page, this README and the data in agreement; every file in `src/data` is a byte copy of a run file in those repos, and CI compares each one with its source at a pinned commit (`scripts/sources.mjs`).
 
 MIT licence.
