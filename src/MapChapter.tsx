@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Marks } from './components/Marks'
 import { THRESHOLDS, iouShift, measured, passedThresholds } from './lib/iou'
+import { Replay } from './components/Replay'
 import { useAutoplay } from './lib/autoplay'
 import { useLang } from './i18n'
 
@@ -45,7 +46,7 @@ export function MapChapter() {
   const t = T[useLang()]
   const [d, setD] = useState(4)
   // Opens on 4 px (still frame under reduced motion), then walks the shift up to 12 px on its own (lib/autoplay.ts).
-  useAutoplay(d, setD, 12, 900, 900)
+  const replay = useAutoplay(d, setD, 12, 900, 900)
   const iou = iouShift(W, d)
   const passed = passedThresholds(iou)
   const S = 5 // svg px per image px
@@ -64,6 +65,7 @@ export function MapChapter() {
             <input id="map-shift" type="range" min={0} max={14} step={1} value={d} onChange={(e) => setD(Number(e.target.value))} />
             <Marks min={0} max={14} values={measured.map((r) => r.d)} />
           </label>
+          <Replay id="map-replay" replay={replay && (() => { setD(4); replay() })} />
           <p className="verdict">
             {t.iou} <b className="num">{iou.toFixed(3)}</b>
           </p>

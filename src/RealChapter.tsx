@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { realGap } from './content/real'
+import { Replay } from './components/Replay'
 import { useAutoplay } from './lib/autoplay'
 import { THRESHOLDS } from './lib/iou'
 import { useLang } from './i18n'
@@ -45,7 +46,7 @@ export function RealChapter() {
   const t = T[useLang()]
   const [i, setI] = useState(0)
   // Sweeps the IoU threshold 0.50 -> 0.95 once on its own (lib/autoplay.ts) so the sim/real gap is seen moving.
-  useAutoplay(i, setI, THRESHOLDS.length - 1, 900, 1200)
+  const replay = useAutoplay(i, setI, THRESHOLDS.length - 1, 900, 1200)
   const thr = THRESHOLDS[i].toFixed(2)
   return (
     <>
@@ -60,6 +61,7 @@ export function RealChapter() {
             {t.thr} <b className="num">{thr}</b>
             <input id="real-thr" type="range" min={0} max={9} step={1} value={i} onChange={(e) => setI(Number(e.target.value))} />
           </label>
+          <Replay id="real-replay" replay={replay && (() => { setI(0); replay() })} />
         </div>
         <h2 id="real-h">{t.chart(thr)}</h2>
         {(['easy', 'hard'] as const).map((m) => (

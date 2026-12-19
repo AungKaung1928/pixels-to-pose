@@ -1,6 +1,6 @@
 // Presses real keys in headless Chrome (DevTools protocol) and exits non-zero when keyboard use is broken:
 // arrow keys move between chapters, arrows inside a slider stay in the slider, Play walks the
-// chapters, step buttons walk a chapter, and every Tab stop on every chapter shows focus. Needs Node 22+ (built-in WebSocket) and a Chrome whose debug port this
+// chapters, step buttons walk a chapter, every Tab stop on every chapter shows focus, and Replay restarts a stopped figure. Needs Node 22+ (built-in WebSocket) and a Chrome whose debug port this
 // process can reach (Linux CI). Run after `npm run build`.
 import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -76,7 +76,7 @@ try {
       ws.send(JSON.stringify({ id: n, method, params }))
     })
   const js = async (expr) => (await send('Runtime.evaluate', { expression: expr, returnByValue: true })).result.value
-  const KEYS = { ArrowRight: 39, ArrowLeft: 37, Tab: 9 }
+  const KEYS = { ArrowRight: 39, ArrowLeft: 37, Tab: 9, Shift: 16 }
   const press = async (key) => {
     for (const type of ['rawKeyDown', 'keyUp']) {
       await send('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: KEYS[key], nativeVirtualKeyCode: KEYS[key] })
@@ -180,6 +180,38 @@ try {
     ...(moving && moving.split(',').every((x) => x === 'bar-grow') ? [] : [`on open: '${moving}', expected bar-grow on every bar`]),
     ...(still && still.split(',').every((x) => x === '') ? [] : [`reduced motion: '${still}', expected no animation`]),
   ])
+
+  // Replay: press a key (stops the self-playing figure), click Replay, the slider is back at its opening value and moves
+  // again within 1.2 s; under reduced motion there is no Replay button.
+  for (const [hash, input, button, start] of [
+    ['#/real', 'real-thr', 'real-replay', '0'],
+    ['#/map', 'map-shift', 'map-replay', '4'],
+    ['#/peaks', 'peak-sep', 'peak-replay', '0.6'],
+    ['#/keypoints', 'kp-pos', 'kp-replay', '7.4'],
+  ]) {
+    await open(hash)
+    await sleep(2000)
+    await press('Shift')
+    const val = () => js(`document.getElementById('${input}').value`)
+    const stopped = await val()
+    await sleep(1200)
+    const held = await val()
+    await js(`document.getElementById('${button}').click()`)
+    await sleep(100)
+    const reset = await val()
+    await sleep(1200)
+    const moved = await val()
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+    await open(hash)
+    const none = await js(`document.getElementById('${button}') === null`)
+    await send('Emulation.setEmulatedMedia', { features: [] })
+    report(`Replay on ${hash}: key stops, click restarts from ${start}`, [
+      ...(held === stopped ? [] : [`still moving after a key: ${stopped} -> ${held}`]),
+      ...(reset === start ? [] : [`after Replay: ${reset}, expected ${start}`]),
+      ...(Number(moved) > Number(start) ? [] : [`not moving 1.2 s after Replay: ${moved}`]),
+      ...(none ? [] : ['Replay button shown under reduced motion']),
+    ])
+  }
 
   // Language toggle: clicking 日本語 switches the title and <html lang>, and the choice survives a reload.
   await open('#/map')

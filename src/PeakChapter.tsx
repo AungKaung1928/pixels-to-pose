@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { heatmap, peaks } from './lib/maxpool'
 import { DECODE_MS, PEAK_GRID } from './content/peaks'
+import { Replay } from './components/Replay'
 import { useAutoplay } from './lib/autoplay'
 import { useLang } from './i18n'
 
@@ -48,7 +49,7 @@ export function PeakChapter() {
   const t = T[useLang()]
   const [s, setS] = useState(PEAK_GRID.sep)
   // Pulls the two centres apart on its own, 0.2 cells per step up to 3 cells (lib/autoplay.ts); reduced motion keeps the opening frame.
-  useAutoplay(Math.round(s / 0.2), (i) => setS(Number((i * 0.2).toFixed(1))), 15, 900, 900)
+  const replay = useAutoplay(Math.round(s / 0.2), (i) => setS(Number((i * 0.2).toFixed(1))), 15, 900, 900)
   const a = PEAK_GRID.first
   const b: [number, number] = [a[0] + s, a[1]]
   const h = heatmap(N, [a, b], SIGMA)
@@ -71,6 +72,7 @@ export function PeakChapter() {
             {t.sep} <b className="num">{s.toFixed(1)} {t.cells}</b>
             <input id="peak-sep" type="range" min={0} max={4} step={0.1} value={s} onChange={(e) => setS(Number(e.target.value))} />
           </label>
+          <Replay id="peak-replay" replay={replay && (() => { setS(PEAK_GRID.sep); replay() })} />
           <p className="verdict">
             {t.found} <b className="num">{kept.length}</b> {t.of2}
           </p>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { argmax, blob, softArgmax, softmax } from './lib/softargmax'
 import { HEADS, KP_DEFAULT } from './content/keypoints'
+import { Replay } from './components/Replay'
 import { useAutoplay } from './lib/autoplay'
 import { useLang } from './i18n'
 
@@ -60,7 +61,7 @@ export function KeypointChapter() {
   const [x0, setX0] = useState(KP_DEFAULT.x0)
   const [beta, setBeta] = useState(KP_DEFAULT.beta)
   // Slides the blob 0.2 cells per step on its own (lib/autoplay.ts) so the soft-argmax readout tracks it between cells.
-  useAutoplay(Math.round((x0 - KP_DEFAULT.x0) / 0.2), (i) => setX0(Number((KP_DEFAULT.x0 + i * 0.2).toFixed(2))), 25, 900, 900)
+  const replay = useAutoplay(Math.round((x0 - KP_DEFAULT.x0) / 0.2), (i) => setX0(Number((KP_DEFAULT.x0 + i * 0.2).toFixed(2))), 25, 900, 900)
   const f = blob(N, x0)
   const w = softmax(f, beta)
   const a = argmax(f)
@@ -82,6 +83,7 @@ export function KeypointChapter() {
             {t.pos} <b className="num">{x0.toFixed(2)} {t.cells}</b>
             <input id="kp-pos" type="range" min={2} max={13} step={0.05} value={x0} onChange={(e) => setX0(Number(e.target.value))} />
           </label>
+          <Replay id="kp-replay" replay={replay && (() => { setX0(KP_DEFAULT.x0); replay() })} />
           <label htmlFor="kp-beta">
             {t.beta} <b className="num">{beta}</b>
             <input id="kp-beta" type="range" min={1} max={100} step={1} value={beta} onChange={(e) => setBeta(Number(e.target.value))} />
