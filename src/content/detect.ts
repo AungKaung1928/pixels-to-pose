@@ -10,11 +10,11 @@ import onnx from '../data/cube/onnx_report.json'
 
 export const CUBE_SOURCE = {
   repo: 'AungKaung1928/mujoco-cube-pose-cnn',
-  commit: '08f1675f3c603110e7a986171da9e43a1ca005a3',
+  commit: '5ff436a09880a1e79d09f4db78f3f600d87665f8',
   sha256: {
-    'baseline_red.json': '84560e5bc1a77150f844f8999c88ac216ab22a3746b41195addd6556fa44aba2',
-    'baseline_sat.json': 'e4e2b1cccb13ffb5521e91011fb3a287184834c7426181e390a4b08b19692a2d',
-    'baseline_v2.json': '2d88e178f584171463bd4676b2c87d47a2447a9ecdcef4c5d32588a38d53e1a8',
+    'baseline_red.json': 'e9cb671c1d17d0bf18dc7a272e81df4282ef5b28354d53b7db3972ba0ea6cba1',
+    'baseline_sat.json': 'fc91b10c338d39d3df789709c3e88096ebb0f3673151ed64797b68661d4f7699',
+    'baseline_v2.json': 'a453c0fa5a4ca20657e23c0281f36af124643a950f302927c21aea7fa7c35970',
     'hard_flat.json': '928bcb1540a7579380d8a2ddae4859b779c2b40c881526d569b8614197545765',
     'hard_softargmax.json': '360c910da67df87a1b33ff19bf61e497f495b05accadc99d80edb5d8a166707c',
     'onnx_report.json': 'f4fbc989363e784245dcd5fafbaee8aad114630eef027e3cdbda4a8ef7f9eb65',
@@ -23,7 +23,7 @@ export const CUBE_SOURCE = {
 
 // The CNN rows regress a pose for every image (no detection step), so detected = n = 2000 by construction.
 // Latencies with no committed file: the source README's table reruns these (its test_readme.py says so);
-// the committed files hold noisier 2 s timings (0.10 / 0.06 / 0.08 ms and 0.27 ms for ONNX Runtime 1 thread).
+// the committed files hold noisier 2 s timings (0.13 / 0.13 / 0.19 ms, written on a busy machine, and 0.27 ms for ONNX Runtime 1 thread).
 export const README_RERUN_MS = { hue: 0.06, sat: 0.05, calib: 0.06, ort1: 0.23 }
 
 export interface Method {

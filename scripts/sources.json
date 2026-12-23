@@ -6,32 +6,32 @@
   },
   "cube/baseline_red.json": {
     "repo": "AungKaung1928/mujoco-cube-pose-cnn",
-    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "commit": "5ff436a09880a1e79d09f4db78f3f600d87665f8",
     "path": "runs/baseline_red/metrics.json"
   },
   "cube/baseline_sat.json": {
     "repo": "AungKaung1928/mujoco-cube-pose-cnn",
-    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "commit": "5ff436a09880a1e79d09f4db78f3f600d87665f8",
     "path": "runs/baseline_sat/metrics.json"
   },
   "cube/baseline_v2.json": {
     "repo": "AungKaung1928/mujoco-cube-pose-cnn",
-    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "commit": "5ff436a09880a1e79d09f4db78f3f600d87665f8",
     "path": "runs/baseline_v2/metrics.json"
   },
   "cube/hard_flat.json": {
     "repo": "AungKaung1928/mujoco-cube-pose-cnn",
-    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "commit": "5ff436a09880a1e79d09f4db78f3f600d87665f8",
     "path": "runs/hard_flat/metrics.json"
   },
   "cube/hard_softargmax.json": {
     "repo": "AungKaung1928/mujoco-cube-pose-cnn",
-    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "commit": "5ff436a09880a1e79d09f4db78f3f600d87665f8",
     "path": "runs/hard_softargmax/metrics.json"
   },
   "cube/onnx_report.json": {
     "repo": "AungKaung1928/mujoco-cube-pose-cnn",
-    "commit": "08f1675f3c603110e7a986171da9e43a1ca005a3",
+    "commit": "5ff436a09880a1e79d09f4db78f3f600d87665f8",
     "path": "runs/hard_softargmax/onnx_report.json"
   },
   "int8/baseline_hard.json": {

@@ -148,7 +148,7 @@ try {
   for (let k = 0; k < 3; k++) await js(`document.getElementById('step-next').click()`)
   await sleep(150)
   const stepped = await js(
-    `[document.querySelector('.steps-count').textContent, document.querySelectorAll('[data-lit]').length, document.querySelector('[data-lit]')?.textContent.includes('1.91 mm'), document.getElementById('step-next').disabled].join(' | ')`,
+    `[document.querySelector('.steps-count').textContent, document.querySelectorAll('[data-lit]').length, document.querySelector('[data-lit]')?.textContent.includes('0.76 mm'), document.getElementById('step-next').disabled].join(' | ')`,
   )
   report('Steps: Next ×3 on #/camera → step 4 / 4, results line lit, Next disabled', stepped === 'Step 4 / 4 | 1 | true | true' ? [] : [`got ${stepped}`])
 

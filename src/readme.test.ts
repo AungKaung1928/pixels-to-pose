@@ -19,7 +19,7 @@ describe('README chapter table = overview cards', () => {
     expect(lines).toHaveLength(CHAPTER_IDS.length)
     CHAPTER_IDS.forEach((id, i) => expect(lines[i].split('|')[2].trim().startsWith(VALUE[id])).toBe(true))
   })
-  it('chapter 2 row: calibrated OpenCV median', () => {
-    expect(lines[1]).toContain(`one scalar fitted on training data: ${methods.find((m) => m.id === 'calib')!.median.toFixed(2)} mm`)
+  it('chapter 2 row: OpenCV median without the fitted scalar', () => {
+    expect(lines[1]).toContain(`OpenCV without it: ${methods.find((m) => m.id === 'sat')!.median.toFixed(2)} mm`)
   })
 })

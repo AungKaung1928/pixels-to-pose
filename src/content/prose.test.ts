@@ -12,18 +12,25 @@ const by = (id: string) => methods.find((m) => m.id === id)!
 const count = (src: string, s: string) => src.split(s).length - 1
 
 describe('Detect / Camera / Keypoint text numbers come from mujoco-cube-pose-cnn files', () => {
-  it('Detect: hue rule 3.48 mm and 10.9 %; committed one-thread ONNX time 0.27 ms', () => {
+  it('Detect: hue rule 3.22 mm and 10.9 %; committed one-thread ONNX time 0.27 ms', () => {
     expect(count(detectSrc, `${by('hue').median.toFixed(2)} mm`)).toBe(2)
     expect(count(detectSrc, `${detectPct(by('hue'))} %`)).toBe(2)
     expect(count(detectSrc, `${onnx.latency_ms['1'].toFixed(2)} ms`)).toBe(2)
   })
-  it('Detect: one fitted scalar removes about half of the CNN lead over OpenCV (saturation rule)', () => {
+  it('Detect: one fitted scalar removes most of the CNN lead over OpenCV (saturation rule)', () => {
     const lead = by('sat').median - by('softargmax').median
     const removed = by('sat').median - by('calib').median
-    expect(removed / lead).toBeGreaterThan(0.45)
-    expect(removed / lead).toBeLessThan(0.6)
-    expect(detectSrc).toContain('Half the CNN’s apparent lead over OpenCV was a radial bias')
-    expect(detectSrc).toContain('CNN の見かけの優位の半分は')
+    expect(removed / lead).toBeGreaterThan(0.9)
+    expect(removed / lead).toBeLessThan(1)
+    expect(detectSrc).toContain('Most of the CNN’s apparent lead over OpenCV was a radial bias')
+    expect(detectSrc).toContain('CNN の見かけの優位の大部分は')
+  })
+  it('Detect: what is left is a 1.3× lead for the best CNN, and a tie for the flatten head', () => {
+    const [calib, soft, flat] = ['calib', 'softargmax', 'flatten'].map((id) => by(id).median)
+    const times = (calib / soft).toFixed(1)
+    expect(Math.abs(calib - flat)).toBeLessThan(0.05)
+    expect(detectSrc).toContain(`only ${times}× (${soft.toFixed(2)} against ${calib.toFixed(2)} mm median), and the flatten head only ties it (${flat.toFixed(2)} mm)`)
+    expect(detectSrc).toContain(`${times} 倍だけで (中央値 ${soft.toFixed(2)} mm 対 ${calib.toFixed(2)} mm)、flatten ヘッドは同程度です (${flat.toFixed(2)} mm)`)
   })
   it("Camera: 'both are below one pixel' at the default setting", () => {
     const pixelMm = metresPerPixel(DEFAULT.d, DEFAULT.fov, DEFAULT.res) * 1000

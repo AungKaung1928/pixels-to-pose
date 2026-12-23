@@ -12,7 +12,7 @@ const TEXT = {
     intro: 'Course 1, Pixels to Pose: seven steps from camera pixels to a scored pose. Each card shows one number, measured except the pixel size (chapter 1, a formula); open a chapter to change the setting behind it.',
     note: {
       camera: `width one pixel covers on the cube-centre plane ${DEFAULT.d} m from the lens, ${DEFAULT.res} px (pinhole formula)`,
-      detect: 'median error: best uncalibrated classical baseline → learned',
+      detect: 'median error: OpenCV with one fitted scalar → learned',
       keypoints: 'median error: flatten head → soft-argmax',
       map: `AP50 / mAP for a ${shift7.d} px box shift`,
       peaks: 'to decode peaks with a max-pool',
@@ -24,7 +24,7 @@ const TEXT = {
     intro: 'コース 1「Pixels to Pose」: カメラの画素から評価済みの姿勢までの 7 ステップ。各カードは数値を 1 つ示します (第 1 章の画素サイズは式から計算、他は計測値)。章を開くと、その数値の設定を変えられます。',
     note: {
       camera: `レンズから ${DEFAULT.d} m のキューブ中心の平面で、${DEFAULT.res} px のとき 1 画素が覆う幅 (ピンホールの式)`,
-      detect: '誤差の中央値: 補正なしの最良の古典的ベースライン → 学習',
+      detect: '誤差の中央値: スカラー 1 つをフィットした OpenCV → 学習',
       keypoints: '誤差の中央値: flatten ヘッド → soft-argmax',
       map: `ボックスを ${shift7.d} px ずらしたときの AP50 / mAP`,
       peaks: 'max-pool でピークをデコードする時間',

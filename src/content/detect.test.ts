@@ -11,8 +11,10 @@ describe('classical or learned (mujoco-cube-pose-cnn README)', () => {
   it('the fixed-hue rule never passes: it finds the cube in 10.9 % of images', () => {
     expect(passing(100, 'median').map((m) => m.id)).not.toContain('hue')
   })
-  it('if 2 mm median is good enough, one scalar fitted on training data wins (0.06 ms vs 0.12 ms)', () => {
+  it('if 0.8 mm median is good enough, one scalar fitted on training data wins (0.06 ms vs 0.12 ms)', () => {
     expect(cheapest(2, 'median')?.id).toBe('calib')
+    expect(cheapest(0.8, 'median')?.id).toBe('calib')
+    expect(cheapest(0.7, 'median')?.id).toBe('ort8')
   })
   it('the README says the speed gap shrinks from 11x to 3.8x with ONNX Runtime', () => {
     const by = (id: string) => methods.find((m) => m.id === id)!
@@ -43,9 +45,9 @@ describe('data files = mujoco-cube-pose-cnn files at the pinned commit', () => {
     it(`sha256 of ${name}`, async () => expect(await sha(raw)).toBe(CUBE_SOURCE.sha256[name as keyof typeof CUBE_SOURCE.sha256]))
   it('table as printed (source README results table)', () => {
     expect(methods.map((m) => [m.id, detectPct(m), m.median.toFixed(2), m.p95.toFixed(2), m.ms.toFixed(2)])).toEqual([
-      ['hue', '10.9', '3.48', '6.07', '0.06'],
-      ['sat', '100.0', '3.41', '5.57', '0.05'],
-      ['calib', '100.0', '1.91', '2.89', '0.06'],
+      ['hue', '10.9', '3.22', '5.21', '0.06'],
+      ['sat', '100.0', '3.19', '4.24', '0.05'],
+      ['calib', '100.0', '0.76', '1.52', '0.06'],
       ['flatten', '100.0', '0.75', '2.00', '1.70'],
       ['softargmax', '100.0', '0.59', '1.32', '0.65'],
       ['ort1', '100.0', '0.59', '1.32', '0.23'],
