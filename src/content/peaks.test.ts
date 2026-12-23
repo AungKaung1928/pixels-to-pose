@@ -54,6 +54,11 @@ describe('prose numbers backed by files only the tests read', () => {
     expect(int8Src).toContain(`classical took ${c} ms, INT8 ${m} ms as a model and ${e} ms end to end`)
     for (const v of [c, m, e]) expect(int8Src.split(v + ' ms').length - 1).toBe(2)
   })
+  it('Real intro: photo objects median 27.9 px, within 1 px of the 28 px render median the Map chapter uses (EN and JA)', () => {
+    const px = JSON.parse(hopeRaw).object_px_median
+    expect(Math.abs(px - 28)).toBeLessThan(1)
+    expect(realSrc.split(`${px.toFixed(1)} px`).length - 1).toBe(2)
+  })
   it('Real note: hard model finds 9 % of objects at IoU 0.5, class ignored (EN and JA)', () => {
     const pct = Math.round(JSON.parse(hopeRaw).models['det_hard_none.pt'].agnostic_recall50 * 100)
     expect(realSrc).toContain(`finds only ${pct} % of objects at IoU 0.5`)
