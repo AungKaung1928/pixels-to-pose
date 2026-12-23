@@ -5,6 +5,6 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // The style test reads the colour tokens from the real stylesheet; vitest stubs CSS otherwise.
-  test: { css: { include: [/index\.css/] } },
+  // The style tests read the colour tokens from the real stylesheets; vitest stubs CSS otherwise.
+  test: { css: { include: [/index\.css/, /pixel-fall\.css/] } },
 })

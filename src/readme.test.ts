@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import readme from '../README.md?raw'
+import raw from './data/walkthrough.json'
+import { TABLE, facts } from './content/pixelFall'
+import type { Walkthrough } from './content/pixelFall'
 import { VALUE } from './content/overview'
 import { methods } from './content/detect'
 import { CHAPTER_IDS } from './lib/route'
@@ -21,5 +24,16 @@ describe('README chapter table = overview cards', () => {
   })
   it('chapter 2 row: OpenCV median without the fitted scalar', () => {
     expect(lines[1]).toContain(`OpenCV without it: ${methods.find((m) => m.id === 'sat')!.median.toFixed(2)} mm`)
+  })
+})
+
+describe('README Pixel Fall paragraph = the figure and its data', () => {
+  it('quotes the opening picture and the 2,000-picture run', () => {
+    const d = raw as Walkthrough
+    const [a, b] = (['plain', 'painted'] as const).map((p) => facts(d, d.scenes[0], p))
+    expect(readme).toContain(`its ${a.pixels.toLocaleString('en')} tiles`)
+    expect(readme).toContain(`the largest error: ${a.worst.toFixed(1)} mm, on an object that is ${Math.round(a.hidden * 100)} % hidden`)
+    expect(readme).toContain(`gets ${b.peaks} peaks instead of ${a.peaks}`)
+    expect(readme).toContain(`Over ${TABLE.pictures.toLocaleString('en')} test pictures the median position error is ${TABLE.median.toFixed(2)} mm, and ${TABLE.perfect.toFixed(2)} mm with perfect boxes`)
   })
 })

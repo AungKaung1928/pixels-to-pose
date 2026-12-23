@@ -115,6 +115,27 @@ try {
   const home = await js(`location.hash + ' ' + !!document.getElementById('overview')`)
   report('arrow left from chapter 1 opens the overview', home === '#/ true' ? [] : [`got ${home}, expected #/ true`])
 
+  // Pixel Fall on the overview: plays on its own, arrows on its scrubber walk the steps, new paint changes the count of peaks.
+  const fall = `document.querySelector('.fall-stage')?.dataset`
+  await open('#/')
+  await until('Pixel Fall', () => js(`!!document.querySelector('.fall-marks')`))
+  await until('Pixel Fall to move on its own', () => js(`Number(${fall}.pos) > 0`))
+  await js(`document.getElementById('fall-play').click()`)
+  await sleep(100)
+  const held = await js(`${fall}.pos`)
+  await sleep(1500)
+  report('Pixel Fall plays on open and Pause holds it', (await js(`${fall}.pos`)) === held ? [] : [`moved from ${held} to ${await js(`${fall}.pos`)} after Pause`])
+  await js(`(document.getElementById('fall-peaks').click(), document.getElementById('fall-scrub').focus())`)
+  await until('step 4', () => js(`${fall}.pos === '3.00'`))
+  const before4 = await js(`document.querySelector('.fall-value b').textContent`)
+  await js(`document.getElementById('fall-painted').click()`)
+  await sleep(300)
+  const after4 = await js(`document.querySelector('.fall-value b').textContent`)
+  await press('ArrowRight')
+  await until('step 5', () => js(`${fall}.pos === '4.00'`))
+  const step5 = await js(`location.hash + ' ' + ${fall}.step + ' ' + document.querySelectorAll('.fall-marks .box').length`)
+  report('Pixel Fall: 6 peaks plain, 15 patterned; arrow right on the scrubber → step 5 with 15 boxes', before4 === '6' && after4 === '15' && step5 === '#/ boxes 15' ? [] : [`peaks ${before4} → ${after4}, then ${step5}`])
+
   // Arrows inside a slider move the slider, not the chapter.
   await open('#/keypoints')
   const before = await js(`(document.getElementById('kp-pos').focus(), document.getElementById('kp-pos').value)`)

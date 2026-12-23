@@ -2,6 +2,7 @@ import { chapterKind } from '../content/pipeline'
 import { DEFAULT } from '../content/camera'
 import { VALUE, shift7 } from '../content/overview'
 import { useLang } from '../i18n'
+import { PixelFall } from './PixelFall'
 import { Thumb } from './Thumb'
 import { CHAPTER_IDS } from '../lib/route'
 import type { ChapterId } from '../lib/route'
@@ -39,7 +40,8 @@ export function Overview({ title, labels }: { title: string; labels: Record<Chap
   const t = TEXT[lang]
   return (
     <section className="overview" id="overview">
-      <h1>{title}</h1>
+      <PixelFall />
+      <h2>{title}</h2>
       <p>{t.intro}</p>
       <ol className="ov-grid">
         {CHAPTER_IDS.map((id, i) => (

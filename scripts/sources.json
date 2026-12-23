@@ -114,9 +114,19 @@
     "commit": "07a11bb7d95d2a452f35104dc98d7097d92afcb4",
     "path": "runs/sanity_ap.json"
   },
+  "table_position.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "79ec0103c18d8d24f1f3733daf4d5d21716dbae7",
+    "path": "runs/table_position.json"
+  },
   "texture_shift.json": {
     "repo": "AungKaung1928/mujoco-clutter-detect",
     "commit": "973c89f44aecc1e7e219e1c11f7ce13d7abff3bf",
     "path": "runs/texture_shift.json"
+  },
+  "walkthrough.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "79ec0103c18d8d24f1f3733daf4d5d21716dbae7",
+    "path": "runs/walkthrough.json"
   }
 }

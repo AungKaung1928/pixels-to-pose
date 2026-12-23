@@ -1,0 +1,266 @@
+/* Pixel Fall: a dark projection room between the film strips. The figure's own colours are the picture's pixels;
+   added marks are teal for the network's scores, vermilion for what the network picked, white for the truth. */
+.fall {
+  --room: #131517;
+  --room-2: #1e2124;
+  --room-line: #3a3f44;
+  --fall-ink: #f0f1f2;
+  --fall-ink-2: #b3b8be;
+  --fall-score: #4fc1b8;
+  --fall-net: #ff7a4a;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.fall-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+}
+
+.fall-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+  grid-template-areas: 'stage text' 'bar bar' 'pick pick';
+  overflow: hidden;
+  border: 1px solid var(--room-line);
+  border-radius: 3px;
+  background: var(--room);
+  color: var(--fall-ink);
+}
+.fall-room > * {
+  min-width: 0;
+}
+.fall-room :focus-visible {
+  outline-color: var(--fall-ink);
+}
+
+.fall-stage {
+  grid-area: stage;
+  aspect-ratio: 8 / 7;
+  display: grid;
+}
+.fall-view {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.fall-view > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fall-loading {
+  place-self: center;
+  color: var(--fall-ink-2);
+}
+
+.fall-marks polyline,
+.fall-marks polygon,
+.fall-marks line,
+.fall-marks path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.fall-marks .grid { stroke: var(--fall-ink); stroke-opacity: 0.2; stroke-width: 1; }
+.fall-marks .cut { stroke: var(--fall-ink); stroke-width: 1.5; stroke-dasharray: 5 5; fill: var(--fall-ink); fill-opacity: 0.1; }
+.fall-marks .lens { stroke: var(--fall-ink-2); stroke-width: 1; }
+.fall-marks .lens circle { fill: var(--fall-ink); stroke: none; }
+.fall-marks .box { stroke: var(--fall-ink); stroke-width: 2; }
+.fall-marks .box.none { stroke-dasharray: 4 4; stroke-opacity: 0.75; }
+.fall-marks .ray { stroke: var(--fall-net); stroke-width: 1.5; }
+.fall-marks .hit { fill: var(--fall-net); stroke: var(--room); stroke-width: 1.5; }
+.fall-marks .miss { stroke: var(--fall-net); stroke-width: 2; }
+.fall-marks .gap { stroke: var(--fall-ink); stroke-width: 2.5; }
+.fall-marks .truth { fill: none; stroke: var(--fall-ink); stroke-width: 2; }
+.fall-marks .worst {
+  fill: var(--fall-ink);
+  font: 600 1.125rem var(--font-mono);
+  paint-order: stroke;
+  stroke: var(--room);
+  stroke-width: 5px;
+}
+
+.fall-text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px 20px;
+}
+.fall-count,
+.fall-label {
+  font: var(--step--1) var(--font-mono);
+  color: var(--fall-ink-2);
+}
+.fall-text h2 {
+  font-size: var(--step-3);
+}
+.fall-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  color: var(--fall-ink-2);
+}
+.fall-value b {
+  font-size: var(--step-2);
+  font-weight: 600;
+  color: var(--fall-ink);
+}
+.fall-text a {
+  color: var(--fall-ink);
+}
+.fall-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+  color: var(--fall-ink-2);
+}
+.fall-key li::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+}
+.fall-key .net::before { background: var(--fall-net); }
+.fall-key .true::before { border: 2px solid var(--fall-ink); }
+.fall-key .none::before { content: '×'; width: auto; height: auto; color: var(--fall-net); font-weight: 700; }
+.fall-key .grid::before { border: 1px solid var(--fall-ink-2); border-radius: 0; }
+
+.fall-bar {
+  grid-area: bar;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 16px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--room-line);
+}
+.fall button {
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--fall-ink);
+  background: transparent;
+  border: 1px solid var(--room-line);
+  cursor: pointer;
+}
+.fall button:hover {
+  border-color: var(--fall-ink-2);
+}
+.fall-play {
+  min-width: 7.5em;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+}
+.fall .fall-play {
+  background: var(--fall-ink);
+  border-color: var(--fall-ink);
+  color: var(--room);
+  font-weight: 600;
+}
+.fall-bar input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--fall-ink);
+}
+.fall-steps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fall-steps button {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.fall-steps .num {
+  color: var(--fall-ink-2);
+}
+.fall .fall-steps button[aria-current] {
+  background: var(--room-2);
+  border-color: var(--fall-ink);
+}
+.fall-steps button[aria-current] .num {
+  color: inherit;
+}
+
+.fall-pick {
+  grid-area: pick;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  padding: 0 20px 20px;
+}
+.fall-sheet,
+.fall-paint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fall-sheet button {
+  padding: 3px;
+  line-height: 0;
+  border-radius: 3px;
+}
+.fall .fall-sheet button[aria-pressed='true'] {
+  border-color: var(--fall-ink);
+  background: var(--fall-ink);
+}
+.fall .fall-paint button[aria-pressed='true'] {
+  background: var(--fall-ink);
+  border-color: var(--fall-ink);
+  color: var(--room);
+}
+.fall-note {
+  max-width: 75ch;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  .fall-room {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'stage' 'bar' 'text' 'pick';
+  }
+  .fall-stage {
+    aspect-ratio: 1;
+  }
+  .fall-text {
+    /* Room for the longest step, so the page below does not jump while the figure plays. */
+    min-height: 17rem;
+    justify-content: flex-start;
+    padding: 4px 16px 20px;
+  }
+  .fall-bar {
+    padding: 12px 16px;
+    border-top: 0;
+  }
+  .fall-steps .wide {
+    display: none;
+  }
+  .fall-pick {
+    padding: 0 16px 16px;
+  }
+}

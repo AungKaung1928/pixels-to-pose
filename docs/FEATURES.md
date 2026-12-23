@@ -7,6 +7,7 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | Feature | Where | Checked by verify.sh |
 | --- | --- | --- |
 | Overview | `#/`, empty hash, unknown route | overview shown, no chapter open, no diagram; one card per chapter linking to it, each with a number computed from that chapter's data |
+| Pixel Fall: one picture from pixels to table positions in 8 steps; Play, scrubber (arrows walk the steps, Home / End), step buttons, 3 pictures, plain or patterned paint | top of the overview | verify.mjs: drawn, one step lit, 3 pictures, no English on the Japanese page, reduced motion opens on step 8; keys.mjs: moves on its own, Pause holds, 6 → 15 peaks with new paint, arrow right → step 5. Without WebGL 2 the steps are still pictures (this is what headless Chrome with `--disable-gpu` checks) |
 | Contents list opens each chapter | `nav` at the top, links `#/<chapter>` | 7 links in reading order on every page; the open chapter is marked `aria-current` |
 | Pipeline diagram on every chapter | top of `#/<chapter>`: Camera → Image → Detector → Heatmap → Peak pick → Coordinates → mAP, one hue per part type, legend once | exactly one node lit; caption names the chapter; Back/Next open the chapters before and after (wrapping); Play present; not on the overview |
 | One chapter per screen | `#/<chapter>` | that chapter alone in `main`; all 7 routes show 7 different titles |
@@ -27,7 +28,7 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | Data equals its source | every file in `src/data` | unit tests pin sha256; scripts/sources.mjs refetches each source file at its pinned commit |
 
 `scripts/keys.mjs` (CI, Node 22+, Linux Chrome) presses real keys over the DevTools protocol: arrow keys between
-chapters, left from chapter 1 to the overview, arrows inside a slider stay in the chapter, Play advances one chapter
+chapters, left from chapter 1 to the overview, Pixel Fall on the overview, arrows inside a slider stay in the chapter, Play advances one chapter
 and stops on the last, step buttons, visible focus on every Tab stop of every chapter, Replay after a key stops a
 figure, Int8 bars animating (and not under reduced motion), and the EN/JA toggle surviving a reload.
 
