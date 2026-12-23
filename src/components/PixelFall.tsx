@@ -16,9 +16,9 @@ const TEXT = {
     fig: 'Animation: the pixels of one picture become scores, boxes and positions on the table', loading: 'Loading the picture…',
     play: 'Play', pause: 'Pause', again: 'Play again', next: 'Next step', restart: 'Back to step 1', scrub: 'Position in the animation', step: (i: number) => `Step ${i} of ${STEPS.length}`,
     picture: 'Picture', pictureN: (i: number) => `Picture ${i}`, paint: 'Paint', plain: 'Plain', painted: 'Patterned',
-    network: 'network', truth: 'true position', nothing: 'no object here', grid: 'grid: 50 mm', chapter: (n: number) => `Chapter ${n} explains this step`,
-    still: 'This browser has no WebGL 2, so the steps are still pictures.',
-    all: `All ${TABLE.pictures.toLocaleString('en')} test pictures: median error ${TABLE.median.toFixed(2)} mm, ${TABLE.open.toFixed(2)} mm for objects in full view and ${TABLE.hidden.toFixed(2)} mm for objects at least 30 % hidden. With perfect boxes it is still ${TABLE.perfect.toFixed(2)} mm: the limit is the step from box to table, not the network.`,
+    network: 'network', truth: 'true position', nothing: 'no match: nothing there, or wrong shape class', grid: 'grid: 50 mm', chapter: (n: number) => `Chapter ${n} explains this step`,
+    still: '3D is missing or too slow in this browser, so the steps are still pictures.',
+    all: `All ${TABLE.pictures.toLocaleString('en')} test pictures: ${TABLE.found.toLocaleString('en')} of ${TABLE.objects.toLocaleString('en')} objects found, median error ${TABLE.median.toFixed(2)} mm, ${TABLE.open.toFixed(2)} mm for objects in full view and ${TABLE.hidden.toFixed(2)} mm for objects at least 30 % hidden. With perfect boxes it is still ${TABLE.perfect.toFixed(2)} mm: the limit is the step from box to table, not the network.`,
     source: 'Data and method',
   },
   ja: {
@@ -26,9 +26,9 @@ const TEXT = {
     fig: 'アニメーション: 1 枚の画像の画素がスコア、ボックス、テーブル上の位置に変わる', loading: '画像を読み込み中…',
     play: '再生', pause: '一時停止', again: 'もう一度再生', next: '次のステップ', restart: 'ステップ 1 に戻る', scrub: 'アニメーションの位置', step: (i: number) => `ステップ ${i} / ${STEPS.length}`,
     picture: '画像', pictureN: (i: number) => `画像 ${i}`, paint: '塗装', plain: '無地', painted: '模様あり',
-    network: 'ネットワーク', truth: '本当の位置', nothing: '物体なし', grid: 'マス目: 50 mm', chapter: (n: number) => `このステップは第 ${n} 章で説明します`,
-    still: 'このブラウザでは WebGL 2 が使えないため、各ステップを静止画で表示します。',
-    all: `テスト画像 ${TABLE.pictures.toLocaleString('en')} 枚全体: 誤差の中央値は ${TABLE.median.toFixed(2)} mm、全体が見える物体で ${TABLE.open.toFixed(2)} mm、30 % 以上隠れた物体で ${TABLE.hidden.toFixed(2)} mm です。完全なボックスを使っても ${TABLE.perfect.toFixed(2)} mm なので、限界はネットワークではなく、ボックスからテーブルへの変換にあります。`,
+    network: 'ネットワーク', truth: '本当の位置', nothing: '一致なし（物体がない、または形の種類が違う）', grid: 'マス目: 50 mm', chapter: (n: number) => `このステップは第 ${n} 章で説明します`,
+    still: 'このブラウザでは 3D が使えないか遅いため、各ステップを静止画で表示します。',
+    all: `テスト画像 ${TABLE.pictures.toLocaleString('en')} 枚全体: 物体 ${TABLE.objects.toLocaleString('en')} 個中 ${TABLE.found.toLocaleString('en')} 個を検出、誤差の中央値は ${TABLE.median.toFixed(2)} mm、全体が見える物体で ${TABLE.open.toFixed(2)} mm、30 % 以上隠れた物体で ${TABLE.hidden.toFixed(2)} mm です。完全なボックスを使っても ${TABLE.perfect.toFixed(2)} mm なので、限界はネットワークではなく、ボックスからテーブルへの変換にあります。`,
     source: 'データと方法',
   },
 }
@@ -102,10 +102,13 @@ export function PixelFall() {
   const [pos, setPos] = useState(still ? LAST : 0)
   const [playing, setPlaying] = useState(!still)
   const [glide, setGlide] = useState<number | null>(null)
-  const now = useRef(pos)
-  useEffect(() => {
-    now.current = pos
-  }, [pos])
+  const now = useRef(pos) // the playhead between renders; only put() writes it, so a late render cannot pull it back
+  const put = useCallback((p: number) => {
+    now.current = p
+    setPos(p)
+  }, [])
+  const [flat, setFlat] = useState(false)
+  const slow = useRef(0)
   const ready = !!layouts
   useEffect(() => {
     if (!ready || (!playing && glide === null)) return
@@ -113,49 +116,51 @@ export function PixelFall() {
     let ms = msAt(now.current)
     let id = 0
     const frame = (t: number) => {
-      const dt = Math.min(100, t - last) // a tab that was asleep continues where it stopped
+      // Six slow frames in a row = 3D without a graphics chip: still pictures from here on.
+      slow.current = t - last > 250 ? slow.current + 1 : 0
+      if (slow.current >= 6) setFlat(true)
+      const dt = Math.max(0, Math.min(100, t - last)) // a tab that was asleep continues where it stopped
       last = t
       let p: number
       if (glide !== null) {
         const left = glide - now.current
         const move = (dt / 1100) * Math.max(1, Math.abs(left)) // one step takes about a second, far steps go by faster
         p = Math.abs(left) <= move ? glide : now.current + Math.sign(left) * move
-        if (p === glide) setGlide(null)
+        if (p === glide) setGlide((g) => (g === glide ? null : g))
       } else {
         ms += dt
         p = positionAt(ms)
         if (p >= LAST) setPlaying(false)
       }
-      now.current = p
-      setPos(p)
-      id = requestAnimationFrame(frame)
+      put(p)
+      if (p !== (glide ?? LAST)) id = requestAnimationFrame(frame)
     }
     id = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(id)
-  }, [ready, playing, glide])
+  }, [ready, playing, glide, put])
 
   const go = useCallback((to: number) => {
     setPlaying(false)
-    if (still) setPos(to)
+    if (still) put(to)
     else setGlide(to)
-  }, [still])
+  }, [still, put])
   const seek = (p: number) => {
     setPlaying(false)
     setGlide(null)
-    setPos(still ? Math.round(p) : p)
+    put(still ? Math.round(p) : p)
   }
   const toggle = () => {
     setGlide(null)
-    if (still) return setPos(pos >= LAST ? 0 : Math.floor(pos) + 1)
-    if (!playing && pos >= LAST) {
-      now.current = 0
-      setPos(0)
-    }
+    if (still) return put(pos >= LAST ? 0 : Math.floor(pos) + 1)
+    if (!playing && pos >= LAST) put(0)
     setPlaying(!playing)
   }
   const at = Math.round(glide ?? pos)
   const onKey = (e: KeyboardEvent) => {
-    const to = { ArrowRight: Math.min(LAST, Math.floor(pos + 1e-6) + 1), ArrowLeft: Math.max(0, Math.ceil(pos - 1e-6) - 1), Home: 0, End: LAST }[e.key]
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return // Alt + left is the browser's Back
+    const from = glide ?? pos // while moving, count from the step it is moving to, so quick presses add up
+    const [next, back] = [Math.min(LAST, Math.floor(from + 1e-6) + 1), Math.max(0, Math.ceil(from - 1e-6) - 1)]
+    const to = { ArrowRight: next, ArrowUp: next, ArrowLeft: back, ArrowDown: back, Home: 0, End: LAST }[e.key]
     if (to === undefined) return
     e.preventDefault()
     go(to)
@@ -166,7 +171,6 @@ export function PixelFall() {
   const step = STEPS[at]
   const words = STEP_TEXT[lang][step]
   const chapter = STEP_CHAPTER(step, paint)
-  const [flat, setFlat] = useState(false)
   return (
     <section className="fall" id="pixel-fall" aria-labelledby="fall-title">
       <div className="fall-head">
@@ -197,7 +201,7 @@ export function PixelFall() {
           )}
         </div>
         <div className="fall-bar">
-          <button id="fall-play" type="button" className="fall-play" onClick={toggle} aria-pressed={still ? undefined : playing}>{still ? (pos >= LAST ? T.restart : T.next) : playing ? T.pause : pos >= LAST ? T.again : T.play}</button>
+          <button id="fall-play" type="button" className="fall-play" onClick={toggle}>{still ? (pos >= LAST ? T.restart : T.next) : playing ? T.pause : pos >= LAST ? T.again : T.play}</button>
           <input id="fall-scrub" type="range" min={0} max={LAST} step={0.01} value={pos} aria-label={T.scrub} aria-valuetext={`${T.step(at + 1)}: ${words.name}`}
             onKeyDown={onKey} onChange={(e) => seek(Number(e.target.value))} />
           <ol className="fall-steps">

@@ -136,6 +136,13 @@ try {
   const step5 = await js(`location.hash + ' ' + ${fall}.step + ' ' + document.querySelectorAll('.fall-marks .box').length`)
   report('Pixel Fall: 6 peaks plain, 15 patterned; arrow right on the scrubber → step 5 with 15 boxes', before4 === '6' && after4 === '15' && step5 === '#/ boxes 15' ? [] : [`peaks ${before4} → ${after4}, then ${step5}`])
 
+  // Two quick presses are two steps: the second counts from the step the figure is moving to, not from where it is.
+  await js(`(() => { const r = document.getElementById('fall-scrub'); const go = (key) => r.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); go('ArrowLeft'); setTimeout(() => go('ArrowLeft'), 60) })()`)
+  await sleep(200)
+  await until('Pixel Fall to stop', async () => { const a = await js(`${fall}.pos`); await sleep(400); return a === (await js(`${fall}.pos`)) })
+  const two = await js(`${fall}.pos`)
+  report('Pixel Fall: two quick arrow presses go back two steps, 5 → 3', two === '2.00' ? [] : [`stopped at ${two}, expected 2.00`])
+
   // Arrows inside a slider move the slider, not the chapter.
   await open('#/keypoints')
   const before = await js(`(document.getElementById('kp-pos').focus(), document.getElementById('kp-pos').value)`)

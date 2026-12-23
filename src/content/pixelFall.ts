@@ -38,6 +38,8 @@ export const PIXEL_FALL_SOURCE = { repo: 'AungKaung1928/mujoco-clutter-detect', 
 const [open, , hidden] = table.by_visible_fraction
 export const TABLE = {
   pictures: table.images,
+  objects: table.objects,
+  found: table.found,
   median: table.position.median_mm,
   open: open.median_mm,
   hidden: hidden.median_mm,
@@ -92,17 +94,17 @@ export const STEP_TEXT: Record<'en' | 'ja', Record<StepId, StepText>> = {
     peaks: { name: 'Peaks', value: (f) => String(f.peaks), unit: 'peaks',
       text: (f, p) => `Cut everything under ${f.threshold.toFixed(2)}. Then keep a cell only if no neighbour is higher.${p === 'painted' ? ` ${f.peaks} peaks for ${f.objects} objects.` : ''}` },
     boxes: { name: 'Boxes', value: (f) => `${f.right} / ${f.objects}`, unit: 'objects found',
-      text: (f) => `At each peak the network also gives a width, a height and a small shift. That is the box.${f.peaks > f.right ? ` ${f.peaks - f.right} boxes match no object.` : ''}` },
+      text: (f) => `At each peak the network also gives a width, a height and a small shift. That is the box.${f.peaks > f.right ? ` ${f.peaks - f.right} boxes match no object of their class.` : ''}` },
     camera: { name: 'Rays', value: () => '1', unit: 'ray per pixel',
-      text: () => 'You were looking through the robot’s camera. A pixel is only a direction: a ray from the lens. It has no distance yet.' },
+      text: () => 'The robot’s camera took the picture from this point. A pixel is only a direction: a ray from the lens. It has no distance yet.' },
     fall: { name: 'Fall', value: (f) => `${f.plane.toFixed(0)} mm`, unit: 'above the table',
       text: () => 'So follow every ray down to one flat plane at the height of the objects’ middle. Tall objects smear away from the camera.' },
     check: { name: 'Check', value: (f) => `${f.worst.toFixed(1)} mm`, unit: 'largest error',
       text: (f, p) => p === 'painted'
-        ? `Only ${f.right} of ${f.objects} objects are left to check. Over ${PAINT_MAP.pictures} new scenes per look, the detector’s mAP falls from ${PAINT_MAP.plain.toFixed(2)} plain to ${PAINT_MAP.painted.toFixed(2)} painted.`
+        ? `Only ${f.right} of ${f.objects} objects are left to check, and the error counts only those. Over ${PAINT_MAP.pictures} new scenes per look, the detector’s mAP falls from ${PAINT_MAP.plain.toFixed(2)} plain to ${PAINT_MAP.painted.toFixed(2)} painted.`
         : f.hidden >= HIDDEN
         ? `The lower part of this object is hidden (${Math.round(f.hidden * 100)} % of it). Its box covers the rest, so the centre sits too high in the picture, and higher means farther away.`
-        : 'This object is almost fully visible, so its box is good. What is left: the middle of a box is not exactly the middle of an object.' },
+        : 'This object is almost fully visible, so its box is good. What is left: one plane height stands for objects of different heights, and the middle of a box is not exactly the middle of an object.' },
   },
   ja: {
     picture: { name: '画像', value: (f) => f.pixels.toLocaleString('en'), unit: '画素',
@@ -116,20 +118,20 @@ export const STEP_TEXT: Record<'en' | 'ja', Record<StepId, StepText>> = {
     peaks: { name: 'ピーク', value: (f) => String(f.peaks), unit: '個のピーク',
       text: (f, p) => `${f.threshold.toFixed(2)} 未満を切り捨て、隣のどのセルよりも低くないセルだけを残します。${p === 'painted' ? `物体 ${f.objects} 個に対してピークは ${f.peaks} 個です。` : ''}` },
     boxes: { name: 'ボックス', value: (f) => `${f.right} / ${f.objects}`, unit: '検出できた物体',
-      text: (f) => `ネットワークは各ピークで幅、高さ、小さなずれも出します。これがボックスになります。${f.peaks > f.right ? `${f.peaks - f.right} 個のボックスはどの物体とも合いません。` : ''}` },
+      text: (f) => `ネットワークは各ピークで幅、高さ、小さなずれも出します。これがボックスになります。${f.peaks > f.right ? `${f.peaks - f.right} 個のボックスは、位置と形の種類がどの物体とも一致しません。` : ''}` },
     camera: { name: '光線', value: () => '1', unit: '画素ごとの光線',
-      text: () => 'ここまではロボットのカメラを通して見ていました。画素が表すのは方向、つまりレンズから出る光線だけで、距離はまだ分かりません。' },
+      text: () => 'この画像は、ロボットのカメラがこの点から撮ったものです。画素が表すのは方向、つまりレンズから出る光線だけで、距離はまだ分かりません。' },
     fall: { name: '落下', value: (f) => `${f.plane.toFixed(0)} mm`, unit: 'テーブルからの高さ',
       text: () => 'そこで、すべての光線を物体の中ほどの高さの平面までたどります。背の高い物体はカメラから遠ざかる向きに伸びて写ります。' },
     check: { name: '確認', value: (f) => `${f.worst.toFixed(1)} mm`, unit: '最大の誤差',
       text: (f, p) => p === 'painted'
-        ? `確認できる物体は ${f.objects} 個中 ${f.right} 個だけです。塗装ごとに新しい ${PAINT_MAP.pictures} シーンで測ると、検出器の mAP は無地の ${PAINT_MAP.plain.toFixed(2)} から模様ありの ${PAINT_MAP.painted.toFixed(2)} に下がります。`
+        ? `確認できる物体は ${f.objects} 個中 ${f.right} 個だけで、誤差もその分だけの値です。塗装ごとに新しい ${PAINT_MAP.pictures} シーンで測ると、検出器の mAP は無地の ${PAINT_MAP.plain.toFixed(2)} から模様ありの ${PAINT_MAP.painted.toFixed(2)} に下がります。`
         : f.hidden >= HIDDEN
         ? `この物体は下の部分が隠れています (全体の ${Math.round(f.hidden * 100)} %)。ボックスは残りだけを囲むので中心が画像の上にずれ、上にずれるほど遠い位置になります。`
-        : 'この物体はほぼ全体が見えており、ボックスは正確です。残る誤差は、ボックスの中心と物体の中心が完全には一致しないためです。' },
+        : 'この物体はほぼ全体が見えており、ボックスは正確です。残る誤差の原因は 2 つあります。高さの違う物体を 1 つの平面の高さで扱うことと、ボックスの中心と物体の中心が完全には一致しないことです。' },
   },
 }
 
 /** The chapter that explains a step, where one does. */
 export const STEP_CHAPTER = (step: StepId, paint: Paint): ChapterId | null =>
-  step === 'scores' && paint === 'painted' ? 'real' : (({ picture: 'camera', scores: 'detect', peaks: 'peaks', boxes: 'map' }) as Partial<Record<StepId, ChapterId>>)[step] ?? null
+  step === 'scores' && paint === 'painted' ? 'real' : (({ picture: 'camera', scores: 'detect', peaks: 'peaks' }) as Partial<Record<StepId, ChapterId>>)[step] ?? null

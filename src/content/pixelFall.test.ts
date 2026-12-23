@@ -44,6 +44,13 @@ describe('step texts', () => {
     expect(Math.abs(TABLE.perfect - TABLE.median)).toBeLessThan(0.1)
     expect(PAINT_MAP.painted).toBeLessThan(0.2 * PAINT_MAP.plain)
   })
+  it('a box without a match can still sit on an object: the network named the wrong shape', () => {
+    const s = d.scenes[0]
+    const lone = s.painted.found.filter((f) => f.object < 0)
+    const near = lone.map((f) => Math.min(...s.objects.map((o) => Math.hypot(o.xy_mm[0] - f.xy_mm[0], o.xy_mm[1] - f.xy_mm[1]))))
+    expect(near.filter((mm) => mm < 10)).toHaveLength(1) // so the text must not say "no object here"
+    expect(STEP_TEXT.en.boxes.text(facts(d, s, 'painted'), 'painted')).toContain('of their class')
+  })
   it('links only to chapters that exist', () => {
     for (const id of STEPS) for (const p of PAINTS) {
       const c = STEP_CHAPTER(id, p)
