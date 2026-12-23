@@ -3,6 +3,7 @@ import { THRESHOLDS } from '../lib/iou'
 import raw from '../data/ap_by_iou.json?raw'
 import gapRaw from '../data/real_hope_gap.json?raw'
 import texRaw from '../data/texture_shift.json?raw'
+import tableRaw from '../data/texture_shift_table.json?raw'
 import retrainRaw from '../data/real_hope_texl.json?raw'
 import texAfterRaw from '../data/texture_shift_texl.json?raw'
 import readme from '../../README.md?raw'
@@ -51,12 +52,23 @@ describe('why it fails (runs/texture_shift.json, runs/real_hope_gap.json)', () =
     [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, '0')).join('')
   it('file hashes', async () => {
     expect(await sha(texRaw)).toBe(WHY_SOURCE['texture_shift.json'].sha256)
+    expect(await sha(tableRaw)).toBe(WHY_SOURCE['texture_shift_table.json'].sha256)
     expect(await sha(gapRaw)).toBe(WHY_SOURCE['real_hope_gap.json'].sha256)
   })
   it('table as printed', () => {
     expect(TEX_RENDERS).toBe(300)
-    expect(why.sim.map((r) => [r.id, r.v.toFixed(4)])).toEqual([['hard', '0.9108'], ['tex', '0.1047'], ['texl', '0.0720']])
+    expect(why.sim.map((r) => [r.id, r.v.toFixed(4)])).toEqual([['hard', '0.9108'], ['table', '0.2416'], ['tex', '0.1047'], ['texl', '0.0720']])
     expect(why.real.map((r) => [r.id, r.v.toFixed(4)])).toEqual([['raw', '0.0084'], ['grey', '0.0140'], ['flat', '0.0702']])
+  })
+  it("note: 'the textured table does most of the damage' (EN and JA), same renders in both files", () => {
+    const [plain, table, , labels] = why.sim.map((r) => r.v)
+    expect(plain - table).toBeGreaterThan((plain - labels) / 2)
+    expect(labels).toBeLessThan(table)
+    const [a, b] = [JSON.parse(texRaw), JSON.parse(tableRaw)]
+    for (const r of ['hard', 'texl']) expect(b.regimes[r]).toEqual(a.regimes[r])
+    expect([b.n, b.seed, b.model]).toEqual([a.n, a.seed, a.model])
+    expect(realSrc).toContain('the textured table does most of the damage')
+    expect(realSrc).toContain('大部分はテーブルのテクスチャによるもの')
   })
   it("note: 'barely helps', 'score by five', 'far below the sim score' (EN and JA)", () => {
     const [raw0, grey, flat] = why.real.map((r) => r.v)

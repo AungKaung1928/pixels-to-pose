@@ -129,6 +129,11 @@
     "commit": "973c89f44aecc1e7e219e1c11f7ce13d7abff3bf",
     "path": "runs/texture_shift.json"
   },
+  "texture_shift_table.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "b358d90fba14cab3c90ef7af0e409ebaee772962",
+    "path": "runs/texture_shift_table.json"
+  },
   "texture_shift_texl.json": {
     "repo": "AungKaung1928/mujoco-clutter-detect",
     "commit": "381783adacbc73c4e05a8d4dc9c9a118a99c35c1",

@@ -5,6 +5,7 @@ import data from '../data/ap_by_iou.json'
 import gap from '../data/real_hope_gap.json'
 import retrained from '../data/real_hope_texl.json'
 import tex from '../data/texture_shift.json'
+import texTable from '../data/texture_shift_table.json'
 import texAfter from '../data/texture_shift_texl.json'
 
 export const SOURCE = {
@@ -32,9 +33,11 @@ export const COUNTS = { sim: data.sim_images, real: data.real_images }
 
 // Why the randomised (`hard`) model fails on photos: class-agnostic mAP@[.5:.95] from two more run files, byte copies of
 // mujoco-clutter-detect runs/texture_shift.json (300 fresh renders per regime, inference only) and runs/real_hope_gap.json
-// (the 50 photos, diagnostics that use the labels). real.test.ts pins both hashes.
+// (the 50 photos, diagnostics that use the labels). `tex` and `texl` texture the objects AND the table;
+// runs/texture_shift_table.json adds the `texl` scenes with plain objects. real.test.ts pins both hashes.
 export const WHY_SOURCE = {
   'texture_shift.json': { commit: '973c89f44aecc1e7e219e1c11f7ce13d7abff3bf', sha256: '562a86e8af92ed90f9f067c85bd3b5c623618bd26ac71ecfb99cba96e1b04d57' },
+  'texture_shift_table.json': { commit: 'b358d90fba14cab3c90ef7af0e409ebaee772962', sha256: '6801608bb5848ea862f83a386712757321709ac98f7a1ef6eca7c443ee5ddac3' },
   'real_hope_gap.json': { commit: '6f584a0a3d61b8c0fce3f02da53c6a37d7b511e8', sha256: 'a3964347dbbe1e2e70cabf942e620984bf9a873c92190c32718a1ef8e977d8e3' },
 }
 const masked = gap.models.hard.background_masked
@@ -42,6 +45,7 @@ export const TEX_RENDERS = tex.n
 export const why = {
   sim: [
     { id: 'hard', v: tex.regimes.hard.agnostic_mAP },
+    { id: 'table', v: texTable.regimes.table.agnostic_mAP },
     { id: 'tex', v: tex.regimes.tex.agnostic_mAP },
     { id: 'texl', v: tex.regimes.texl.agnostic_mAP },
   ],
