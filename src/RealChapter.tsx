@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { realGap } from './content/real'
+import { COUNTS, TEX_RENDERS, realGap, why } from './content/real'
 import { Replay } from './components/Replay'
 import { useAutoplay } from './lib/autoplay'
 import { THRESHOLDS } from './lib/iou'
@@ -20,8 +20,22 @@ const T = {
     sim: 'renders',
     real: 'photos',
     map: 'mAP@[.5:.95]',
-    note: 'Randomisation is what makes the sim model robust inside the sim (0.18 → 0.91 on randomised renders). On photos both models are near zero at every threshold, and the randomised model finds only 9 % of objects at IoU 0.5 even when the class is ignored. Textured objects, a frozen pretrained backbone and distractors are coded as next tests; none is measured yet. Both detectors come from one training seed (0); the photos are a public dataset, not taken on a robot.',
-    source: 'mujoco-clutter-detect docs/RESULTS.md Step 7 and runs/ap_by_iou.json',
+    note: 'Randomisation is what makes the sim model robust inside the sim (0.18 → 0.91 on randomised renders). On photos both models are near zero at every threshold, and the randomised model finds only 9 % of objects at IoU 0.5 even when the class is ignored. Both detectors come from one training seed (0); the photos are a public dataset, not taken on a robot.',
+    why: 'Why it fails: the objects, not the background',
+    whyCols: ['Input to the randomised model', 'mAP@[.5:.95], class ignored'],
+    whySim: (n: number) => `Renders (${n} per row)`,
+    whyReal: (n: number) => `Photos (${n})`,
+    whyRows: {
+      hard: 'Flat-coloured objects, as in training',
+      tex: 'Textures on the objects',
+      texl: 'Printed-label-like textures on the objects',
+      raw: 'As taken',
+      grey: 'Background replaced by the sim’s grey',
+      flat: 'Grey background, each object filled with its mean colour',
+    },
+    whyNote:
+      'The model never saw a textured object. Textures alone break it inside the sim, with no real image involved. On the photos, removing the background barely helps; flattening each object to one colour on top of that multiplies the score by five, and still leaves it far below the sim score, so piles and shapes matter too. The photo rows use the labels to edit the image: they are diagnostics, not fixes. Not measured: a detector trained on textured renders.',
+    source: 'mujoco-clutter-detect docs/RESULTS.md Step 7 and runs/ap_by_iou.json, texture_shift.json, real_hope_gap.json',
   },
   ja: {
     eyebrow: 'シミュレーションから実世界へ',
@@ -37,8 +51,22 @@ const T = {
     sim: 'レンダリング',
     real: '写真',
     map: 'mAP@[.5:.95]',
-    note: 'ランダム化はシミュレーションの中では効きます (ランダム化したレンダリングで 0.18 → 0.91)。写真ではどちらのモデルもすべてのしきい値でほぼ 0 で、ランダム化したモデルでもクラスを無視した IoU 0.5 の再現率は 9 % です。テクスチャ付きの物体、事前学習済みバックボーンの固定、ディストラクタは次の検証として実装済みですが、まだ計測していません。どちらの検出器も学習シードは 1 つ (0) です。写真は公開データセットで、ロボットで撮影したものではありません。',
-    source: 'mujoco-clutter-detect docs/RESULTS.md Step 7 と runs/ap_by_iou.json',
+    note: 'ランダム化はシミュレーションの中では効きます (ランダム化したレンダリングで 0.18 → 0.91)。写真ではどちらのモデルもすべてのしきい値でほぼ 0 で、ランダム化したモデルでもクラスを無視した IoU 0.5 の再現率は 9 % です。どちらの検出器も学習シードは 1 つ (0) です。写真は公開データセットで、ロボットで撮影したものではありません。',
+    why: '失敗の理由: 背景ではなく物体の見た目',
+    whyCols: ['ランダム化モデルへの入力', 'mAP@[.5:.95] (クラス無視)'],
+    whySim: (n: number) => `レンダリング (各行 ${n} 枚)`,
+    whyReal: (n: number) => `写真 (${n} 枚)`,
+    whyRows: {
+      hard: '単色の物体 (学習時と同じ)',
+      tex: '物体にテクスチャ',
+      texl: '物体に印刷ラベル風のテクスチャ',
+      raw: '撮影したまま',
+      grey: '背景をシミュレーションの灰色に置換',
+      flat: '灰色の背景、各物体を平均色で塗りつぶし',
+    },
+    whyNote:
+      'このモデルはテクスチャ付きの物体を一度も見ていません。テクスチャだけで、実画像を使わなくてもシミュレーションの中で性能が崩れます。写真では背景を消してもほとんど改善しません。さらに各物体を 1 色に塗りつぶすとスコアは 5 倍になりますが、それでもシミュレーションのスコアよりはるかに低く、物体の重なりや形も影響しています。写真の行はラベルを使って画像を加工した診断であり、対策ではありません。未計測: テクスチャ付きレンダリングで学習した検出器。',
+    source: 'mujoco-clutter-detect docs/RESULTS.md Step 7 と runs/ap_by_iou.json、texture_shift.json、real_hope_gap.json',
   },
 }
 
@@ -88,6 +116,35 @@ export function RealChapter() {
           </div>
         ))}
         <p className="muted">{t.note}</p>
+        <h2>{t.why}</h2>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t.whyCols[0]}</th>
+                <th scope="col" className="num">
+                  {t.whyCols[1]}
+                </th>
+              </tr>
+            </thead>
+            {(['sim', 'real'] as const).map((k) => (
+              <tbody key={k}>
+                <tr>
+                  <th scope="rowgroup" colSpan={2}>
+                    {k === 'sim' ? t.whySim(TEX_RENDERS) : t.whyReal(COUNTS.real)}
+                  </th>
+                </tr>
+                {why[k].map((r) => (
+                  <tr key={r.id}>
+                    <th scope="row">{t.whyRows[r.id]}</th>
+                    <td className="num">{r.v.toFixed(4)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+        <p className="muted">{t.whyNote}</p>
         <p className="muted">
           <a href="https://github.com/AungKaung1928/mujoco-clutter-detect" lang="en">
             {t.source}

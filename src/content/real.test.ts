@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { THRESHOLDS } from '../lib/iou'
 import raw from '../data/ap_by_iou.json?raw'
-import { COUNTS, IOU_THRS, SOURCE, realGap } from './real'
+import gapRaw from '../data/real_hope_gap.json?raw'
+import texRaw from '../data/texture_shift.json?raw'
+import realSrc from '../RealChapter.tsx?raw'
+import { COUNTS, IOU_THRS, SOURCE, TEX_RENDERS, WHY_SOURCE, realGap, why } from './real'
 
 const mean = (a: number[]) => a.reduce((s, v) => s + v, 0) / a.length
 
@@ -37,5 +40,27 @@ describe('data file = source file at the pinned commit', () => {
     expect(realGap.hard.realMap).toBe(0.0063)
     expect(realGap.easy.simMap).toBe(0.1798)
     expect(realGap.easy.realMap).toBe(0.0002)
+  })
+})
+
+describe('why it fails (runs/texture_shift.json, runs/real_hope_gap.json)', () => {
+  const sha = async (t: string) =>
+    [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, '0')).join('')
+  it('file hashes', async () => {
+    expect(await sha(texRaw)).toBe(WHY_SOURCE['texture_shift.json'].sha256)
+    expect(await sha(gapRaw)).toBe(WHY_SOURCE['real_hope_gap.json'].sha256)
+  })
+  it('table as printed', () => {
+    expect(TEX_RENDERS).toBe(300)
+    expect(why.sim.map((r) => [r.id, r.v.toFixed(4)])).toEqual([['hard', '0.9108'], ['tex', '0.1047'], ['texl', '0.0720']])
+    expect(why.real.map((r) => [r.id, r.v.toFixed(4)])).toEqual([['raw', '0.0084'], ['grey', '0.0140'], ['flat', '0.0702']])
+  })
+  it("note: 'barely helps', 'score by five', 'far below the sim score' (EN and JA)", () => {
+    const [raw0, grey, flat] = why.real.map((r) => r.v)
+    expect(grey - raw0).toBeLessThan(0.01)
+    expect(Math.round(flat / grey)).toBe(5)
+    expect(flat).toBeLessThan(why.sim[0].v / 10)
+    expect(realSrc).toContain('multiplies the score by five')
+    expect(realSrc).toContain('スコアは 5 倍')
   })
 })
