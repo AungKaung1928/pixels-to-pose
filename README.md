@@ -18,4 +18,17 @@ Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in
 
 The numbers come from [mujoco-cube-pose-cnn](https://github.com/AungKaung1928/mujoco-cube-pose-cnn) and [mujoco-clutter-detect](https://github.com/AungKaung1928/mujoco-clutter-detect), plus Levine et al. 2016 (spatial softmax, [arXiv 1504.00702](https://arxiv.org/abs/1504.00702)) and Zhou et al. 2019 (CenterNet, [arXiv 1904.07850](https://arxiv.org/abs/1904.07850)). Tests keep the page, this README and the data in agreement; every file in `src/data` is a byte copy of a run file in those repos, and CI compares each one with its source at a pinned commit (`scripts/sources.mjs`).
 
+## Run it
+
+Node 22, no GPU.
+
+```bash
+git clone <this repo URL>
+cd pixels-to-pose
+npm ci          # first time only
+npm run dev     # http://localhost:5173
+```
+
+Checks: `npm test`, `npm run lint`, `npm run build`. The two browser checks, `node scripts/verify.mjs` and `node scripts/keys.mjs`, need the build and a Chrome (`CHROME=/path/to/chrome` if it is not on PATH): [docs/FEATURES.md](docs/FEATURES.md).
+
 MIT licence.

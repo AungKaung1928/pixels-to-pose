@@ -2,8 +2,8 @@
 // arrow keys move between chapters, arrows inside a slider stay in the slider, Play walks the
 // chapters, step buttons walk a chapter, every Tab stop on every chapter shows focus, and Replay restarts a stopped figure. Needs Node 22+ (built-in WebSocket) and a Chrome whose debug port this
 // process can reach (Linux CI). Run after `npm run build`.
-import { spawn } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { spawn, spawnSync } from 'node:child_process'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -12,7 +12,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PORT = 4182
 const DEBUG = 9229
 const BASE = `http://localhost:${PORT}/`
-const CHROME = process.env.CHROME ?? 'google-chrome'
+// No Windows Chrome here (verify.mjs accepts one): its debug port is not reachable from WSL.
+const CHROME = [process.env.CHROME, 'google-chrome', 'chromium', 'chromium-browser']
+  .filter(Boolean)
+  .find((c) => (c.includes('/') ? existsSync(c) : spawnSync('which', [c]).status === 0))
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 async function until(what, probe) {
@@ -30,6 +33,10 @@ async function until(what, probe) {
 
 if (typeof WebSocket === 'undefined') {
   console.error(`keys.mjs needs Node 22+ (built-in WebSocket); this is ${process.version}`)
+  process.exit(2)
+}
+if (!CHROME) {
+  console.error('no Linux Chrome found: set CHROME=/path/to/chrome')
   process.exit(2)
 }
 
