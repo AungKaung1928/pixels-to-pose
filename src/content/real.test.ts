@@ -3,8 +3,11 @@ import { THRESHOLDS } from '../lib/iou'
 import raw from '../data/ap_by_iou.json?raw'
 import gapRaw from '../data/real_hope_gap.json?raw'
 import texRaw from '../data/texture_shift.json?raw'
+import retrainRaw from '../data/real_hope_texl.json?raw'
+import texAfterRaw from '../data/texture_shift_texl.json?raw'
+import readme from '../../README.md?raw'
 import realSrc from '../RealChapter.tsx?raw'
-import { COUNTS, IOU_THRS, SOURCE, TEX_RENDERS, WHY_SOURCE, realGap, why } from './real'
+import { COUNTS, IOU_THRS, RETRAIN_CI, RETRAIN_SOURCE, RETRAIN_TEXTURED, SOURCE, TEX_RENDERS, WHY_SOURCE, realGap, retrain, why } from './real'
 
 const mean = (a: number[]) => a.reduce((s, v) => s + v, 0) / a.length
 
@@ -62,5 +65,32 @@ describe('why it fails (runs/texture_shift.json, runs/real_hope_gap.json)', () =
     expect(flat).toBeLessThan(why.sim[0].v / 10)
     expect(realSrc).toContain('multiplies the score by five')
     expect(realSrc).toContain('スコアは 5 倍')
+  })
+})
+
+describe('trained again on textured renders (runs/real_hope_texl.json, runs/texture_shift_texl.json)', () => {
+  const sha = async (t: string) =>
+    [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, '0')).join('')
+  it('file hashes', async () => {
+    expect(await sha(retrainRaw)).toBe(RETRAIN_SOURCE.sha256['real_hope_texl.json'])
+    expect(await sha(texAfterRaw)).toBe(RETRAIN_SOURCE.sha256['texture_shift_texl.json'])
+  })
+  it('table and note as printed', () => {
+    expect(retrain.map((r) => [r.id, r.before.toFixed(4), r.after.toFixed(4)])).toEqual([
+      ['agnostic', '0.0084', '0.0427'],
+      ['perClass', '0.0063', '0.0151'],
+      ['plain', '0.9107', '0.8765'],
+    ])
+    expect(RETRAIN_CI).toEqual(['0.0147', '0.0611'])
+    expect(RETRAIN_TEXTURED).toEqual(['0.0720', '0.8698'])
+  })
+  it("the 'before' column is the model of the rest of the chapter", () => {
+    expect(retrain[0].before).toBe(why.real[0].v)
+    expect(retrain[1].before).toBe(realGap.hard.realMap)
+  })
+  it("'better' needs an interval above 0, 'not usable' a score far under the renders; README row", () => {
+    expect(Number(RETRAIN_CI[0])).toBeGreaterThan(0)
+    expect(retrain[1].after).toBeLessThan(retrain[2].after / 10)
+    expect(readme).toContain(`${retrain[1].after.toFixed(3)} after training on textured renders`)
   })
 })

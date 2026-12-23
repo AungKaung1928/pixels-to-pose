@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { COUNTS, TEX_RENDERS, realGap, why } from './content/real'
+import { COUNTS, RETRAIN_CI, RETRAIN_TEXTURED, TEX_RENDERS, realGap, retrain, why } from './content/real'
 import { Replay } from './components/Replay'
 import { useAutoplay } from './lib/autoplay'
 import { THRESHOLDS } from './lib/iou'
@@ -34,8 +34,17 @@ const T = {
       flat: 'Grey background, each object filled with its mean colour',
     },
     whyNote:
-      'The model never saw a textured object. Textures alone break it inside the sim, with no real image involved. On the photos, removing the background barely helps; flattening each object to one colour on top of that multiplies the score by five, and still leaves it far below the sim score, so piles and shapes matter too. The photo rows use the labels to edit the image: they are diagnostics, not fixes. Not measured: a detector trained on textured renders.',
-    source: 'mujoco-clutter-detect docs/RESULTS.md Step 7 and runs/ap_by_iou.json, texture_shift.json, real_hope_gap.json',
+      'The model never saw a textured object. Textures alone break it inside the sim, with no real image involved. On the photos, removing the background barely helps; flattening each object to one colour on top of that multiplies the score by five, and still leaves it far below the sim score, so piles and shapes matter too. The photo rows use the labels to edit the image: they are diagnostics, not fixes.',
+    retrain: 'Trained again on textured renders',
+    retrainCols: ['mAP@[.5:.95]', 'Plain-colour training', 'Textured training'],
+    retrainRows: {
+      agnostic: 'Photos, class ignored',
+      perClass: 'Photos, class must match',
+      plain: 'Plain-colour renders, class must match',
+    },
+    retrainNote: ([lo, hi]: string[], [s0, s1]: string[]) =>
+      `Better, and still not usable. The gain in the first row is between ${lo} and ${hi} (95 %, whole photo scenes resampled). On textured renders the class-ignored score went from ${s0} to ${s1}, but the photos hardly followed, so most of the gap is something else. The new renders have textures on the table too, so this does not show which change helped. One training seed; the photos were scored once, under a rule written before the training.`,
+    source: 'mujoco-clutter-detect docs/RESULTS.md Step 7 and runs/ap_by_iou.json, texture_shift.json, real_hope_gap.json, real_hope_texl.json, texture_shift_texl.json',
   },
   ja: {
     eyebrow: 'シミュレーションから実世界へ',
@@ -65,8 +74,17 @@ const T = {
       flat: '灰色の背景、各物体を平均色で塗りつぶし',
     },
     whyNote:
-      'このモデルはテクスチャ付きの物体を一度も見ていません。テクスチャだけで、実画像を使わなくてもシミュレーションの中で性能が崩れます。写真では背景を消してもほとんど改善しません。さらに各物体を 1 色に塗りつぶすとスコアは 5 倍になりますが、それでもシミュレーションのスコアよりはるかに低く、物体の重なりや形も影響しています。写真の行はラベルを使って画像を加工した診断であり、対策ではありません。未計測: テクスチャ付きレンダリングで学習した検出器。',
-    source: 'mujoco-clutter-detect docs/RESULTS.md Step 7 と runs/ap_by_iou.json、texture_shift.json、real_hope_gap.json',
+      'このモデルはテクスチャ付きの物体を一度も見ていません。テクスチャだけで、実画像を使わなくてもシミュレーションの中で性能が崩れます。写真では背景を消してもほとんど改善しません。さらに各物体を 1 色に塗りつぶすとスコアは 5 倍になりますが、それでもシミュレーションのスコアよりはるかに低く、物体の重なりや形も影響しています。写真の行はラベルを使って画像を加工した診断であり、対策ではありません。',
+    retrain: 'テクスチャ付きレンダリングで学習し直した結果',
+    retrainCols: ['mAP@[.5:.95]', '単色で学習', 'テクスチャ付きで学習'],
+    retrainRows: {
+      agnostic: '写真、クラス無視',
+      perClass: '写真、クラスも一致',
+      plain: '単色のレンダリング、クラスも一致',
+    },
+    retrainNote: ([lo, hi]: string[], [s0, s1]: string[]) =>
+      `改善しましたが、まだ実用にはなりません。1 行目の改善幅は ${lo} から ${hi} です (95 %、写真のシーン単位で再抽出)。テクスチャ付きレンダリングではクラス無視のスコアが ${s0} から ${s1} に上がりましたが、写真ではわずかしか上がらず、差の大部分は別の原因です。新しいレンダリングではテーブルにもテクスチャがあるため、どちらの変更が効いたかは分かりません。学習シードは 1 つです。写真での評価は、学習前に書いた判定ルールに従って 1 回だけ行いました。`,
+    source: 'mujoco-clutter-detect docs/RESULTS.md Step 7 と runs/ap_by_iou.json、texture_shift.json、real_hope_gap.json、real_hope_texl.json、texture_shift_texl.json',
   },
 }
 
@@ -145,6 +163,30 @@ export function RealChapter() {
           </table>
         </div>
         <p className="muted">{t.whyNote}</p>
+        <h2>{t.retrain}</h2>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                {t.retrainCols.map((c, k) => (
+                  <th key={c} scope="col" className={k ? 'num' : undefined}>
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {retrain.map((r) => (
+                <tr key={r.id}>
+                  <th scope="row">{t.retrainRows[r.id]}</th>
+                  <td className="num">{r.before.toFixed(4)}</td>
+                  <td className="num">{r.after.toFixed(4)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="muted">{t.retrainNote(RETRAIN_CI, RETRAIN_TEXTURED)}</p>
         <p className="muted">
           <a href="https://github.com/AungKaung1928/mujoco-clutter-detect" lang="en">
             {t.source}

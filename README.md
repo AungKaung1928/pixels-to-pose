@@ -15,7 +15,7 @@ Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in
 | 3. Ask for a coordinate | 0.75 → 0.59 mm median error, flatten head → soft-argmax |
 | 4. What mAP sees | 0.69 / 0.14 AP50 / mAP for a 7 px box shift |
 | 5. Max-pool is the NMS | 0.18 ms to decode peaks with a max-pool |
-| 6. Same detector, real photos | 0.91 → 0.006 mAP, renders → real photos |
+| 6. Same detector, real photos | 0.91 → 0.006 mAP, renders → real photos (0.015 after training on textured renders: better, still not usable) |
 | 7. Shrink the detector | 2.6× faster with INT8, one CPU thread |
 
 The numbers come from [mujoco-cube-pose-cnn](https://github.com/AungKaung1928/mujoco-cube-pose-cnn) and [mujoco-clutter-detect](https://github.com/AungKaung1928/mujoco-clutter-detect), plus Levine et al. 2016 (spatial softmax, [arXiv 1504.00702](https://arxiv.org/abs/1504.00702)) and Zhou et al. 2019 (CenterNet, [arXiv 1904.07850](https://arxiv.org/abs/1904.07850)). Tests keep the page, this README and the data in agreement; every file in `src/data` is a byte copy of a run file in those repos, and CI compares each one with its source at a pinned commit (`scripts/sources.mjs`).

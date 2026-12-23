@@ -3,7 +3,9 @@
 // src/data/ap_by_iou.json is a byte copy of the source file; SOURCE pins where it came from and real.test.ts its hash.
 import data from '../data/ap_by_iou.json'
 import gap from '../data/real_hope_gap.json'
+import retrained from '../data/real_hope_texl.json'
 import tex from '../data/texture_shift.json'
+import texAfter from '../data/texture_shift_texl.json'
 
 export const SOURCE = {
   repo: 'AungKaung1928/mujoco-clutter-detect',
@@ -49,3 +51,22 @@ export const why = {
     { id: 'flat', v: masked.background_grey_objects_mean_colour.agnostic_mAP },
   ],
 } as const
+
+// The same detector trained again on textured renders (printed-label-like objects AND a textured table), measured once on
+// the same 50 photos under a rule written before the training. Byte copies of runs/real_hope_texl.json and
+// runs/texture_shift_texl.json; real.test.ts pins both hashes.
+export const RETRAIN_SOURCE = {
+  commit: '381783adacbc73c4e05a8d4dc9c9a118a99c35c1',
+  sha256: {
+    'real_hope_texl.json': '44da14e2faf0d05f8a1c749a7c00d87ca594ebd7fc2aec2d742342ce59ec2c29',
+    'texture_shift_texl.json': 'acc54a0056caa0001234b9a1280fe8e59f92e451f893fdba94acc2d1cdc98cb9',
+  },
+}
+const [before, after] = [retrained.models['det_hard_none.pt'], retrained.models['det_texl_none.pt']]
+export const retrain = [
+  { id: 'agnostic', before: before.agnostic_mAP, after: after.agnostic_mAP },
+  { id: 'perClass', before: before.mAP, after: after.mAP },
+  { id: 'plain', before: data.models.det_hard_none.sim_mAP, after: texAfter.hard_val.mAP },
+] as const
+export const RETRAIN_CI = retrained.paired.ci95_by_scene.map((v) => v.toFixed(4))
+export const RETRAIN_TEXTURED = [tex.regimes.texl.agnostic_mAP, texAfter.regimes.texl.agnostic_mAP].map((v) => v.toFixed(4))
