@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import readme from '../README.md?raw'
+import page from '../index.html?raw'
 import raw from './data/walkthrough.json'
 import { TABLE, facts } from './content/pixelFall'
 import type { Walkthrough } from './content/pixelFall'
@@ -12,6 +13,15 @@ describe('README headline number', () => {
   it('quotes the soft-argmax head parameters and median error from src/content/detect.ts', () => {
     const m = methods.find((x) => x.id === 'softargmax')!
     expect(readme).toContain(`${Math.round(m.params / 1000)}k-parameter soft-argmax head finds the cube to ${m.median.toFixed(2)} mm median error`)
+  })
+})
+
+// The chapter count is typed as a word in the README opening and in the page's share description.
+describe('chapter count in words', () => {
+  it('README and index.html say the number of chapters the app has', () => {
+    const word = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][CHAPTER_IDS.length]
+    expect(readme).toContain(`in ${word} chapters`)
+    expect(page).toContain(`in ${word} chapters`)
   })
 })
 

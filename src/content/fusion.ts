@@ -85,5 +85,6 @@ export const third = {
   plus: m3['pitch +1'],
   roll: m3['roll +1'],
   rollSeen: [pct(m3['roll +1'].today), pct(m3['roll +1'].new)],
+  rollOther: m3['roll -1'],
   fresh: Object.entries(repair3.fresh).map(([drive, v]) => ({ drive: drive.split('_')[4], passes: v.passes })),
 }

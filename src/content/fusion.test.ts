@@ -112,7 +112,11 @@ describe('the limit paragraph (camera-lidar-perception runs/pitch_decide.json, r
     expect(third.plus.ci95[0]).toBeLessThan(0)
     expect(third.plus.ci95[1]).toBeGreaterThan(0)
     expect(third.fresh).toEqual([{ drive: '0046', passes: true }])
-    expect(src).toContain('kept both pitch directions but saw one degree of roll')
+    expect(src).toContain('kept both pitch directions but saw one degree of roll in one direction')
+    expect(src).toContain('一方の向きのロール 1 度')
+    expect(third.rollOther.ci95[0]).toBeGreaterThan(0) // roll -1 rose, so the text must not say roll in general
+    expect(src).toContain('a window whose length was fixed without data')
+    expect(src).toContain('窓の長さはデータを使わずに決めました')
     expect(src).toContain('ピッチは両方向とも保ちましたが')
   })
   it('no number of the limit paragraph is typed into the chapter text', () => {
