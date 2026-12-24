@@ -1,3 +1,4 @@
+import { CARD, boxRow, boxSizes } from '../content/box'
 import { DEFAULT, RESOLUTIONS } from '../content/camera'
 import { methods } from '../content/detect'
 import { FAR, HEADLINE, rowOf } from '../content/fusion'
@@ -55,5 +56,7 @@ export function thumb(id: ChapterId): Thumb {
       return { bars: scale(rows.map((r) => r.ms1)), lit: at(rows.findIndex((r) => r.id === 'int8-static')) }
     case 'fusion': // measured shift per depth range for a 10 cm sideways offset; lit: 20 to 40 m
       return { bars: scale(rowOf('tx', HEADLINE.trans).shift), lit: [FAR] }
+    case 'box': // share of a far object's points kept at each measured yaw size; lit: the overview card's size
+      return { bars: scale(boxSizes(CARD.axis).map((s) => boxRow(CARD.axis, s).kept[1])), lit: at(boxSizes(CARD.axis).indexOf(CARD.size)) }
   }
 }

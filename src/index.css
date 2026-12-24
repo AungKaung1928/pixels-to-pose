@@ -1103,6 +1103,20 @@ td.num {
   stroke-width: 5;
   opacity: 1;
 }
+/* Chapter 9 sketch: the camera box as a frame, kept points filled, points that left the box hollow. */
+.bx-box {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 2;
+}
+.bx-dot {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.bx-dot.out {
+  fill: none;
+}
 /* Row names stay on one line; on a phone the table scrolls sideways inside its own box instead. */
 .fu-table th[scope='row'] {
   white-space: nowrap;

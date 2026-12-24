@@ -20,6 +20,7 @@ const CHAPTERS = [
   { id: 'real', svg: false, play: ['real-thr', '0.50', '0.55'] },
   { id: 'int8', svg: false },
   { id: 'fusion', svg: true },
+  { id: 'box', svg: true },
 ]
 
 function findChrome() {

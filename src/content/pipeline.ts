@@ -37,6 +37,7 @@ export const CHAPTER_NODE: Record<ChapterId, { node: NodeId; en: string; ja: str
   real: { node: 'image', en: 'The input changes from renders to real photos; the detector stays the same.', ja: '入力がレンダリングから実写真に変わり、検出器は同じままです。' },
   int8: { node: 'net', en: 'The same detector, quantised to 8-bit integers or pruned.', ja: '同じ検出器を 8 ビット整数に量子化、または枝刈りします。' },
   fusion: { node: 'camera', en: 'A second sensor joins: each LiDAR point reaches a pixel through the calibration between the two.', ja: '2 つ目のセンサーが加わります。LiDAR の各点は、両者のキャリブレーションを通って画素に届きます。' },
+  box: { node: 'net', en: 'The detector’s box picks the LiDAR points that give the object its distance.', ja: '検出器のボックスが、物体の距離を決める LiDAR の点を選びます。' },
 }
 
 // The node kind a chapter is about: its colour everywhere the chapter appears (cards, nav, thumbnails).

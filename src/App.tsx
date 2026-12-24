@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { BoxChapter } from './BoxChapter'
 import { CameraChapter } from './CameraChapter'
 import { DetectChapter } from './DetectChapter'
 import { FusionChapter } from './FusionChapter'
@@ -28,6 +29,7 @@ const T = {
       real: 'Same detector, real photos',
       int8: 'Shrink the detector',
       fusion: 'One degree off',
+      box: 'What the box keeps',
     },
   },
   ja: {
@@ -42,6 +44,7 @@ const T = {
       real: '同じ検出器で実写真',
       int8: '検出器を小さくする',
       fusion: '1 度のずれ',
+      box: 'ボックスに残る点',
     },
   },
 }
@@ -56,6 +59,7 @@ const CHAPTERS: Record<ChapterId, () => React.JSX.Element> = {
   real: RealChapter,
   int8: Int8Chapter,
   fusion: FusionChapter,
+  box: BoxChapter,
 }
 
 export default function App() {

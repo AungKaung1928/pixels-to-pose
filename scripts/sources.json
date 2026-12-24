@@ -4,6 +4,11 @@
     "commit": "ef6e55c99b0c938afe318eb6ab5aaf563a5b82c1",
     "path": "runs/ap_by_iou.json"
   },
+  "box_fusion.json": {
+    "repo": "AungKaung1928/camera-lidar-perception",
+    "commit": "769baadf7558bed49ac7f852015bee3d035412bc",
+    "path": "runs/box_fusion.json"
+  },
   "calib_sensitivity.json": {
     "repo": "AungKaung1928/camera-lidar-perception",
     "commit": "769baadf7558bed49ac7f852015bee3d035412bc",
