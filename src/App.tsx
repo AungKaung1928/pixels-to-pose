@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { CameraChapter } from './CameraChapter'
 import { DetectChapter } from './DetectChapter'
+import { FusionChapter } from './FusionChapter'
 import { Int8Chapter } from './Int8Chapter'
 import { KeypointChapter } from './KeypointChapter'
 import { MapChapter } from './MapChapter'
@@ -26,6 +27,7 @@ const T = {
       peaks: 'Max-pool is the NMS',
       real: 'Same detector, real photos',
       int8: 'Shrink the detector',
+      fusion: 'One degree off',
     },
   },
   ja: {
@@ -39,6 +41,7 @@ const T = {
       peaks: 'Max-pool が NMS になる',
       real: '同じ検出器で実写真',
       int8: '検出器を小さくする',
+      fusion: '1 度のずれ',
     },
   },
 }
@@ -52,6 +55,7 @@ const CHAPTERS: Record<ChapterId, () => React.JSX.Element> = {
   peaks: PeakChapter,
   real: RealChapter,
   int8: Int8Chapter,
+  fusion: FusionChapter,
 }
 
 export default function App() {

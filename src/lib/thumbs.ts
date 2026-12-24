@@ -1,5 +1,6 @@
 import { DEFAULT, RESOLUTIONS } from '../content/camera'
 import { methods } from '../content/detect'
+import { FAR, HEADLINE, rowOf } from '../content/fusion'
 import { rows } from '../content/int8'
 import { KP_DEFAULT } from '../content/keypoints'
 import { PEAK_GRID } from '../content/peaks'
@@ -52,5 +53,7 @@ export function thumb(id: ChapterId): Thumb {
     }
     case 'int8': // one-thread model time per variant; lit: INT8 static
       return { bars: scale(rows.map((r) => r.ms1)), lit: at(rows.findIndex((r) => r.id === 'int8-static')) }
+    case 'fusion': // measured shift per depth range for a 10 cm sideways offset; lit: 20 to 40 m
+      return { bars: scale(rowOf('tx', HEADLINE.trans).shift), lit: [FAR] }
   }
 }

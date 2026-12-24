@@ -2,7 +2,7 @@
 
 **Live: https://pixels-to-pose.vercel.app** · English / 日本語
 
-Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in seven chapters where every number except the chapter 1 pixel size (a formula) is measured. For example, a 27k-parameter soft-argmax head finds the cube to 0.59 mm median error.
+Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in eight chapters where every number except the chapter 1 pixel size (a formula) is measured. For example, a 27k-parameter soft-argmax head finds the cube to 0.59 mm median error.
 
 <img src="docs/media/pixel-fall.webp" width="720" alt="Pixel Fall: the pixels of one picture group into cells, rise into score towers, are cut to six peaks, become boxes, then fall along their camera rays onto the table, where the largest position error, 40.9 mm, is marked; last, the same scene with patterned paint grows false towers">
 
@@ -17,8 +17,9 @@ Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in
 | 5. Max-pool is the NMS | 0.18 ms to decode peaks with a max-pool |
 | 6. Same detector, real photos | 0.91 → 0.006 mAP, renders → real photos (0.015 after training on textured renders: better, still not usable) |
 | 7. Shrink the detector | 2.6× faster with INT8, one CPU thread |
+| 8. One degree off | 12.6 px shift of far LiDAR points in the image for 1° of pitch error (real KITTI drive) |
 
-The numbers come from [mujoco-cube-pose-cnn](https://github.com/AungKaung1928/mujoco-cube-pose-cnn) and [mujoco-clutter-detect](https://github.com/AungKaung1928/mujoco-clutter-detect), plus Levine et al. 2016 (spatial softmax, [arXiv 1504.00702](https://arxiv.org/abs/1504.00702)) and Zhou et al. 2019 (CenterNet, [arXiv 1904.07850](https://arxiv.org/abs/1904.07850)). Tests keep the page, this README and the data in agreement; every file in `src/data` is a byte copy of a run file in those repos, and CI compares each one with its source at a pinned commit (`scripts/sources.mjs`).
+The numbers come from [mujoco-cube-pose-cnn](https://github.com/AungKaung1928/mujoco-cube-pose-cnn), [mujoco-clutter-detect](https://github.com/AungKaung1928/mujoco-clutter-detect) and, for chapter 8, [camera-lidar-perception](https://github.com/AungKaung1928/camera-lidar-perception) (real KITTI raw data), plus Levine et al. 2016 (spatial softmax, [arXiv 1504.00702](https://arxiv.org/abs/1504.00702)) and Zhou et al. 2019 (CenterNet, [arXiv 1904.07850](https://arxiv.org/abs/1904.07850)). Tests keep the page, this README and the data in agreement; every file in `src/data` is a byte copy of a run file in those repos, and CI compares each one with its source at a pinned commit (`scripts/sources.mjs`).
 
 ## Run it
 

@@ -14,7 +14,8 @@ describe('neighbours', () => {
   it('links each chapter to the ones before and after, and the ends to the overview (null)', () => {
     expect(neighbours('camera')).toEqual([null, 'detect'])
     expect(neighbours('map')).toEqual(['keypoints', 'peaks'])
-    expect(neighbours('int8')).toEqual(['real', null])
+    expect(neighbours('int8')).toEqual(['real', 'fusion'])
+    expect(neighbours('fusion')).toEqual(['int8', null])
   })
   it('walks every chapter exactly once going forward', () => {
     const seen = []

@@ -1078,3 +1078,32 @@ td.num {
     grid-row: 1 / span 2;
   }
 }
+
+/* Chapter 8 plot: formula curve in teal, measured depth-range means in ink (vermilion stays reserved for the peak). */
+.fu-plot {
+  width: 100%;
+  min-width: 360px;
+  height: auto;
+}
+.fu-grid {
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+.fu-curve {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 2;
+}
+.fu-meas {
+  stroke: var(--ink);
+  stroke-width: 3;
+  opacity: 0.55;
+}
+.fu-meas.on {
+  stroke-width: 5;
+  opacity: 1;
+}
+/* Row names stay on one line; on a phone the table scrolls sideways inside its own box instead. */
+.fu-table th[scope='row'] {
+  white-space: nowrap;
+}

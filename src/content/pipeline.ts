@@ -36,6 +36,7 @@ export const CHAPTER_NODE: Record<ChapterId, { node: NodeId; en: string; ja: str
   peaks: { node: 'peaks', en: 'A 3 x 3 max-pool keeps one peak per object.', ja: '3 x 3 の max-pool が物体ごとに 1 つのピークを残します。' },
   real: { node: 'image', en: 'The input changes from renders to real photos; the detector stays the same.', ja: '入力がレンダリングから実写真に変わり、検出器は同じままです。' },
   int8: { node: 'net', en: 'The same detector, quantised to 8-bit integers or pruned.', ja: '同じ検出器を 8 ビット整数に量子化、または枝刈りします。' },
+  fusion: { node: 'camera', en: 'A second sensor joins: each LiDAR point reaches a pixel through the calibration between the two.', ja: '2 つ目のセンサーが加わります。LiDAR の各点は、両者のキャリブレーションを通って画素に届きます。' },
 }
 
 // The node kind a chapter is about: its colour everywhere the chapter appears (cards, nav, thumbnails).

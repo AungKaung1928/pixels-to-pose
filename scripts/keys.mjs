@@ -160,15 +160,15 @@ try {
   report('drag hint shown on open, gone after the first slider move', shown.includes('drag') && gone === 'none' ? [] : [`before: ${shown}, after: ${gone}`])
 
   // Play opens the next chapter after one beat (2.4 s), lights its node, and stops on the last chapter.
-  await open('#/real')
+  await open('#/int8')
   await js(`document.getElementById('pipe-play').click()`)
   await sleep(2800)
   const played = await js(`location.hash + ' ' + document.querySelector('.pipe-node[aria-current="step"]')?.id`)
   await sleep(2800)
   const stopped = await js(`location.hash + ' ' + document.getElementById('pipe-play').getAttribute('aria-pressed')`)
-  report('Play: #/real → #/int8, lights the detector node, stops on the last chapter', [
-    ...(played === '#/int8 node-net' ? [] : [`after one beat: ${played}, expected #/int8 node-net`]),
-    ...(stopped === '#/int8 false' ? [] : [`after two beats: ${stopped}, expected #/int8 false`]),
+  report('Play: #/int8 → #/fusion, lights the camera node, stops on the last chapter', [
+    ...(played === '#/fusion node-camera' ? [] : [`after one beat: ${played}, expected #/fusion node-camera`]),
+    ...(stopped === '#/fusion false' ? [] : [`after two beats: ${stopped}, expected #/fusion false`]),
   ])
 
   // Steps: Next three times on chapter 1 reaches step 4, lights the measured-results line, and disables Next.
@@ -182,7 +182,7 @@ try {
 
   // Every Tab stop on every chapter page shows focus: a CSS outline, or the stroke the pipeline nodes draw instead.
   // Tab until focus leaves the page (back to body), so every stop is visited; fail if that takes more than 80 presses.
-  for (const id of ['camera', 'detect', 'keypoints', 'map', 'peaks', 'real', 'int8']) {
+  for (const id of ['camera', 'detect', 'keypoints', 'map', 'peaks', 'real', 'int8', 'fusion']) {
     await open(`#/${id}`)
     const hidden = new Set()
     let stops = 0
