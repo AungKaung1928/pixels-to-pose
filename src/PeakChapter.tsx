@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { heatmap, peaks } from './lib/maxpool'
-import { DECODE_MS, PEAK_GRID } from './content/peaks'
+import { CELL_CHECK as CHECK, DECODE_MS, PEAK_GRID } from './content/peaks'
 import { Replay } from './components/Replay'
 import { useAutoplay } from './lib/autoplay'
 import { useLang } from './i18n'
@@ -22,9 +22,9 @@ const T = {
     legend: 'Shade: score. Cross: true centre. Ring: a cell the max-pool keeps.',
     when: 'It fails when the centres are close enough that one bump outranks the cell under the other centre. With this blob width that happens below about 1.5 cells (exactly 1.0 is a tie, and ties keep both cells): two objects, one detection. The tie rule cuts the other way too: a centre exactly halfway between two cells (try 2.5) scores both equally, both are kept, and one object gives two detections.',
     real:
-      `mujoco-clutter-detect places objects at least 0.075 m apart; its docs/RESULTS.md states that this keeps every centre in its own cell, so peak picking there is exact and the pipeline has no box-overlap suppression at all. Decoding (max-pool, top-k, gather) takes ${DECODE_MS} ms.`,
-    illus: `Grid size, blob width and the 0.3 threshold here are an illustration; the 0.075 m spacing and ${DECODE_MS} ms are from the repository.`,
-    source: 'mujoco-clutter-detect runs/onnx.json (decode time) and docs/RESULTS.md Step 3 (detector design); CenterNet, arXiv 1904.07850',
+      `mujoco-clutter-detect places objects at least 0.075 m apart. A cell of its own is not enough, as the figure shows, so the labels were counted: among ${CHECK.objects.toLocaleString('en')} validation objects, ${CHECK.pairs} pairs share a cell or sit in neighbouring cells with the same class. The 3 x 3 keep therefore removes no real object, and the pipeline has no box-overlap suppression at all. Exact ties are rare in practice: ${CHECK.tiesFp32} pairs of tied neighbouring peaks in the float graph, ${CHECK.tiesInt8} after INT8 quantisation, where scores sit on few levels. Decoding (max-pool, top-k, gather) takes ${DECODE_MS} ms.`,
+    illus: `Grid size, blob width and the 0.3 threshold here are an illustration; the 0.075 m spacing, the counts and ${DECODE_MS} ms are from the repository.`,
+    source: 'mujoco-clutter-detect runs/onnx.json (decode time), runs/decode_checks.json (cell counts, ties) and docs/RESULTS.md Step 3 (detector design); CenterNet, arXiv 1904.07850',
   },
   ja: {
     eyebrow: 'ヒートマップからボックスへ',
@@ -39,9 +39,9 @@ const T = {
     legend: '濃さ: スコア。バツ印: 真の中心。輪: max-pool で残るセル。',
     when: '中心同士が近く、一方の山がもう一方の中心のセルの値を上回ると失敗します。この山の幅では約 1.5 セル未満で起こります (ちょうど 1.0 は同値で、同値のセルは両方残ります)。物体 2 個に検出 1 個です。同値の規則は逆にも働きます。中心がちょうど 2 つのセルの中間にあると (2.5 を試してください) 両方のスコアが等しくなり、両方残って、1 個の物体が 2 個の検出になります。',
     real:
-      `mujoco-clutter-detect では物体同士を 0.075 m 以上離して配置します。docs/RESULTS.md によると、これで各中心が別のセルに入るため、ピーク抽出は厳密で、パイプラインにボックス重なりの抑制はまったくありません。デコード (max-pool、top-k、gather) は ${DECODE_MS} ms です。`,
-    illus: `ここでのグリッドの大きさ、山の幅、しきい値 0.3 は説明用です。0.075 m の間隔と ${DECODE_MS} ms はリポジトリの値です。`,
-    source: 'mujoco-clutter-detect runs/onnx.json (デコード時間)、docs/RESULTS.md Step 3 (検出器の設計)、CenterNet arXiv 1904.07850',
+      `mujoco-clutter-detect では物体同士を 0.075 m 以上離して配置します。上の図のとおり、別のセルに入るだけでは足りないので、ラベルで数えました。検証用の物体 ${CHECK.objects.toLocaleString('en')} 個のうち、同じセルに入る組、または同じクラスで隣り合うセルに入る組は ${CHECK.pairs} 組です。そのため 3 x 3 の処理が実在の物体を消すことはなく、パイプラインにボックス重なりの抑制はまったくありません。完全な同値は実際にはまれです。隣り合う同値のピークは浮動小数点のグラフで ${CHECK.tiesFp32} 組、スコアの段階が少ない INT8 量子化後で ${CHECK.tiesInt8} 組です。デコード (max-pool、top-k、gather) は ${DECODE_MS} ms です。`,
+    illus: `ここでのグリッドの大きさ、山の幅、しきい値 0.3 は説明用です。0.075 m の間隔、数え上げの結果、${DECODE_MS} ms はリポジトリの値です。`,
+    source: 'mujoco-clutter-detect runs/onnx.json (デコード時間)、runs/decode_checks.json (セルの数え上げ、同値)、docs/RESULTS.md Step 3 (検出器の設計)、CenterNet arXiv 1904.07850',
   },
 }
 

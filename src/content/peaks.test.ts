@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import int8Src from '../Int8Chapter.tsx?raw'
+import peakSrc from '../PeakChapter.tsx?raw'
 import realSrc from '../RealChapter.tsx?raw'
 import edgeRaw from '../data/int8/edge_vs_classical.json?raw'
 import raw from '../data/onnx.json?raw'
 import hopeRaw from '../data/real_hope.json?raw'
-import { DECODE_MS, DECODE_SOURCE } from './peaks'
+import { CELL_CHECK, DECODE_MS, DECODE_SOURCE } from './peaks'
 
 // Byte copies of mujoco-clutter-detect runs/cpp_ort_classical{,_r2..r6}.json at commit 3c75d16 (six C++ timing runs).
 const cppFiles = import.meta.glob('../data/int8/cpp/*.json', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
@@ -17,6 +18,16 @@ const CPP_SHA256: Record<string, string> = {
     'cpp_ort_classical_r6.json': '2171b64e7843e758c291521bd4338b12c59c0d94e6b65304ee404e49c4fab959',
 }
 import { realGap } from './real'
+
+describe('Peaks: cell counts and ties come from runs/decode_checks.json', () => {
+  it('8,992 validation objects, 0 breaking pairs, ties 0 in fp32 and 60 in INT8; nothing typed by hand', () => {
+    expect(CELL_CHECK).toEqual({ objects: 8992, pairs: 0, tiesFp32: 0, tiesInt8: 60 })
+    expect(peakSrc).not.toContain('8,992')
+    expect(peakSrc).not.toContain('own cell, so peak picking')
+    expect(peakSrc.split('CHECK.tiesInt8}').length - 1).toBe(2)
+    expect(peakSrc.split('CHECK.pairs}').length - 1).toBe(2)
+  })
+})
 
 describe('numbers typed inside chapter prose match the data files', () => {
   it('sha256 of src/data/onnx.json matches DECODE_SOURCE.sha256', async () => {
