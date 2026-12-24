@@ -21,6 +21,15 @@ describe('classical or learned (mujoco-cube-pose-cnn README)', () => {
     expect(by('softargmax').ms / by('calib').ms).toBeCloseTo(10.9, 1)
     expect(by('ort1').ms / by('calib').ms).toBeCloseTo(3.8, 1)
   })
+  it('labels say what the source code does: a saturation threshold (not the most saturated blob), PyTorch timed on 8 threads', () => {
+    const by = (id: string) => methods.find((m) => m.id === id)!
+    expect(by('sat').label.en).toBe('OpenCV, saturation threshold, largest blob')
+    expect(by('sat').label.ja).toContain('しきい値')
+    for (const id of ['flatten', 'softargmax']) {
+      expect(by(id).label.en).toMatch(/PyTorch, 8 threads$/)
+      expect(by(id).label.ja).toMatch(/PyTorch、8 スレッド$/)
+    }
+  })
   it('a tight p95 needs the CNN; nothing passes below 1.32 mm', () => {
     expect(cheapest(1.5, 'p95')?.id).toBe('ort8')
     expect(cheapest(1, 'p95')).toBeNull()

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import src from '../FusionChapter.tsx?raw'
 import { rotationShiftPx, translationShiftPx } from '../lib/reproject'
-import { AXES, BINS, DRIVE, FAR, FRAMES, F_PX, HEADLINE, NEAR, binOf, headline, predicted, rowOf, rows, sizesOf } from './fusion'
+import { AXES, BINS, DRIVE, FAR, FLIPPED, FRAMES, F_PX, HEADLINE, NEAR, OTHER_DRIVES, binOf, flipped, headline, otherSeen, predicted, repairs, rowOf, rows, sizesOf } from './fusion'
 
 describe('reprojection formulas', () => {
   it('rotation: f * tan(angle), the same at every depth, same for either sign', () => {
@@ -72,5 +72,39 @@ describe('what the chapter prints', () => {
   })
   it('no measured number is typed into the chapter text', () => {
     for (const typed of ['12.6', '9.8', '2.7', '154', ' 45 %', ' 93 %', '721']) expect(src).not.toContain(typed)
+  })
+})
+
+describe('the limit paragraph (camera-lidar-perception runs/pitch_decide.json, runs/pitch_decide_local.json)', () => {
+  it('yaw: the text says the measured shift is above the formula and why; the intro says "almost the same"', () => {
+    expect(src).toContain('more than the formula: the image is wide')
+    expect(src).toContain('式の値より大きくなります')
+    expect(src).toContain('by almost the same number of pixels at every depth')
+    expect(src).toContain('ほぼ同じ画素数')
+    expect(rowOf('yaw', 1).shift[FAR]).toBeGreaterThan(1.1 * predicted('yaw', 1, 30))
+  })
+  it('other drives as printed: 3 moving drives, yaw 84 / 90 %, pitch 84 / 55 %, drive 0013 blind the other way (53 against 95 %)', () => {
+    expect(OTHER_DRIVES).toBe(3)
+    expect((['yaw +1', 'yaw -1', 'pitch +1', 'pitch -1'] as const).map(otherSeen)).toEqual([84, 90, 84, 55])
+    expect([FLIPPED.split('_')[4], flipped.plus, flipped.minus]).toEqual(['0013', 53, 95])
+    // "weaker": every direction is seen less often than on the chapter's own drive
+    expect(otherSeen('yaw +1')).toBeLessThan(rowOf('yaw', 1).worsePct)
+    expect(otherSeen('yaw -1')).toBeLessThan(rowOf('yaw', -1).worsePct)
+    expect(otherSeen('pitch +1')).toBeLessThan(rowOf('pitch', 1).worsePct)
+  })
+  it('both repairs failed their rule; each raised pitch -1 and lowered pitch +1 (intervals clear of 0), on the same baseline', () => {
+    expect(repairs).toHaveLength(2)
+    for (const r of repairs) {
+      expect(r.passes).toBe(false)
+      expect(r.minus.ci95[0]).toBeGreaterThan(0)
+      expect(r.plus.ci95[1]).toBeLessThan(0)
+    }
+    expect(repairs[0].minus.today).toBe(repairs[1].minus.today)
+    expect(src).toContain('Both failed that rule')
+    expect(src).toContain('どちらも不合格でした')
+    expect(src).toContain('id="fu-limit"')
+  })
+  it('no number of the limit paragraph is typed into the chapter text', () => {
+    for (const typed of [' 84 %', ' 90 %', ' 55 %', ' 53 %', '0013', '14.3', '15.5']) expect(src).not.toContain(typed)
   })
 })

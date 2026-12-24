@@ -21,6 +21,9 @@ export const CUBE_SOURCE = {
   },
 }
 
+// Labels follow the source code at the pinned commit: baseline_cv.py mask_sat is a saturation threshold and the
+// largest contour above it is taken (not the most saturated region); train.py sets 8 torch threads before it times
+// one image, so both PyTorch rows are 8-thread times (docs/RESULTS.md: "0.65 ms in PyTorch eager on 8 threads").
 // The CNN rows regress a pose for every image (no detection step), so detected = n = 2000 by construction.
 // Latencies with no committed file: the source README's table reruns these (its test_readme.py says so);
 // the committed files hold noisier 2 s timings (0.13 / 0.13 / 0.19 ms, written on a busy machine, and 0.27 ms for ONNX Runtime 1 thread).
@@ -39,10 +42,10 @@ export interface Method {
 
 export const methods: Method[] = [
   { id: 'hue', label: { en: 'OpenCV, fixed red hue', ja: 'OpenCV、赤色の固定色相' }, params: 0, detected: red.detected, n: red.n, median: red.xy_median_mm, p95: red.xy_p95_mm, ms: README_RERUN_MS.hue },
-  { id: 'sat', label: { en: 'OpenCV, most saturated blob', ja: 'OpenCV、最も彩度の高い領域' }, params: 0, detected: sat.detected, n: sat.n, median: sat.xy_median_mm, p95: sat.xy_p95_mm, ms: README_RERUN_MS.sat },
+  { id: 'sat', label: { en: 'OpenCV, saturation threshold, largest blob', ja: 'OpenCV、彩度のしきい値、最大の領域' }, params: 0, detected: sat.detected, n: sat.n, median: sat.xy_median_mm, p95: sat.xy_p95_mm, ms: README_RERUN_MS.sat },
   { id: 'calib', label: { en: 'OpenCV + one scalar fitted on training data', ja: 'OpenCV + 学習データでフィットしたスカラー 1 つ' }, params: 1, detected: calib.detected, n: calib.n, median: calib.xy_median_mm, p95: calib.xy_p95_mm, ms: README_RERUN_MS.calib },
-  { id: 'flatten', label: { en: 'CNN, flatten head, PyTorch', ja: 'CNN、flatten ヘッド、PyTorch' }, params: flat.params, detected: 2000, n: 2000, median: flat.xy_median_mm, p95: flat.xy_p95_mm, ms: flat.latency_ms },
-  { id: 'softargmax', label: { en: 'CNN, soft-argmax head, PyTorch', ja: 'CNN、soft-argmax ヘッド、PyTorch' }, params: soft.params, detected: 2000, n: 2000, median: soft.xy_median_mm, p95: soft.xy_p95_mm, ms: soft.latency_ms },
+  { id: 'flatten', label: { en: 'CNN, flatten head, PyTorch, 8 threads', ja: 'CNN、flatten ヘッド、PyTorch、8 スレッド' }, params: flat.params, detected: 2000, n: 2000, median: flat.xy_median_mm, p95: flat.xy_p95_mm, ms: flat.latency_ms },
+  { id: 'softargmax', label: { en: 'CNN, soft-argmax head, PyTorch, 8 threads', ja: 'CNN、soft-argmax ヘッド、PyTorch、8 スレッド' }, params: soft.params, detected: 2000, n: 2000, median: soft.xy_median_mm, p95: soft.xy_p95_mm, ms: soft.latency_ms },
   { id: 'ort1', label: { en: 'Same CNN, ONNX Runtime, 1 thread', ja: '同じ CNN、ONNX Runtime、1 スレッド' }, params: soft.params, detected: 2000, n: 2000, median: onnx.onnx.xy_median_mm, p95: onnx.onnx.xy_p95_mm, ms: README_RERUN_MS.ort1 },
   { id: 'ort8', label: { en: 'Same CNN, ONNX Runtime, 8 threads', ja: '同じ CNN、ONNX Runtime、8 スレッド' }, params: soft.params, detected: 2000, n: 2000, median: onnx.onnx.xy_median_mm, p95: onnx.onnx.xy_p95_mm, ms: onnx.latency_ms['8'] },
 ]

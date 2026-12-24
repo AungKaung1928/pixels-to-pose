@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BINS, DRIVE, FAR, FRAMES, F_PX, HEADLINE, KINDS, NEAR, PLOT_MAX_M, binOf, headline, isRotation, predicted, rowOf, sizesOf } from './content/fusion'
+import { BINS, DRIVE, FAR, FLIPPED, FRAMES, F_PX, HEADLINE, KINDS, NEAR, OTHER_DRIVES, PLOT_MAX_M, binOf, flipped, headline, isRotation, otherSeen, predicted, rowOf, sizesOf } from './content/fusion'
 import type { Axis, Kind } from './content/fusion'
 import { useLang } from './i18n'
 
@@ -12,6 +12,8 @@ const px = (v: number) => v.toFixed(1)
 const far = (axis: Axis, sign: number) => rowOf(axis, sign * (isRotation(axis) ? HEADLINE.rot : HEADLINE.trans))
 const N = {
   pitchFar: px(far('pitch', 1).shift[FAR]),
+  yawFar: px(far('yaw', 1).shift[FAR]),
+  yawNear: px(far('yaw', 1).shift[NEAR]),
   txNear: px(far('tx', 1).shift[NEAR]),
   txFar: px(far('tx', 1).shift[FAR]),
   yawPlus: far('yaw', 1).worsePct,
@@ -19,6 +21,14 @@ const N = {
   pitchPlus: far('pitch', 1).worsePct,
   pitchMinus: far('pitch', -1).worsePct,
   f: F_PX.toFixed(1),
+  drives: OTHER_DRIVES,
+  oYawPlus: otherSeen('yaw +1'),
+  oYawMinus: otherSeen('yaw -1'),
+  oPitchPlus: otherSeen('pitch +1'),
+  oPitchMinus: otherSeen('pitch -1'),
+  flipDrive: FLIPPED.split('_')[4],
+  flipPlus: flipped.plus,
+  flipMinus: flipped.minus,
 }
 
 const T = {
@@ -26,7 +36,7 @@ const T = {
     eyebrow: 'Camera and LiDAR together',
     title: 'One degree off',
     intro:
-      'A LiDAR point gets its pixel through one fixed transform between the two sensors: the extrinsic calibration. If that transform is wrong by a small angle or a few centimetres, every point lands on the wrong pixel. A rotation error moves a point by the same number of pixels at every depth. A translation error fades with distance.',
+      'A LiDAR point gets its pixel through one fixed transform between the two sensors: the extrinsic calibration. If that transform is wrong by a small angle or a few centimetres, every point lands on the wrong pixel. A rotation error moves a point by almost the same number of pixels at every depth. A translation error fades with distance.',
     kind: 'Error in the calibration',
     kinds: { pitch: 'Pitch (tilt up or down)', yaw: 'Yaw (turn left or right)', tx: 'Sideways offset' },
     size: 'Size of the error',
@@ -47,15 +57,16 @@ const T = {
     table: `Measured: one error at a time, ${HEADLINE.rot}° or ${HEADLINE.trans * 100} cm, both directions`,
     cols: ['Error', 'Shift, under 10 m', 'Shift, 20 to 40 m', 'Edge score change', 'Frames worse'],
     axes: { yaw: 'yaw', pitch: 'pitch', roll: 'roll', tx: 'x (sideways)', ty: 'y (up-down)', tz: 'z (forward)' },
-    note: `One degree of pitch moves far points ${N.pitchFar} px, the formula's value; near points sit off the optical axis and move a little more. Ten centimetres sideways moves near points ${N.txNear} px and far points ${N.txFar} px, so a far pedestrian hardly feels a translation error and fully feels a rotation error. The edge check needs no labels: it asks whether jumps in LiDAR depth land on edges in the image, and counts the frames where an injected error makes that worse. It sees one degree of yaw in ${N.yawPlus} % and ${N.yawMinus} % of frames. For pitch it depends on the direction: ${N.pitchPlus} % one way, ${N.pitchMinus} % the other, which is no better than a coin toss, so that error goes unnoticed.`,
-    data: `Real data: KITTI raw drive ${DRIVE}, ${FRAMES} frames, Velodyne points projected into the rectified colour camera. One drive; roll and forward offset are in the table but have no single on-axis formula.`,
-    source: 'camera-lidar-perception runs/calib_sensitivity.json',
+    note: `One degree of pitch moves far points ${N.pitchFar} px, the formula's value; near points sit off the optical axis and move a little more. One degree of yaw moves them ${N.yawFar} px (near points ${N.yawNear} px), more than the formula: the image is wide, and a point far from its centre moves further. Ten centimetres sideways moves near points ${N.txNear} px and far points ${N.txFar} px, so a far pedestrian hardly feels a translation error and fully feels a rotation error. The edge check needs no labels: it asks whether jumps in LiDAR depth land on edges in the image, and counts the frames where an injected error makes that worse. It sees one degree of yaw in ${N.yawPlus} % and ${N.yawMinus} % of frames. For pitch it depends on the direction: ${N.pitchPlus} % one way, ${N.pitchMinus} % the other, which is no better than a coin toss, so that error goes unnoticed.`,
+    limit: `Limit: all of the above is one drive. On ${N.drives} other moving drives the same check is weaker: it sees one degree of yaw in ${N.oYawPlus} % and ${N.oYawMinus} % of frames and one degree of pitch in ${N.oPitchPlus} % and ${N.oPitchMinus} %, and on drive ${N.flipDrive} the blind direction is the opposite one (${N.flipPlus} % against ${N.flipMinus} %). Two changes to the edge score were tried, each chosen on this drive with the pass rule written before the other drives were scored. Both failed that rule: the missed pitch direction was seen more often, the other one less often. The check is unchanged.`,
+    data: `Real data: KITTI raw drive ${DRIVE}, ${FRAMES} frames, Velodyne points projected into the rectified colour camera. Roll and forward offset are in the table but have no single on-axis formula.`,
+    source: 'camera-lidar-perception runs/calib_sensitivity.json, pitch_decide.json, pitch_decide_local.json',
   },
   ja: {
     eyebrow: 'カメラと LiDAR を合わせる',
     title: '1 度のずれ',
     intro:
-      'LiDAR の点は、2 つのセンサーの間の固定された変換 (外部パラメータのキャリブレーション) を通って画素に対応づけられます。この変換が小さな角度や数センチだけ間違っていると、すべての点が間違った画素に落ちます。回転の誤差は、どの距離の点も同じ画素数だけ動かします。並進の誤差は、遠くなるほど小さくなります。',
+      'LiDAR の点は、2 つのセンサーの間の固定された変換 (外部パラメータのキャリブレーション) を通って画素に対応づけられます。この変換が小さな角度や数センチだけ間違っていると、すべての点が間違った画素に落ちます。回転の誤差は、どの距離の点もほぼ同じ画素数だけ動かします。並進の誤差は、遠くなるほど小さくなります。',
     kind: 'キャリブレーションの誤差',
     kinds: { pitch: 'ピッチ (上下の傾き)', yaw: 'ヨー (左右の向き)', tx: '横方向のずれ' },
     size: '誤差の大きさ',
@@ -76,9 +87,10 @@ const T = {
     table: `計測: 誤差を 1 つずつ、${HEADLINE.rot}° または ${HEADLINE.trans * 100} cm、両方向`,
     cols: ['誤差', 'ずれ (10 m 未満)', 'ずれ (20〜40 m)', 'エッジスコアの変化', '悪化したフレーム'],
     axes: { yaw: 'ヨー', pitch: 'ピッチ', roll: 'ロール', tx: 'x (横)', ty: 'y (上下)', tz: 'z (前後)' },
-    note: `ピッチ 1 度で遠い点は ${N.pitchFar} px 動き、式の値と一致します。近い点は光軸から外れているので、少し多く動きます。横に 10 センチずれると、近い点は ${N.txNear} px、遠い点は ${N.txFar} px 動きます。遠くの歩行者は並進の誤差をほとんど受けず、回転の誤差はそのまま受けます。エッジ検査にラベルは要りません。LiDAR の距離の段差が画像のエッジに重なるかを調べ、誤差を入れたときに悪化したフレームを数えます。ヨー 1 度は ${N.yawPlus} % と ${N.yawMinus} % のフレームで検出できます。ピッチは向きで変わり、一方は ${N.pitchPlus} %、逆は ${N.pitchMinus} % です。これはコイン投げと変わらないので、その誤差は見逃されます。`,
-    data: `実データ: KITTI raw のドライブ ${DRIVE}、${FRAMES} フレーム、Velodyne の点を平行化済みカラーカメラに投影。ドライブは 1 本です。ロールと前後のずれは表にありますが、光軸上の単一の式はありません。`,
-    source: 'camera-lidar-perception runs/calib_sensitivity.json',
+    note: `ピッチ 1 度で遠い点は ${N.pitchFar} px 動き、式の値と一致します。近い点は光軸から外れているので、少し多く動きます。ヨー 1 度では遠い点が ${N.yawFar} px (近い点は ${N.yawNear} px) 動き、式の値より大きくなります。画像は横に広く、中心から離れた点ほど大きく動くためです。横に 10 センチずれると、近い点は ${N.txNear} px、遠い点は ${N.txFar} px 動きます。遠くの歩行者は並進の誤差をほとんど受けず、回転の誤差はそのまま受けます。エッジ検査にラベルは要りません。LiDAR の距離の段差が画像のエッジに重なるかを調べ、誤差を入れたときに悪化したフレームを数えます。ヨー 1 度は ${N.yawPlus} % と ${N.yawMinus} % のフレームで検出できます。ピッチは向きで変わり、一方は ${N.pitchPlus} %、逆は ${N.pitchMinus} % です。これはコイン投げと変わらないので、その誤差は見逃されます。`,
+    limit: `限界: ここまでの結果はすべて 1 本のドライブのものです。別の走行ドライブ ${N.drives} 本では同じ検査は弱くなります。ヨー 1 度を検出できるのは ${N.oYawPlus} % と ${N.oYawMinus} % のフレーム、ピッチ 1 度は ${N.oPitchPlus} % と ${N.oPitchMinus} % で、ドライブ ${N.flipDrive} では見逃す向きが逆になります (${N.flipPlus} % 対 ${N.flipMinus} %)。エッジスコアの変更を 2 つ試しました。どちらもこのドライブで選び、合格ルールは他のドライブを評価する前に書きました。どちらも不合格でした。見逃していた向きのピッチは検出が増えましたが、逆向きは減りました。検査は変えていません。`,
+    data: `実データ: KITTI raw のドライブ ${DRIVE}、${FRAMES} フレーム、Velodyne の点を平行化済みカラーカメラに投影。ロールと前後のずれは表にありますが、光軸上の単一の式はありません。`,
+    source: 'camera-lidar-perception runs/calib_sensitivity.json、pitch_decide.json、pitch_decide_local.json',
   },
 }
 
@@ -206,6 +218,7 @@ export function FusionChapter() {
           </table>
         </div>
         <p className="muted">{t.note}</p>
+        <p className="muted" id="fu-limit">{t.limit}</p>
         <p className="muted">{t.data}</p>
         <p className="muted">
           <a href="https://github.com/AungKaung1928/camera-lidar-perception" lang="en">

@@ -2,6 +2,8 @@
 // camera-lidar-perception runs/calib_sensitivity.json (scripts/sources.json pins the commit): KITTI raw drive
 // 2011_09_26_0005, 154 frames, Velodyne points projected into rectified camera 2, one error injected at a time.
 import raw from '../data/calib_sensitivity.json'
+import repair1 from '../data/pitch_decide.json'
+import repair2 from '../data/pitch_decide_local.json'
 import { rotationShiftPx, translationShiftPx } from '../lib/reproject'
 
 // Focal length of the rectified KITTI camera 2 in pixels (P_rect_02), as written in the source repo
@@ -53,3 +55,21 @@ export const headline = AXES.flatMap((axis) => [1, -1].map((sign) => rowOf(axis,
 // Depth bin the card and the text quote for "far": 20 to 40 m.
 export const FAR = 2
 export const NEAR = 0
+
+// The same edge check on other drives, and two tried repairs: byte copies of camera-lidar-perception
+// runs/pitch_decide.json and runs/pitch_decide_local.json (a later commit than the sweep; scripts/sources.json).
+// `today` in those files is the unchanged check of this chapter; a drive with decides = true is a moving one.
+const pct = (v: number) => Math.round(v * 100)
+type Dir = 'yaw +1' | 'yaw -1' | 'pitch +1' | 'pitch -1'
+const mean = repair2.mean_over_deciding_drives
+export const OTHER_DRIVES = Object.values(repair2.drives).filter((d) => d.decides).length
+/** Share of frames (%) in which today's check sees a 1 degree error, mean of the other moving drives. */
+export const otherSeen = (d: Dir) => pct(mean[d].today)
+// The drive whose blind pitch direction is the opposite one.
+export const FLIPPED = '2011_09_26_drive_0013_sync'
+export const flipped = { plus: pct(repair2.drives[FLIPPED].today.flagged['pitch +1']), minus: pct(repair2.drives[FLIPPED].today.flagged['pitch -1']) }
+export const repairs = [repair1, repair2].map((r) => ({
+  passes: r.verdict.passes,
+  minus: r.mean_over_deciding_drives['pitch -1'],
+  plus: r.mean_over_deciding_drives['pitch +1'],
+}))

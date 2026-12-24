@@ -109,6 +109,16 @@
     "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
     "path": "runs/onnx.json"
   },
+  "pitch_decide.json": {
+    "repo": "AungKaung1928/camera-lidar-perception",
+    "commit": "a514d43e82e1527c7c8bf12aa2dbb61161f98f67",
+    "path": "runs/pitch_decide.json"
+  },
+  "pitch_decide_local.json": {
+    "repo": "AungKaung1928/camera-lidar-perception",
+    "commit": "a514d43e82e1527c7c8bf12aa2dbb61161f98f67",
+    "path": "runs/pitch_decide_local.json"
+  },
   "real_hope.json": {
     "repo": "AungKaung1928/mujoco-clutter-detect",
     "commit": "3c75d1627853c60af987def0a89e08c305b470e6",

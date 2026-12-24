@@ -96,6 +96,15 @@ describe('trained again on textured renders (runs/real_hope_texl.json, runs/text
     expect(RETRAIN_CI).toEqual(['0.0147', '0.0611'])
     expect(RETRAIN_TEXTURED).toEqual(['0.0720', '0.8698'])
   })
+  it("note: 9 % recall with the class ignored, 5 % for the same boxes on another scene's photo (EN and JA)", () => {
+    const m = JSON.parse(retrainRaw).models['det_hard_none.pt']
+    const [found, chance] = [m.agnostic_recall50, m.chance_agnostic_recall50].map((v: number) => Math.round(v * 100))
+    expect([found, chance]).toEqual([9, 5])
+    expect(m.chance_agnostic_recall50 / m.agnostic_recall50).toBeGreaterThan(0.45)
+    expect(m.chance_agnostic_recall50 / m.agnostic_recall50).toBeLessThan(0.6)
+    expect(realSrc).toContain(`finds only ${found} % of objects at IoU 0.5 even when the class is ignored. Its boxes laid over a photo of another scene still hit ${chance} %, so about half of that is chance.`)
+    expect(realSrc).toContain(`再現率は ${found} % です。同じ検出結果を別のシーンの写真に重ねても ${chance} % に達するので、その約半分は偶然です。`)
+  })
   it("the 'before' column is the model of the rest of the chapter", () => {
     expect(retrain[0].before).toBe(why.real[0].v)
     expect(retrain[1].before).toBe(realGap.hard.realMap)
