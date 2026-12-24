@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { averagedFloor, metresPerPixel, silhouettePixels } from './lib/camera'
+import { averagedFloor, metresPerPixel, topFacePixels } from './lib/camera'
 import { Marks } from './components/Marks'
 import { Steps } from './components/Steps'
-import { DEFAULT, RESOLUTIONS } from './content/camera'
+import { DEFAULT, MEASURED_SILHOUETTE as SEEN, RESOLUTIONS } from './content/camera'
 import { methods } from './content/detect'
 import { useLang } from './i18n'
 
@@ -16,12 +16,12 @@ const T = {
     title: 'How big is one pixel?',
     intro:
       'A camera looking straight down turns table millimetres into pixels at one fixed rate. That rate looks like an accuracy floor. It is not: an object covers many pixels, and a method that uses all of them can land well below one pixel.',
-    dist: 'Lens to object',
+    dist: 'Lens to cube centre',
     fov: 'Vertical field of view',
     res: 'Image size',
     pixel: 'One pixel covers',
-    count: 'The cube (6 cm) covers',
-    floor: 'Averaged quantisation floor',
+    count: 'The top face of the cube (6 cm) covers',
+    floor: 'One pixel after averaging',
     px: 'pixels',
     results: (calib: string, cnn: string) =>
       `Measured at the default setting: OpenCV with one scalar fitted on training data ${calib}, a 27k-parameter CNN ${cnn} median position error.`,
@@ -30,10 +30,10 @@ const T = {
     steps: [
       'Distance and lens fix how much table one pixel covers.',
       'The 6 cm cube covers many pixels at once.',
-      'Averaging over all of them divides the error by √(pixels covered).',
-      'Both measured methods land below one pixel.',
+      'Averaging independent pixel errors divides them by √(pixels covered).',
+      'At the measured setting both methods land below one pixel.',
     ],
-    note: 'Floor = pixel size / √(pixels covered). It bounds quantisation only; lighting, blur and the method add their own error.',
+    note: `After averaging = pixel size / √(pixels covered). It is a rule of thumb for independent pixel errors, not a hard limit; lighting, blur and the method add their own error. The camera sees the top face, 3 cm nearer the lens than the cube centre, so the face is counted at its own distance. On the ${SEEN.images.toLocaleString('en')} rendered validation images the cube covers ${SEEN.min} to ${SEEN.max} pixels (median ${SEEN.median}); the side faces show when the cube is off centre.`,
     source: 'mujoco-cube-pose-cnn docs/RESULTS.md (task definition, results) and scene.xml camera `top`',
   },
   ja: {
@@ -41,12 +41,12 @@ const T = {
     title: '1 ピクセルはどれくらいの大きさか',
     intro:
       '真上から見下ろすカメラは、テーブル上のミリメートルを一定の割合でピクセルに変えます。この割合は精度の下限に見えますが、そうではありません。物体は多くのピクセルを覆うので、それらをすべて使う手法は 1 ピクセルよりずっと小さい誤差に届きます。',
-    dist: 'レンズから物体まで',
+    dist: 'レンズからキューブ中心まで',
     fov: '垂直画角',
     res: '画像サイズ',
     pixel: '1 ピクセルが覆う長さ',
-    count: 'キューブ (6 cm) が覆うピクセル',
-    floor: '平均化した量子化の下限',
+    count: 'キューブの上面 (6 cm) が覆うピクセル',
+    floor: '平均した後の 1 ピクセル',
     px: 'ピクセル',
     results: (calib: string, cnn: string) =>
       `既定の設定での計測値: 学習データでフィットしたスカラー 1 つを加えた OpenCV で ${calib}、27k パラメータの CNN で ${cnn} (位置誤差の中央値)。`,
@@ -55,10 +55,10 @@ const T = {
     steps: [
       '距離とレンズで、1 ピクセルが覆うテーブルの長さが決まります。',
       '6 cm のキューブは一度に多くのピクセルを覆います。',
-      'そのすべてで平均すると、誤差は √(覆うピクセル数) で割られます。',
-      '計測した 2 つの手法はどちらも 1 ピクセルより小さい誤差です。',
+      '独立したピクセル誤差を平均すると、誤差は √(覆うピクセル数) で割られます。',
+      '計測した設定では、2 つの手法はどちらも 1 ピクセルより小さい誤差です。',
     ],
-    note: '下限 = ピクセルの大きさ / √(覆うピクセル数)。量子化だけの下限で、照明、ぼけ、手法そのものの誤差は別に加わります。',
+    note: `平均した後 = ピクセルの大きさ / √(覆うピクセル数)。独立したピクセル誤差に対する目安で、厳密な限界ではありません。照明、ぼけ、手法そのものの誤差は別に加わります。カメラに見えるのは上面で、キューブ中心より 3 cm レンズに近いので、上面はその距離で数えます。レンダリングした検証画像 ${SEEN.images.toLocaleString('en')} 枚では、キューブは ${SEEN.min}〜${SEEN.max} ピクセル (中央値 ${SEEN.median}) を覆います。中心から外れると側面も見えるためです。`,
     source: 'mujoco-cube-pose-cnn docs/RESULTS.md (タスク定義と結果)、scene.xml のカメラ `top`',
   },
 }
@@ -71,7 +71,7 @@ export function CameraChapter() {
   const [step, setStep] = useState(0)
   const lit = (i: number) => step === i || undefined
   const m = metresPerPixel(d, fov, res)
-  const n = silhouettePixels(CUBE, m)
+  const n = topFacePixels(CUBE, d, fov, res)
   const floor = averagedFloor(m, n)
   const mm = (v: number) => `${(v * 1000).toFixed(2)} mm`
   const isDefault = d === DEFAULT.d && fov === DEFAULT.fov && res === DEFAULT.res

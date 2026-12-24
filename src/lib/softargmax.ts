@@ -1,4 +1,4 @@
-// 1-D spatial soft-argmax (Levine et al. 2016, arXiv 1504.00702, section 4.1): the expected
+// 1-D spatial soft-argmax (Levine et al. 2016, arXiv 1504.00702): the expected
 // coordinate under softmax(beta * feature) instead of the index of the largest feature.
 
 /** Feature response of a blob centred at x0 (cells), width sigma, sampled at cell centres 0..n-1. */

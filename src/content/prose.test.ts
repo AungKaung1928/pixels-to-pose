@@ -41,10 +41,20 @@ describe('Detect / Camera / Keypoint text numbers come from mujoco-cube-pose-cnn
   it('Camera: 27k-parameter CNN', () => {
     expect(count(cameraSrc, `${Math.round(by('softargmax').params / 1000)}k`)).toBe(2)
   })
+  it('Keypoints: the two networks share three conv blocks, the flatten one has a fourth (model.py, pinned parameter counts)', () => {
+    const conv = (cin: number, cout: number) => cin * cout * 9 + 2 * cout // 3x3 conv without bias + batch norm
+    const shared = conv(3, 16) + conv(16, 32) + conv(32, 64)
+    expect(shared + conv(64, 128) + (8 * 8 * 128 * 4 + 4)).toBe(by('flatten').params) // fourth block, one dense layer
+    // 1x1 conv to 16 keypoints, learned temperature, two dense layers (32 -> 64 -> 4)
+    expect(shared + (64 * 16 + 16) + 1 + (32 * 64 + 64) + (64 * 4 + 4)).toBe(by('softargmax').params)
+    expect(keypointSrc).not.toContain('Same backbone')
+    expect(keypointSrc).not.toContain('バックボーンとデータは同じ')
+    expect(keypointSrc).toContain('then one dense layer')
+  })
   it('Keypoints: soft-argmax head 5x smaller, 2.6x faster than flatten', () => {
     const smaller = Math.round(by('flatten').params / by('softargmax').params)
     const faster = (by('flatten').ms / by('softargmax').ms).toFixed(1)
-    expect(keypointSrc).toContain(`${smaller}× smaller, ${faster}× faster and more accurate`)
+    expect(keypointSrc).toContain(`is ${smaller}× smaller, ${faster}× faster and more accurate`)
     expect(by('softargmax').median).toBeLessThan(by('flatten').median)
     expect(by('softargmax').p95).toBeLessThan(by('flatten').p95)
     expect(keypointSrc).toContain(`${smaller} 分の 1`)
