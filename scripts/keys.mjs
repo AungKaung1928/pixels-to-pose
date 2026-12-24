@@ -76,8 +76,15 @@ try {
       pending.delete(msg.id)
     }
   }
+  // If Chrome dies, a call with no answer would wait for ever and the preview server child keeps Node alive:
+  // a closed socket fails every waiting call and every later one, so the script ends with an error instead.
+  ws.onclose = () => {
+    for (const f of pending.values()) f({ error: { message: 'connection to Chrome closed' } })
+    pending.clear()
+  }
   const send = (method, params = {}) =>
     new Promise((res, rej) => {
+      if (ws.readyState !== WebSocket.OPEN) return rej(new Error(`${method}: connection to Chrome closed`))
       const n = ++id
       pending.set(n, (msg) => (msg.error ? rej(new Error(`${method}: ${msg.error.message}`)) : res(msg.result)))
       ws.send(JSON.stringify({ id: n, method, params }))
