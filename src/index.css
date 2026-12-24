@@ -1036,12 +1036,14 @@ td.num {
   border-radius: 2px;
 }
 
-/* First-use hint under the first slider of a chapter, in edge print; gone once any control in the chapter moves.
-   Empty alt text after the slash keeps it out of the slider's accessible name. */
+/* First-use hint on the first slider of a chapter, in edge print; gone once any control in the chapter moves.
+   It sits at the right end of the value row (second row of the label: one body line, 1.55rem, plus the 6px gap),
+   because a long label text fills the whole first row. Empty alt text after the slash keeps it out of the
+   slider's accessible name. */
 .chapter:not([data-touched]) .intro + .panel .controls > label:first-child::after {
   content: '\2190  drag  \2192' / '';
   position: absolute;
-  top: 0;
+  top: calc(1.55rem + 6px);
   right: 0;
   padding: 1px 6px;
   border-radius: 2px;
