@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import src from '../FusionChapter.tsx?raw'
 import { rotationShiftPx, translationShiftPx } from '../lib/reproject'
-import { AXES, BINS, DRIVE, FAR, FLIPPED, FRAMES, F_PX, HEADLINE, NEAR, OTHER_DRIVES, binOf, flipped, headline, otherSeen, predicted, repairs, rowOf, rows, sizesOf } from './fusion'
+import { AXES, BINS, DRIVE, FAR, FLIPPED, FRAMES, F_PX, HEADLINE, NEAR, OTHER_DRIVES, binOf, flipped, headline, otherSeen, predicted, repairs, rowOf, rows, sizesOf, third } from './fusion'
 
 describe('reprojection formulas', () => {
   it('rotation: f * tan(angle), the same at every depth, same for either sign', () => {
@@ -100,11 +100,22 @@ describe('the limit paragraph (camera-lidar-perception runs/pitch_decide.json, r
       expect(r.plus.ci95[1]).toBeLessThan(0)
     }
     expect(repairs[0].minus.today).toBe(repairs[1].minus.today)
-    expect(src).toContain('Both failed that rule')
-    expect(src).toContain('どちらも不合格でした')
+    expect(src).toContain('All three failed that rule')
+    expect(src).toContain('3 つとも不合格でした')
     expect(src).toContain('id="fu-limit"')
   })
+  it('third repair: fails the rule on roll +1 (81 -> 68 %, interval below 0), pitch +1 not clearly lower, passes on the one fresh drive', () => {
+    expect(third.passes).toBe(false)
+    expect([third.frames, ...third.rollSeen]).toEqual([10, 81, 68])
+    expect(third.roll.ci95[1]).toBeLessThan(0)
+    expect(third.minus.ci95[0]).toBeGreaterThan(0)
+    expect(third.plus.ci95[0]).toBeLessThan(0)
+    expect(third.plus.ci95[1]).toBeGreaterThan(0)
+    expect(third.fresh).toEqual([{ drive: '0046', passes: true }])
+    expect(src).toContain('kept both pitch directions but saw one degree of roll')
+    expect(src).toContain('ピッチは両方向とも保ちましたが')
+  })
   it('no number of the limit paragraph is typed into the chapter text', () => {
-    for (const typed of [' 84 %', ' 90 %', ' 55 %', ' 53 %', '0013', '14.3', '15.5']) expect(src).not.toContain(typed)
+    for (const typed of [' 84 %', ' 90 %', ' 55 %', ' 53 %', '0013', '14.3', '15.5', ' 81 %', ' 68 %', '0046']) expect(src).not.toContain(typed)
   })
 })

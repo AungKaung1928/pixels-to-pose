@@ -4,6 +4,7 @@
 import raw from '../data/calib_sensitivity.json'
 import repair1 from '../data/pitch_decide.json'
 import repair2 from '../data/pitch_decide_local.json'
+import repair3 from '../data/pitch_decide_window.json'
 import { rotationShiftPx, translationShiftPx } from '../lib/reproject'
 
 // Focal length of the rectified KITTI camera 2 in pixels (P_rect_02), as written in the source repo
@@ -56,8 +57,10 @@ export const headline = AXES.flatMap((axis) => [1, -1].map((sign) => rowOf(axis,
 export const FAR = 2
 export const NEAR = 0
 
-// The same edge check on other drives, and two tried repairs: byte copies of camera-lidar-perception
-// runs/pitch_decide.json and runs/pitch_decide_local.json (a later commit than the sweep; scripts/sources.json).
+// The same edge check on other drives, and three tried repairs: byte copies of camera-lidar-perception
+// runs/pitch_decide.json, runs/pitch_decide_local.json and runs/pitch_decide_window.json (later commits than the sweep;
+// scripts/sources.json). The printed other-drive shares come from the second file: the third counts only frames
+// where its 10-frame window has an answer.
 // `today` in those files is the unchanged check of this chapter; a drive with decides = true is a moving one.
 const pct = (v: number) => Math.round(v * 100)
 type Dir = 'yaw +1' | 'yaw -1' | 'pitch +1' | 'pitch -1'
@@ -73,3 +76,14 @@ export const repairs = [repair1, repair2].map((r) => ({
   minus: r.mean_over_deciding_drives['pitch -1'],
   plus: r.mean_over_deciding_drives['pitch +1'],
 }))
+// The third repair: one decision from a window of frames. It kept both pitch directions and lost roll +1.
+const m3 = repair3.mean_over_deciding_drives
+export const third = {
+  passes: repair3.verdict.passes,
+  frames: repair3.new.window_frames,
+  minus: m3['pitch -1'],
+  plus: m3['pitch +1'],
+  roll: m3['roll +1'],
+  rollSeen: [pct(m3['roll +1'].today), pct(m3['roll +1'].new)],
+  fresh: Object.entries(repair3.fresh).map(([drive, v]) => ({ drive: drive.split('_')[4], passes: v.passes })),
+}
