@@ -44,6 +44,11 @@
     "commit": "5ff436a09880a1e79d09f4db78f3f600d87665f8",
     "path": "runs/hard_softargmax/onnx_report.json"
   },
+  "cube/seed_spread.json": {
+    "repo": "AungKaung1928/mujoco-cube-pose-cnn",
+    "commit": "5f9207ef6e5a141720aaf27ae2ac063b8f90c3d6",
+    "path": "runs/seed_spread.json"
+  },
   "decode_checks.json": {
     "repo": "AungKaung1928/mujoco-clutter-detect",
     "commit": "cc1e1ca6e81c6a5082a96c2d7bef1529bf094c95",

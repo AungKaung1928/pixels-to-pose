@@ -11,7 +11,7 @@ Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in
 | Chapter | Number on its card |
 |---|---|
 | 1. How big is one pixel? | 2.72 mm/px: width one pixel covers on the cube-centre plane 0.42 m from the lens, 128 px (computed from the pinhole formula, not measured) |
-| 2. Classical or learned? | 0.76 → 0.59 mm median error, OpenCV with one scalar fitted on training data → learned (OpenCV without it: 3.19 mm, same validation split). Corrected 2026-12-23: a half-pixel error had made the OpenCV number 1.91 mm |
+| 2. Classical or learned? | 0.76 → 0.59 mm median error, OpenCV with one scalar fitted on training data → learned (OpenCV without it: 3.19 mm, same validation split). Corrected 2026-12-23: a half-pixel error had made the OpenCV number 1.91 mm. The learned head is ahead with all 5 training seeds (0.51 to 0.68 mm) |
 | 3. Ask for a coordinate | 0.75 → 0.59 mm median error, flatten head → soft-argmax |
 | 4. What mAP sees | 0.69 / 0.14 AP50 / mAP for a 7 px box shift |
 | 5. Max-pool is the NMS | 0.18 ms to decode peaks with a max-pool |
