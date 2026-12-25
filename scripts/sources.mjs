@@ -11,6 +11,20 @@ const sources = JSON.parse(readFileSync(join(ROOT, 'scripts/sources.json'), 'utf
 const sha = (b) => createHash('sha256').update(b).digest('hex')
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]))
 
+// A network error, a rate limit or a server error is tried again twice; a wrong or missing file is not.
+let down = false
+const get = async (url, tries = 3) => {
+  for (let i = 1; ; i++) {
+    const res = await fetch(url).catch((e) => ({ ok: false, status: e.cause?.code ?? e.message, retry: true }))
+    const again = res.retry || res.status === 429 || res.status >= 500
+    if (res.ok || !again || i >= tries || down) {
+      down ||= !res.ok && again // the network is out: the files after this one get one try each
+      return res
+    }
+    await new Promise((r) => setTimeout(r, 2000 * i))
+  }
+}
+
 let bad = 0
 for (const f of walk(DATA)) {
   const rel = relative(DATA, f)
@@ -21,7 +35,7 @@ for (const f of walk(DATA)) {
 }
 for (const [rel, { repo, commit, path }] of Object.entries(sources)) {
   const url = `https://raw.githubusercontent.com/${repo}/${commit}/${path}`
-  const res = await fetch(url)
+  const res = await get(url)
   const ok = res.ok && sha(Buffer.from(await res.arrayBuffer())) === sha(readFileSync(join(DATA, rel)))
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${rel} = ${repo.split('/')[1]}@${commit.slice(0, 7)}:${path}${res.ok ? '' : ` (HTTP ${res.status})`}`)
   if (!ok) bad++

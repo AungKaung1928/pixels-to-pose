@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { rows, source } from './content/int8'
 import { PROFILE, ofFp32, prof, profile } from './content/profile'
+import { Int8Calib } from './Int8Calib'
 import { useLang } from './i18n'
 
 const share = (v: number) => Math.round(v * 100)
@@ -136,6 +137,7 @@ export function Int8Chapter() {
           {source.label}
         </a>
       </p>
+      <Int8Calib />
       <h2>{t.profTitle}</h2>
       <div className="table-scroll">
         <table className="fu-table">

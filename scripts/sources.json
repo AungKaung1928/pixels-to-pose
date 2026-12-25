@@ -159,10 +159,20 @@
     "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
     "path": "runs/quant_dynamic.json"
   },
+  "int8/quant_entropy.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "f9a0131db3458914961f63f322336609e8d06c84",
+    "path": "runs/quant_entropy.json"
+  },
   "int8/quant_minmax.json": {
     "repo": "AungKaung1928/mujoco-clutter-detect",
     "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
     "path": "runs/quant_minmax.json"
+  },
+  "int8/quant_percentile.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "f9a0131db3458914961f63f322336609e8d06c84",
+    "path": "runs/quant_percentile.json"
   },
   "onnx.json": {
     "repo": "AungKaung1928/mujoco-clutter-detect",
