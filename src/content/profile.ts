@@ -3,7 +3,7 @@
 // 200 validation images. A separate session from the table above it, so its times differ a little.
 import raw from '../data/int8/op_profile.json'
 
-export const PROFILE = { images: Number(raw.images.match(/\d+/g)!.pop()), threads: raw.threads, ort: raw.ort }
+export const PROFILE = { images: Number(raw.images.match(/\d+/g)!.pop()), threads: raw.threads, ort: raw.ort, load: raw.load1 }
 const GRAPHS = { fp32: 'detector.onnx', prune50: 'detector_pruned_50.onnx', 'int8-static': 'detector_int8_minmax.onnx', 'int8-dynamic': 'detector_int8_dynamic.onnx' } as const
 export type ProfileId = keyof typeof GRAPHS
 export interface ProfileRow {

@@ -20,7 +20,7 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | Shrink the detector | `#/int8` | title, a table or control (last part: per-operator profile of four variants) |
 | One degree off | `#/fusion` | title, SVG plot (formula line, measured depth-range means); last part: table of the edge-score change by height above the ground |
 | What the box keeps | `#/box` | title, SVG sketch (camera box to scale, points after the error) |
-| Find the error without labels | `#/search` | title, SVG plane (subset optima of the open drive, prediction frame, other drives' means); keys.mjs: choosing a score and a drive changes the dots and the readout |
+| Find the error without labels | `#/search` | title, SVG plane (subset optima of the open drive, prediction frame, other drives' means); keys.mjs: choosing a score and a drive changes the dots and the readout; last part: table of the search with sweep motion correction on the fast drive |
 | Where is the ground? | `#/ground` | title, SVG side view (level cut, ground at the fitted tilt, the stretch where ground passes the cut); keys.mjs: a scan button changes the tilt, arrows on the distance slider change the rise |
 | Augment or randomise? | `#/augment` | title, a table or control; keys.mjs: the scored-on buttons swap the eight bar values |
 | Bottom Back / Next | end of every chapter, and the arrow keys (not while a slider has focus) | links open the chapter before/after, the overview past either end; Next names the next chapter by number |

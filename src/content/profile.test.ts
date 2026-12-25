@@ -5,7 +5,7 @@ import { PROFILE, ofFp32, prof, profile } from './profile'
 
 describe('operator profile (mujoco-clutter-detect runs/op_profile.json)', () => {
   it('conditions: 200 images, one thread, the ONNX Runtime version of the file', () => {
-    expect(PROFILE).toEqual({ images: 200, threads: 1, ort: raw.ort })
+    expect(PROFILE).toEqual({ images: 200, threads: 1, ort: raw.ort, load: 1.73 })
     expect(raw.images).toBe('hard/val[:200]')
   })
   it('rows as printed: ms, share of fp32 time, share of time in convolutions', () => {

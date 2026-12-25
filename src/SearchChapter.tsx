@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CARD, GRID, GROUND, GROUND_TOL_M, PARKED, RECOVER, REMOVED, RUNS, SCORES, SUBSETS, TOL, pitchOk, signed, tally, yawOk } from './content/search'
 import type { Run, Score } from './content/search'
+import { SearchDeskew } from './SearchDeskew'
 import { useLang } from './i18n'
 
 const W = 640
@@ -113,7 +114,7 @@ const T = {
     notMeasured: '計測なし',
     table2: (d: string, n: number) => `わざと誤差を入れてから探索 (ドライブ ${d}、${n} フレーム)`,
     cols2: ['入れたヨー、ピッチ', '残ったヨー', '残ったピッチ', '残ったピッチ (物体の上端も加える)'],
-    note: `探索そのものは正しく動きます。ドライブ ${N.recDrive} に最大 ${N.maxInject}° の誤差を入れても、何も入れないときと同じ点に、${N.back}° 以内で毎回戻ります (2 つ目の表)。問題はその点の位置です。リング上の段差だけでは KITTI のピッチから ${N.ringOff}°、物体の上端を加えても ${N.bothOff}° 離れています。キャリブレーションファイルが共通の ${N.n} 本のドライブのうち、最後のスコアが予測の範囲内に入ったのは、ヨーで ${N.yaw} 本、ピッチで ${N.pitch} 本です。ドライブを使う前に予測を書いた ${N.firstN} 回のテストでは、ヨーは ${N.firstYaw} 回、ピッチは ${N.firstPitch} 回合格でした。ドライブの間でキャリブレーションは変わらず、ピッチの最適点だけが変わったので、ピッチのずれはスコアの性質です。この探索は、多くのドライブでヨーの監視に使えます。ピッチの設定には使えません。`,
+    note: `探索そのものは正しく動きます。ドライブ ${N.recDrive} に最大 ${N.maxInject}° の誤差を入れても、何も入れないときと同じ点に、${N.back}° 以内で毎回戻ります (2 つ目の表)。問題はその点の位置です。リング上の段差だけでは KITTI のピッチから ${N.ringOff}°、物体の上端を加えても ${N.bothOff}° 離れています。キャリブレーションファイルが共通の ${N.n} 本のドライブのうち、最後のスコアが予測の範囲内に入ったのは、ヨーで ${N.yaw} 本、ピッチで ${N.pitch} 本です。ドライブを使う前に予測を書いた ${N.firstN} 回のテストでは、ヨーは ${N.firstYaw} 回、ピッチは ${N.firstPitch} 回合格でした。ドライブの間でキャリブレーションは変わらず、ピッチの最適点は変わったので、ピッチのずれはスコアの性質です。この探索は、多くのドライブでヨーの監視に使えます。ピッチの設定には使えません。`,
     ground: `元のリポジトリで見つかった原因の 1 つ: ドライブ ${N.groundMostDrive} では、LiDAR のエッジ点の ${N.groundMost} % が路面から ${N.groundTol} m 以内にあります。ドライブ ${N.groundLeastDrive} では ${N.groundLeast} % です。砂利や草は画像のどこにでもエッジがあるので、点がそこへずれるとスコアが下がります。その点を除いても改善しませんでした。予測の範囲内だったドライブ ${N.removedDrive} が、ヨー ${N.removedYaw}°、ピッチ ${N.removedPitch}° になりました。原因はまだ一部しか分かっていません。`,
     data: `実データ: KITTI raw の 2011-09-26 のドライブ ${N.drives}。キャリブレーションファイルは共通です。各ドライブを ${N.subsets} 組の重ならないフレーム (${N.subsets} フレームごと) に分けます。格子は ±${N.grid}°、${N.step}° 刻みで、ヨーとピッチだけを探します。ドライブ ${N.parkedJa} は駐車中の車で、それぞれ 1 つの場面なので、ばらつきに意味はありません。ずれは KITTI のキャリブレーションから測っていて、KITTI 側にも誤差があります。予測は、新しいドライブを使う前に元のリポジトリの README に書いたもので、実行結果のファイルにはありません。「先に予測」はスコアごとです。3 つ目のスコアは、ドライブ 0001 と 0017 を見たあとで作りました。`,
     source: 'camera-lidar-perception runs/score_optimum*.json, heldout_*.json, recover_calib*.json, ground_share.json, drive_stats.json',
@@ -277,6 +278,7 @@ export function SearchChapter() {
           </a>
         </p>
       </section>
+      <SearchDeskew />
     </>
   )
 }

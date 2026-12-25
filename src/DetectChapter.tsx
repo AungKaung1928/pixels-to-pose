@@ -50,7 +50,7 @@ const T = {
     seedsAxis: 'median position error (mm)',
     seedCols: ['Training seed', 'Error, median', 'Error, p95', 'Lead over OpenCV, median', '95 % interval of the lead', 'CNN closer on'],
     seedsOf: 'of images',
-    seedsNote: `The CNN rows above are one trained network, seed 0. Trained again with seeds 1 to ${S.last}, the soft-argmax CNN is ahead of calibrated OpenCV with ${S.wins} of ${S.n} seeds, by ${S.min} to ${S.max} mm in the median on the same ${S.images} images. How far ahead depends on the seed: the mean of the ${S.n} medians is ${S.mean} mm against ${S.base} mm, and at the 95th percentile seed ${S.weak} is level with OpenCV (${S.weakP95} against ${S.baseP95} mm). The rule was written before the ${S.more} new runs: a seed counts as ahead when the whole 95 % interval of its lead is above zero. The table at the top, the ONNX rows and the other chapters stay those of seed 0.`,
+    seedsNote: `The CNN rows above are one trained network, seed 0. Trained again with seeds 1 to ${S.last}, the soft-argmax CNN is ahead of calibrated OpenCV with ${S.wins} of ${S.n} seeds, by ${S.min} to ${S.max} mm in the median on the same ${S.images} images. How far ahead depends on the seed: the mean of the ${S.n} medians is ${S.mean} mm against ${S.base} mm, and at the 95th percentile seed ${S.weak} is level with OpenCV (${S.weakP95} against ${S.baseP95} mm). The rule was written before the ${S.more} new runs: a seed counts as ahead when the whole 95 % interval of its lead is above zero. The table at the top, the ONNX rows and the other chapters stay those of seed 0. Seeds 1 to 4 were trained on 4 CPU threads, seed 0 on 8.`,
     seedsSource: 'mujoco-cube-pose-cnn runs/seed_spread.json and docs/SEEDS_PLAN.md (the rule)',
     steps: [
       'Set the position error your robot can accept.',
@@ -81,7 +81,7 @@ const T = {
     seedsAxis: '位置誤差の中央値 (mm)',
     seedCols: ['学習シード', '誤差 (中央値)', '誤差 (p95)', 'OpenCV との差 (中央値)', '差の 95 % 区間', 'CNN のほうが近い画像'],
     seedsOf: '',
-    seedsNote: `上の表の CNN は、シード 0 で学習した 1 つのネットワークです。シード 1 から ${S.last} でも学習し直すと、soft-argmax CNN は ${S.n} シード中 ${S.wins} シードで、スカラーをフィットした OpenCV より良い結果でした。同じ ${S.images} 枚の画像で、中央値の差は ${S.min}〜${S.max} mm です。差の大きさはシードで変わります。${S.n} つの中央値の平均は ${S.mean} mm で、OpenCV は ${S.base} mm です。95 パーセンタイルでは、シード ${S.weak} は OpenCV と同じ水準です (${S.weakP95} mm 対 ${S.baseP95} mm)。判定のルールは、新しい ${S.more} 回の学習の前に書きました。差の 95 % 区間がすべて 0 より上にあるとき、そのシードは「良い」と数えます。一番上の表、ONNX の行、他の章の値は、シード 0 のままです。`,
+    seedsNote: `上の表の CNN は、シード 0 で学習した 1 つのネットワークです。シード 1 から ${S.last} でも学習し直すと、soft-argmax CNN は ${S.n} シード中 ${S.wins} シードで、スカラーをフィットした OpenCV より良い結果でした。同じ ${S.images} 枚の画像で、中央値の差は ${S.min}〜${S.max} mm です。差の大きさはシードで変わります。${S.n} つの中央値の平均は ${S.mean} mm で、OpenCV は ${S.base} mm です。95 パーセンタイルでは、シード ${S.weak} は OpenCV と同じ水準です (${S.weakP95} mm 対 ${S.baseP95} mm)。判定のルールは、新しい ${S.more} 回の学習の前に書きました。差の 95 % 区間がすべて 0 より上にあるとき、そのシードは「良い」と数えます。一番上の表、ONNX の行、他の章の値は、シード 0 のままです。シード 1〜4 は CPU 4 スレッド、シード 0 は 8 スレッドで学習しました。`,
     seedsSource: 'mujoco-cube-pose-cnn runs/seed_spread.json と docs/SEEDS_PLAN.md (判定ルール)',
     steps: [
       'ロボットが許容できる位置誤差を設定します。',
