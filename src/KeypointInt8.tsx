@@ -1,4 +1,4 @@
-import { CLASSICAL_MM, SETUP, VARIANTS, variant } from './content/softint8'
+import { CLASSICAL_MM, MECHANISM, SETUP, VARIANTS, variant } from './content/softint8'
 import { rows } from './content/int8'
 import { useLang } from './i18n'
 
@@ -19,6 +19,10 @@ const N = {
   ms1: SETUP.ms.int8.toFixed(2),
   kb0: Math.round(variant('fp32').kb),
   kb1: Math.round(variant('all').kb),
+  mechLogits: mm(MECHANISM[0].medianMm),
+  mechMap: mm(MECHANISM[1].medianMm),
+  mechBoth: mm(MECHANISM[2].medianMm),
+  mechBias: signed(MECHANISM[2].biasMm),
   detLoss: (det('fp32') - det('int8-static')).toFixed(4),
   calib: SETUP.calib,
   val: SETUP.val.toLocaleString('en'),
@@ -38,9 +42,9 @@ const T = {
       kp: 'Soft-argmax and the heatmap convolution',
       act16: 'Nothing, 16-bit activations',
     },
-    note: `Chapter 7 quantises the detector for ${N.detLoss} mAP. The same recipe on this network moves the median error from ${N.fp32} to ${N.all} mm, worse than the hand-written baseline of chapter 2 (${N.classical} mm), and the radial bias to ${N.bias} mm: on average the estimates are pulled toward the image centre. Keeping the softmax alone in float changes nothing (${N.softmax} mm), the expectation alone gives ${N.expect} mm; the probability map has to stay float from the softmax through the sum (${N.head} mm). 16-bit activations confirm it (${N.act16} mm) but take ${N.act16Time} times the fp32 time. All of that for ${N.ms0} → ${N.ms1} ms and ${N.kb0} → ${N.kb1} KB, so this network stays fp32. What exactly goes wrong inside the 8-bit soft-argmax is not pinned down.`,
+    note: `Chapter 7 quantises the detector for ${N.detLoss} mAP. The same recipe on this network moves the median error from ${N.fp32} to ${N.all} mm, worse than the hand-written baseline of chapter 2 (${N.classical} mm), and the radial bias to ${N.bias} mm: on average the estimates are pulled toward the image centre. Keeping the softmax alone in float changes nothing (${N.softmax} mm), the expectation alone gives ${N.expect} mm; the probability map has to stay float from the softmax through the sum (${N.head} mm). 16-bit activations confirm it (${N.act16} mm) but take ${N.act16Time} times the fp32 time. All of that for ${N.ms0} → ${N.ms1} ms and ${N.kb0} → ${N.kb1} KB, so this network stays fp32. What exactly goes wrong is not pinned down: rounding only the head to 8 bits in a simulation, with everything else in float, gives ${N.mechLogits} mm (the logits), ${N.mechMap} mm (the probability map) or ${N.mechBoth} mm (both) and a bias of ${N.mechBias} mm, far from the whole graph's ${N.all} mm and ${N.bias} mm.`,
     caveat: `Green: better than the chapter 2 baseline (${N.classical} mm). Static INT8 (QDQ, MinMax, per-channel), ${N.calib} training images for calibration, ${N.val} validation images, ONNX Runtime ${N.ort}, one thread. Each row's time is relative to fp32 timed in the same session. One training seed (0).`,
-    source: 'mujoco-cube-pose-cnn runs/hard_softargmax/int8_report*.json',
+    source: 'mujoco-cube-pose-cnn runs/hard_softargmax/int8_report*.json, int8_mechanism.json',
   },
   ja: {
     title: '同じネットワークを 8 ビット整数にすると',
@@ -54,9 +58,9 @@ const T = {
       kp: 'soft-argmax とヒートマップの畳み込み',
       act16: 'なし、活性化は 16 ビット',
     },
-    note: `第 7 章では検出器を量子化しても mAP は ${N.detLoss} しか下がりません。同じ方法をこのネットワークに使うと、誤差の中央値は ${N.fp32} mm から ${N.all} mm になり、第 2 章の手書きのベースライン (${N.classical} mm) より悪くなります。半径方向の偏りは ${N.bias} mm で、推定は平均して画像の中心側へ引かれます。softmax だけを浮動小数点に残しても変わらず (${N.softmax} mm)、期待値の計算だけなら ${N.expect} mm です。確率マップは softmax から総和まで浮動小数点のままにする必要があります (${N.head} mm)。活性化を 16 ビットにしても同じ結論 (${N.act16} mm) ですが、時間は fp32 の ${N.act16Time} 倍かかります。得られるのは ${N.ms0} → ${N.ms1} ms と ${N.kb0} → ${N.kb1} KB だけなので、このネットワークは fp32 のまま使います。8 ビットの soft-argmax の中で何が起きているのかは、まだ特定できていません。`,
+    note: `第 7 章では検出器を量子化しても mAP は ${N.detLoss} しか下がりません。同じ方法をこのネットワークに使うと、誤差の中央値は ${N.fp32} mm から ${N.all} mm になり、第 2 章の手書きのベースライン (${N.classical} mm) より悪くなります。半径方向の偏りは ${N.bias} mm で、推定は平均して画像の中心側へ引かれます。softmax だけを浮動小数点に残しても変わらず (${N.softmax} mm)、期待値の計算だけなら ${N.expect} mm です。確率マップは softmax から総和まで浮動小数点のままにする必要があります (${N.head} mm)。活性化を 16 ビットにしても同じ結論 (${N.act16} mm) ですが、時間は fp32 の ${N.act16Time} 倍かかります。得られるのは ${N.ms0} → ${N.ms1} ms と ${N.kb0} → ${N.kb1} KB だけなので、このネットワークは fp32 のまま使います。何が起きているのかは、まだ特定できていません。ヘッドだけを 8 ビットに丸め、他はすべて浮動小数点のままにしたシミュレーションでは、${N.mechLogits} mm (ロジット)、${N.mechMap} mm (確率マップ)、${N.mechBoth} mm (両方)、偏りは ${N.mechBias} mm で、グラフ全体の ${N.all} mm と ${N.bias} mm には遠く及びません。`,
     caveat: `緑: 第 2 章のベースライン (${N.classical} mm) より良い行。静的 INT8 (QDQ、MinMax、チャネルごと)、キャリブレーションは学習画像 ${N.calib} 枚、検証画像 ${N.val} 枚、ONNX Runtime ${N.ort}、1 スレッド。各行の時間は、同じセッションで測った fp32 に対する比です。学習シードは 1 つ (0)。`,
-    source: 'mujoco-cube-pose-cnn runs/hard_softargmax/int8_report*.json',
+    source: 'mujoco-cube-pose-cnn runs/hard_softargmax/int8_report*.json, int8_mechanism.json',
   },
 }
 

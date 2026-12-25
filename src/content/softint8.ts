@@ -8,6 +8,7 @@ import expect from '../data/cube/int8/int8_report_fp32expect.json'
 import kp from '../data/cube/int8/int8_report_fp32kp.json'
 import softmax from '../data/cube/int8/int8_report_fp32smonly.json'
 import head from '../data/cube/int8/int8_report_fp32softargmax.json'
+import mech from '../data/cube/int8/int8_mechanism.json'
 import { methods } from './detect'
 
 const FILES = { all, softmax, expect, head, kp, act16 }
@@ -30,3 +31,7 @@ export const variant = (id: VariantId) => VARIANTS.find((v) => v.id === id)!
 /** The hand-written baseline of chapter 2 (OpenCV + one fitted scalar), median error in mm. */
 export const CLASSICAL_MM = methods.find((m) => m.id === 'calib')!.median
 export const SETUP = { calib: all.calib_images, val: all.val_images, ort: all.ort, ms: all.latency_ms_p50_1t }
+// int8_mechanism.json: 8-bit rounding simulated in PyTorch inside the head only (logits, probability map, or both),
+// everything else float, same 200 calibration images.
+export const MECHANISM = (['logits', 'probability_map', 'both'] as const).map((id) => ({ id, medianMm: mech.rows[id].xy_median_mm, biasMm: mech.rows[id].radial_bias_mm }))
+export const MECH_FP32_MM = mech.rows.fp32.xy_median_mm

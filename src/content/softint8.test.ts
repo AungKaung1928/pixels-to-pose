@@ -7,7 +7,7 @@ import kp from '../data/cube/int8/int8_report_fp32kp.json'
 import softmaxOnly from '../data/cube/int8/int8_report_fp32smonly.json'
 import head from '../data/cube/int8/int8_report_fp32softargmax.json'
 import { HEADS } from './keypoints'
-import { CLASSICAL_MM, SETUP, VARIANTS, variant } from './softint8'
+import { CLASSICAL_MM, MECHANISM, MECH_FP32_MM, SETUP, VARIANTS, variant } from './softint8'
 
 describe('INT8 on the soft-argmax network (mujoco-cube-pose-cnn runs/hard_softargmax/int8_report*.json)', () => {
   it('rows as the source results page prints them: median mm, radial bias mm', () => {
@@ -45,7 +45,12 @@ describe('INT8 on the soft-argmax network (mujoco-cube-pose-cnn runs/hard_softar
     expect(variant('act16').time.toFixed(1)).toBe('2.0')
     expect([all.latency_ms_p50_1t.fp32.toFixed(2), all.latency_ms_p50_1t.int8.toFixed(2)]).toEqual(['0.22', '0.18'])
     expect([Math.round(variant('fp32').kb), Math.round(variant('all').kb)]).toEqual([119, 60])
-    expect(src).toContain('What exactly goes wrong inside the 8-bit soft-argmax is not pinned down.')
+    expect(src).toContain('What exactly goes wrong is not pinned down')
     expect(src).toContain('まだ特定できていません。')
+  })
+  it('head-only simulation (int8_mechanism.json): 0.605, 0.668, 0.695 mm and bias -0.11 mm, every row far below the whole graph', () => {
+    expect(MECHANISM.map((r) => `${r.id} ${r.medianMm.toFixed(3)} ${r.biasMm.toFixed(2)}`)).toEqual(['logits 0.605 -0.02', 'probability_map 0.668 -0.11', 'both 0.695 -0.11'])
+    expect(MECH_FP32_MM.toFixed(3)).toBe(variant('fp32').medianMm.toFixed(3))
+    for (const r of MECHANISM) expect(r.medianMm).toBeLessThan(variant('all').medianMm - 0.3)
   })
 })
