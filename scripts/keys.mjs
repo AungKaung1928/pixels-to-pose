@@ -167,15 +167,15 @@ try {
   report('drag hint shown on open, gone after the first slider move', shown.includes('drag') && gone === 'none' ? [] : [`before: ${shown}, after: ${gone}`])
 
   // Play opens the next chapter after one beat (2.4 s), lights its node, and stops on the last chapter.
-  await open('#/box')
+  await open('#/search')
   await js(`document.getElementById('pipe-play').click()`)
   await sleep(2800)
   const played = await js(`location.hash + ' ' + document.querySelector('.pipe-node[aria-current="step"]')?.id`)
   await sleep(2800)
   const stopped = await js(`location.hash + ' ' + document.getElementById('pipe-play').getAttribute('aria-pressed')`)
-  report('Play: #/box → #/search, lights the camera node, stops on the last chapter', [
-    ...(played === '#/search node-camera' ? [] : [`after one beat: ${played}, expected #/search node-camera`]),
-    ...(stopped === '#/search false' ? [] : [`after two beats: ${stopped}, expected #/search false`]),
+  report('Play: #/search → #/ground, lights the image node, stops on the last chapter', [
+    ...(played === '#/ground node-image' ? [] : [`after one beat: ${played}, expected #/ground node-image`]),
+    ...(stopped === '#/ground false' ? [] : [`after two beats: ${stopped}, expected #/ground false`]),
   ])
 
   // Steps: Next three times on chapter 1 reaches step 4, lights the measured-results line, and disables Next.
@@ -189,7 +189,7 @@ try {
 
   // Every Tab stop on every chapter page shows focus: a CSS outline, or the stroke the pipeline nodes draw instead.
   // Tab until focus leaves the page (back to body), so every stop is visited; fail if that takes more than 80 presses.
-  for (const id of ['camera', 'detect', 'keypoints', 'map', 'peaks', 'real', 'int8', 'fusion', 'box', 'search']) {
+  for (const id of ['camera', 'detect', 'keypoints', 'map', 'peaks', 'real', 'int8', 'fusion', 'box', 'search', 'ground']) {
     await open(`#/${id}`)
     const hidden = new Set()
     let stops = 0
@@ -276,6 +276,22 @@ try {
     ...(other !== opened && other.endsWith('sr-drive-0005') ? [] : [`after drive 0005: ${other}`]),
     ...(fresh.endsWith('sr-drive-0013') ? [] : [`after third score, drive 0013: ${fresh}`]),
     ...(fallback.endsWith('sr-drive-0005') && fallback !== other ? [] : [`after first score: ${fallback}`]),
+  ])
+
+  // Chapter 11: a scan button changes the tilt readout; arrow right on the distance slider raises the rise and stays in the chapter.
+  await open('#/ground')
+  const dds = () => js(`[...document.querySelectorAll('.readout dd')].map((d) => d.textContent).join(' | ')`)
+  const g0 = await dds()
+  await click('gr-scan-000002')
+  const g1 = await dds()
+  await js(`document.getElementById('gr-dist').focus()`)
+  await press('ArrowRight')
+  const g2 = await dds()
+  const here = await js(`location.hash + ' ' + document.getElementById('gr-dist').value`)
+  report('Ground: scan button changes the tilt, arrow right on the slider raises the rise', [
+    ...(g0 === '1.8° | 0.62 m | 3.1× | 7.5 m' ? [] : [`on open: ${g0}`]),
+    ...(g1 === '2.0° | 0.69 m | 3.5× | 6.6 m' ? [] : [`scan 000002: ${g1}`]),
+    ...(g2 === '2.0° | 0.73 m | 3.6× | 6.6 m' && here === '#/ground 21' ? [] : [`after arrow right: ${g2} at ${here}`]),
   ])
 
   // Language toggle: clicking 日本語 switches the title and <html lang>, and the choice survives a reload.

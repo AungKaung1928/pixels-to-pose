@@ -49,6 +49,16 @@
     "commit": "cc1e1ca6e81c6a5082a96c2d7bef1529bf094c95",
     "path": "runs/decode_checks.json"
   },
+  "ground/claims_2026-12-24.json": {
+    "repo": "AungKaung1928/go2-perception-pipeline",
+    "commit": "5ed1a7279b3d7fd1896e054cbabaffbb23be52cb",
+    "path": "runs/claims_2026-12-24.json"
+  },
+  "ground/kitti6_r1.json": {
+    "repo": "AungKaung1928/go2-perception-pipeline",
+    "commit": "5ed1a7279b3d7fd1896e054cbabaffbb23be52cb",
+    "path": "runs/kitti6_r1.json"
+  },
   "int8/baseline_hard.json": {
     "repo": "AungKaung1928/mujoco-clutter-detect",
     "commit": "3c75d1627853c60af987def0a89e08c305b470e6",

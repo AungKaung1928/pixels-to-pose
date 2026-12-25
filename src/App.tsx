@@ -3,6 +3,7 @@ import { BoxChapter } from './BoxChapter'
 import { CameraChapter } from './CameraChapter'
 import { DetectChapter } from './DetectChapter'
 import { FusionChapter } from './FusionChapter'
+import { GroundChapter } from './GroundChapter'
 import { Int8Chapter } from './Int8Chapter'
 import { KeypointChapter } from './KeypointChapter'
 import { MapChapter } from './MapChapter'
@@ -32,6 +33,7 @@ const T = {
       fusion: 'One degree off',
       box: 'What the box keeps',
       search: 'Find the error without labels',
+      ground: 'Where is the ground?',
     },
   },
   ja: {
@@ -48,6 +50,7 @@ const T = {
       fusion: '1 度のずれ',
       box: 'ボックスに残る点',
       search: 'ラベルなしで誤差を探す',
+      ground: '地面はどこか',
     },
   },
 }
@@ -64,6 +67,7 @@ const CHAPTERS: Record<ChapterId, () => React.JSX.Element> = {
   fusion: FusionChapter,
   box: BoxChapter,
   search: SearchChapter,
+  ground: GroundChapter,
 }
 
 export default function App() {

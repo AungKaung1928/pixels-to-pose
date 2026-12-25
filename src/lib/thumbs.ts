@@ -7,6 +7,7 @@ import { KP_DEFAULT } from '../content/keypoints'
 import { PEAK_GRID } from '../content/peaks'
 import { realGap } from '../content/real'
 import { RUNS } from '../content/search'
+import { SCANS } from '../content/ground'
 import { metresPerPixel } from './camera'
 import { measured } from './iou'
 import { heatmap, peaks } from './maxpool'
@@ -61,5 +62,7 @@ export function thumb(id: ChapterId): Thumb {
       return { bars: scale(boxSizes(CARD.axis).map((s) => boxRow(CARD.axis, s).kept[1])), lit: at(boxSizes(CARD.axis).indexOf(CARD.size)) }
     case 'search': // distance of the pitch optimum from the calibration per drive, last score; lit: the drive predicted first
       return { bars: scale(RUNS.oriented.map((r) => Math.abs(r.pitch[0]))), lit: at(RUNS.oriented.findIndex((r) => r.first)) }
+    case 'ground': // tilt of the fitted ground plane per scan; lit: the scan the chapter opens on
+      return { bars: scale(SCANS.map((s) => s.tiltDeg)), lit: [0] }
   }
 }

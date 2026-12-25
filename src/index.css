@@ -1145,3 +1145,13 @@ td.num {
   stroke-width: 4px;
   stroke-linejoin: round;
 }
+/* Chapter 11 side view: the level cut dashed, the stretch where bare ground lies above it tinted in ink (vermilion stays reserved for the peak). */
+.gr-cut {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.gr-kept {
+  fill: var(--ink);
+  opacity: 0.14;
+}

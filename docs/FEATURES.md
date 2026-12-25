@@ -8,9 +8,9 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | --- | --- | --- |
 | Overview | `#/`, empty hash, unknown route | overview shown, no chapter open, no diagram; one card per chapter linking to it, each with a number computed from that chapter's data |
 | Pixel Fall: one picture from pixels to table positions in 8 steps; Play, scrubber (arrows walk the steps, Home / End), step buttons, 3 pictures, plain or patterned paint | top of the overview | verify.mjs: drawn, one step lit, 3 pictures, no English on the Japanese page, reduced motion opens on step 8; keys.mjs: moves on its own, Pause holds, 6 → 15 peaks with new paint, arrow right → step 5. Without WebGL 2, or after six frames in a row slower than 250 ms, the steps are still pictures |
-| Contents list opens each chapter | `nav` at the top, links `#/<chapter>` | 10 links in reading order on every page; the open chapter is marked `aria-current` |
+| Contents list opens each chapter | `nav` at the top, links `#/<chapter>` | 11 links in reading order on every page; the open chapter is marked `aria-current` |
 | Pipeline diagram on every chapter | top of `#/<chapter>`: Camera → Image → Detector → Heatmap → Peak pick → Coordinates → mAP, one hue per part type, legend once | exactly one node lit; caption names the chapter; Back/Next open the chapters before and after (wrapping); Play present; not on the overview |
-| One chapter per screen | `#/<chapter>` | that chapter alone in `main`; all 10 routes show 10 different titles |
+| One chapter per screen | `#/<chapter>` | that chapter alone in `main`; all 11 routes show 11 different titles |
 | How big is one pixel? | `#/camera` | title, a table or control |
 | Classical or learned? | `#/detect` | title, a table or control |
 | Ask for a coordinate | `#/keypoints` | title, SVG plot |
@@ -21,13 +21,14 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | One degree off | `#/fusion` | title, SVG plot (formula line, measured depth-range means) |
 | What the box keeps | `#/box` | title, SVG sketch (camera box to scale, points after the error) |
 | Find the error without labels | `#/search` | title, SVG plane (subset optima of the open drive, prediction frame, other drives' means); keys.mjs: choosing a score and a drive changes the dots and the readout |
+| Where is the ground? | `#/ground` | title, SVG side view (level cut, ground at the fitted tilt, the stretch where ground passes the cut); keys.mjs: a scan button changes the tilt, arrows on the distance slider change the rise |
 | Bottom Back / Next | end of every chapter, and the arrow keys (not while a slider has focus) | links open the chapter before/after, the overview past either end; Next names the next chapter by number |
 | Phone contents row | ≤ 600 px: one sideways row, open chapter scrolled into view and underlined | covered by the 390 px width check |
 | English / Japanese | header buttons, browser language | every chapter title differs between `en` and `ja` |
 | Phone width | 390 px | no sideways page scroll on the overview or any chapter, either language |
 | No runtime errors | whole page | no console errors in either language |
 | Figures move on their own | every chapter, within 1 s, no click; any key or pointer stops; Replay restarts (Real, Map, Peaks, Keypoints); none under reduced motion | verify.mjs: slider value still / after 1 s; keys.mjs: key stops, Replay restarts, Int8 bars animate, no Replay under reduced motion |
-| Visible keyboard focus | every Tab stop on all 10 chapters | keys.mjs tabs each chapter until focus leaves the page |
+| Visible keyboard focus | every Tab stop on all 11 chapters | keys.mjs tabs each chapter until focus leaves the page |
 | Data equals its source | every file in `src/data` | unit tests pin sha256; scripts/sources.mjs refetches each source file at its pinned commit |
 
 `scripts/keys.mjs` (CI, Node 22+, Linux Chrome) presses real keys over the DevTools protocol: arrow keys between
