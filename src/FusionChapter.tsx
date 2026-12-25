@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BINS, DRIVE, FAR, FLIPPED, FRAMES, F_PX, HEADLINE, KINDS, NEAR, OTHER_DRIVES, PLOT_MAX_M, binOf, flipped, headline, isRotation, otherSeen, predicted, rowOf, third, sizesOf } from './content/fusion'
 import type { Axis, Kind } from './content/fusion'
+import { FusionWhy } from './FusionWhy'
 import { useLang } from './i18n'
 
 const W = 640
@@ -230,6 +231,7 @@ export function FusionChapter() {
           </a>
         </p>
       </section>
+      <FusionWhy />
     </>
   )
 }

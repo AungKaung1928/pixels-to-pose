@@ -18,7 +18,7 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | Max-pool is the NMS | `#/peaks` | title, SVG peak grid |
 | Same detector, real photos | `#/real` | title, a table or control; keys.mjs: the image and model buttons swap the table of where confident detections land |
 | Shrink the detector | `#/int8` | title, a table or control (last part: per-operator profile of four variants) |
-| One degree off | `#/fusion` | title, SVG plot (formula line, measured depth-range means) |
+| One degree off | `#/fusion` | title, SVG plot (formula line, measured depth-range means); last part: table of the edge-score change by height above the ground |
 | What the box keeps | `#/box` | title, SVG sketch (camera box to scale, points after the error) |
 | Find the error without labels | `#/search` | title, SVG plane (subset optima of the open drive, prediction frame, other drives' means); keys.mjs: choosing a score and a drive changes the dots and the readout |
 | Where is the ground? | `#/ground` | title, SVG side view (level cut, ground at the fitted tilt, the stretch where ground passes the cut); keys.mjs: a scan button changes the tilt, arrows on the distance slider change the rise |
