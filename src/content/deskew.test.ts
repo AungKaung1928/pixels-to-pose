@@ -34,4 +34,11 @@ describe('sweep motion correction on drive 0002 (camera-lidar-perception runs/de
     expect(src).toContain('So the effect is real and small, about 0.1°.')
     expect(src).toContain('つまり効果は本物ですが小さく、0.1° ほどです。')
   })
+  it('the spin direction is stated as the one the control supports, not as a fact about the sensor', () => {
+    // the control: the clockwise timing lands nearer 0 in yaw and scatters less than the opposite one
+    expect(Math.abs(deskew('all', 'cw').yaw[0])).toBeLessThan(Math.abs(deskew('all', 'wrong').yaw[0]))
+    expect(deskew('all', 'cw').yaw[1]).toBeLessThan(deskew('all', 'wrong').yaw[1])
+    expect(src).toContain('is the one the wrong-spin control supports on this drive; the KITTI readme describes the rotation as counter-clockwise')
+    expect(src).toContain('この走行で逆回転の対照が支持する方です。KITTI の readme は反時計回りと説明していて')
+  })
 })
