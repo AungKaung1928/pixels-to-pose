@@ -167,15 +167,15 @@ try {
   report('drag hint shown on open, gone after the first slider move', shown.includes('drag') && gone === 'none' ? [] : [`before: ${shown}, after: ${gone}`])
 
   // Play opens the next chapter after one beat (2.4 s), lights its node, and stops on the last chapter.
-  await open('#/search')
+  await open('#/ground')
   await js(`document.getElementById('pipe-play').click()`)
   await sleep(2800)
   const played = await js(`location.hash + ' ' + document.querySelector('.pipe-node[aria-current="step"]')?.id`)
   await sleep(2800)
   const stopped = await js(`location.hash + ' ' + document.getElementById('pipe-play').getAttribute('aria-pressed')`)
-  report('Play: #/search → #/ground, lights the image node, stops on the last chapter', [
-    ...(played === '#/ground node-image' ? [] : [`after one beat: ${played}, expected #/ground node-image`]),
-    ...(stopped === '#/ground false' ? [] : [`after two beats: ${stopped}, expected #/ground false`]),
+  report('Play: #/ground → #/augment, lights the image node, stops on the last chapter', [
+    ...(played === '#/augment node-image' ? [] : [`after one beat: ${played}, expected #/augment node-image`]),
+    ...(stopped === '#/augment false' ? [] : [`after two beats: ${stopped}, expected #/augment false`]),
   ])
 
   // Steps: Next three times on chapter 1 reaches step 4, lights the measured-results line, and disables Next.
@@ -189,7 +189,7 @@ try {
 
   // Every Tab stop on every chapter page shows focus: a CSS outline, or the stroke the pipeline nodes draw instead.
   // Tab until focus leaves the page (back to body), so every stop is visited; fail if that takes more than 80 presses.
-  for (const id of ['camera', 'detect', 'keypoints', 'map', 'peaks', 'real', 'int8', 'fusion', 'box', 'search', 'ground']) {
+  for (const id of ['camera', 'detect', 'keypoints', 'map', 'peaks', 'real', 'int8', 'fusion', 'box', 'search', 'ground', 'augment']) {
     await open(`#/${id}`)
     const hidden = new Set()
     let stops = 0
@@ -292,6 +292,17 @@ try {
     ...(g0 === '1.8° | 0.62 m | 3.1× | 7.5 m' ? [] : [`on open: ${g0}`]),
     ...(g1 === '2.0° | 0.69 m | 3.5× | 6.6 m' ? [] : [`scan 000002: ${g1}`]),
     ...(g2 === '2.0° | 0.73 m | 3.6× | 6.6 m' && here === '#/ground 21' ? [] : [`after arrow right: ${g2} at ${here}`]),
+  ])
+
+  // Chapter 12: the scored-on buttons swap the eight bar values.
+  await open('#/augment')
+  const bars = () => js(`[...document.querySelectorAll('#aug-bars .bar-value')].map((d) => d.textContent).join(' ')`)
+  const onHard = await bars()
+  await click('aug-look-easy')
+  const onEasy = await bars()
+  report('Augment: the scored-on buttons swap the eight bar values', [
+    ...(onHard === '0.1465 0.5214 0.1808 0.5065 0.8735 0.8742 0.8893 0.8857' ? [] : [`randomised renders: ${onHard}`]),
+    ...(onEasy === '0.9013 0.8945 0.9093 0.9060 0.8683 0.8643 0.8844 0.8806' ? [] : [`fixed-look renders: ${onEasy}`]),
   ])
 
   // Chapter 6, where the detections land: the image and model buttons swap the count table and its readout.

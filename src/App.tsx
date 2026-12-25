@@ -3,6 +3,7 @@ import { BoxChapter } from './BoxChapter'
 import { CameraChapter } from './CameraChapter'
 import { DetectChapter } from './DetectChapter'
 import { FusionChapter } from './FusionChapter'
+import { AugmentChapter } from './AugmentChapter'
 import { GroundChapter } from './GroundChapter'
 import { Int8Chapter } from './Int8Chapter'
 import { KeypointChapter } from './KeypointChapter'
@@ -34,6 +35,7 @@ const T = {
       box: 'What the box keeps',
       search: 'Find the error without labels',
       ground: 'Where is the ground?',
+      augment: 'Augment or randomise?',
     },
   },
   ja: {
@@ -51,6 +53,7 @@ const T = {
       box: 'ボックスに残る点',
       search: 'ラベルなしで誤差を探す',
       ground: '地面はどこか',
+      augment: 'データ拡張か、ランダム化か',
     },
   },
 }
@@ -68,6 +71,7 @@ const CHAPTERS: Record<ChapterId, () => React.JSX.Element> = {
   box: BoxChapter,
   search: SearchChapter,
   ground: GroundChapter,
+  augment: AugmentChapter,
 }
 
 export default function App() {

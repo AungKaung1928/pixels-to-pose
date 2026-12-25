@@ -2,7 +2,7 @@
 
 **Live: https://pixels-to-pose.vercel.app** · English / 日本語
 
-Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in eleven chapters where every number except the chapter 1 pixel size (a formula) is measured. For example, a 27k-parameter soft-argmax head finds the cube to 0.59 mm median error.
+Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in twelve chapters where every number except the chapter 1 pixel size (a formula) is measured. For example, a 27k-parameter soft-argmax head finds the cube to 0.59 mm median error.
 
 <img src="docs/media/pixel-fall.webp" width="720" alt="Pixel Fall: the pixels of one picture group into cells, rise into score towers, are cut to six peaks, become boxes, then fall along their camera rays onto the table, where the largest position error, 40.9 mm, is marked; last, the same scene with patterned paint grows false towers">
 
@@ -21,6 +21,7 @@ Course 1, Pixels to Pose: how a robot turns camera pixels into a scored pose, in
 | 9. What the box keeps | 59 % of a far object's LiDAR points still land in its camera box at 2° of yaw error (82 % under 20 m; real KITTI drive) |
 | 10. Find the error without labels | 0 / 3 held-out drives where a label-free search found the pitch calibration within 0.3° (yaw within 0.2°: 2 of 3; real KITTI drives) |
 | 11. Where is the ground? | 0.82–0.84 of the ground points are ground for both a fixed height cut and a fitted plane (6 real KITTI LiDAR scans; the plane fit takes 69–94 ms a scan, the cut 0.40–0.67 ms) |
+| 12. Augment or randomise? | 0.15 → 0.52 mAP on randomised renders when a detector trained on one fixed look gets photometric augmentation; training on randomised renders gives 0.87 (8 detectors, one budget, one seed) |
 
 The numbers come from [mujoco-cube-pose-cnn](https://github.com/AungKaung1928/mujoco-cube-pose-cnn), [mujoco-clutter-detect](https://github.com/AungKaung1928/mujoco-clutter-detect) and, for chapters 8 to 10, [camera-lidar-perception](https://github.com/AungKaung1928/camera-lidar-perception) (real KITTI raw data), for chapter 11 [go2-perception-pipeline](https://github.com/AungKaung1928/go2-perception-pipeline) (real KITTI scans and a ray-cast model), plus Levine et al. 2016 (spatial softmax, [arXiv 1504.00702](https://arxiv.org/abs/1504.00702)) and Zhou et al. 2019 (CenterNet, [arXiv 1904.07850](https://arxiv.org/abs/1904.07850)). Tests keep the page, this README and the data in agreement; every file in `src/data` is a byte copy of a run file in those repos, and CI compares each one with its source at a pinned commit (`scripts/sources.mjs`).
 

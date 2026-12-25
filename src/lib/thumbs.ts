@@ -7,6 +7,7 @@ import { KP_DEFAULT } from '../content/keypoints'
 import { PEAK_GRID } from '../content/peaks'
 import { realGap } from '../content/real'
 import { RUNS } from '../content/search'
+import { CELLS } from '../content/augment'
 import { SCANS } from '../content/ground'
 import { metresPerPixel } from './camera'
 import { measured } from './iou'
@@ -64,5 +65,7 @@ export function thumb(id: ChapterId): Thumb {
       return { bars: scale(RUNS.oriented.map((r) => Math.abs(r.pitch[0]))), lit: at(RUNS.oriented.findIndex((r) => r.first)) }
     case 'ground': // tilt of the fitted ground plane per scan; lit: the scan the chapter opens on
       return { bars: scale(SCANS.map((s) => s.tiltDeg)), lit: [0] }
+    case 'augment': // mAP on randomised renders of the eight detectors; lit: fixed look with photometric augmentation
+      return { bars: scale(CELLS.map((c) => c.score.hard)), lit: [1] }
   }
 }

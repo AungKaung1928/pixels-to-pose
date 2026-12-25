@@ -1,4 +1,9 @@
 {
+  "ablation.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "f9a0131db3458914961f63f322336609e8d06c84",
+    "path": "runs/ablation.json"
+  },
   "ap_by_iou.json": {
     "repo": "AungKaung1928/mujoco-clutter-detect",
     "commit": "ef6e55c99b0c938afe318eb6ab5aaf563a5b82c1",

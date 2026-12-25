@@ -40,6 +40,7 @@ export const CHAPTER_NODE: Record<ChapterId, { node: NodeId; en: string; ja: str
   box: { node: 'net', en: 'The detector’s box picks the LiDAR points that give the object its distance.', ja: '検出器のボックスが、物体の距離を決める LiDAR の点を選びます。' },
   search: { node: 'camera', en: 'The calibration itself is searched for: the correction where LiDAR depth edges best meet edges in the picture.', ja: 'キャリブレーションそのものを探します。LiDAR の距離のエッジが画像のエッジに最もよく重なる補正を選びます。' },
   ground: { node: 'image', en: 'The input is a LiDAR scan instead of a picture; the first step sorts its points into ground and everything else.', ja: '入力は画像ではなく LiDAR のスキャンです。最初のステップで、点を地面とそれ以外に分けます。' },
+  augment: { node: 'image', en: 'The training images change: perturbed after rendering, or rendered from a randomised scene.', ja: '学習画像を変えます。レンダリングの後で加工するか、ランダム化したシーンからレンダリングするかです。' },
 }
 
 // The node kind a chapter is about: its colour everywhere the chapter appears (cards, nav, thumbnails).

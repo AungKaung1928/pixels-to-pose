@@ -7,6 +7,7 @@ import { realGap } from './real'
 import { FAR, HEADLINE, rowOf } from './fusion'
 import { CARD, boxRow, pct } from './box'
 import { CARD as SEARCH } from './search'
+import { CARD as AUGMENT } from './augment'
 import { CARD as GROUND } from './ground'
 import { metresPerPixel } from '../lib/camera'
 import { measured } from '../lib/iou'
@@ -30,4 +31,5 @@ export const VALUE: Record<ChapterId, string> = {
   box: `${pct(boxRow(CARD.axis, CARD.size).kept[1])} %`,
   search: `${SEARCH.pitch} / ${SEARCH.n}`,
   ground: `${GROUND[0]}–${GROUND[1]}`,
+  augment: `${AUGMENT[0]} → ${AUGMENT[1]}`,
 }

@@ -1,5 +1,5 @@
 // Chapter order is the reading order; every chapter list in the app is keyed by these ids.
-export const CHAPTER_IDS = ['camera', 'detect', 'keypoints', 'map', 'peaks', 'real', 'int8', 'fusion', 'box', 'search', 'ground'] as const
+export const CHAPTER_IDS = ['camera', 'detect', 'keypoints', 'map', 'peaks', 'real', 'int8', 'fusion', 'box', 'search', 'ground', 'augment'] as const
 export type ChapterId = (typeof CHAPTER_IDS)[number]
 
 // "#/<chapter>" opens that chapter; anything else (empty, "#/", unknown id) is the overview, returned as null.
