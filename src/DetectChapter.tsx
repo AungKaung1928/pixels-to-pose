@@ -3,6 +3,7 @@ import { cheapest, detectPct, methods } from './content/detect'
 import type { Stat } from './content/detect'
 import { Steps } from './components/Steps'
 import { BASELINE, SEEDS, SEED_IMAGES, SEED_MEAN, SEED_WINS, WEAKEST } from './content/seeds'
+import { DetectEasy } from './DetectEasy'
 import { useLang } from './i18n'
 
 const leads = SEEDS.map((r) => r.lead)
@@ -161,6 +162,7 @@ export function DetectChapter() {
             {t.source}
           </a>
         </p>
+        <DetectEasy />
         <h2>{t.seedsTitle}</h2>
         <div className="table-scroll">
           <svg className="fu-plot" viewBox={`0 0 ${SW} ${SH}`} role="img" aria-label={t.seedsPlot}>

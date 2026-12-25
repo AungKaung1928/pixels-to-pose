@@ -12,7 +12,7 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | Pipeline diagram on every chapter | top of `#/<chapter>`: Camera → Image → Detector → Heatmap → Peak pick → Coordinates → mAP, one hue per part type, legend once | exactly one node lit; caption names the chapter; Back/Next open the chapters before and after (wrapping); Play present; not on the overview |
 | One chapter per screen | `#/<chapter>` | that chapter alone in `main`; all 12 routes show 12 different titles |
 | How big is one pixel? | `#/camera` | title, a table or control |
-| Classical or learned? | `#/detect` | title, a table or control (second part: strip plot and table of five training seeds) |
+| Classical or learned? | `#/detect` | title, a table or control (then a table of the same methods on the fixed look; last part: strip plot and table of five training seeds) |
 | Ask for a coordinate | `#/keypoints` | title, SVG plot (last part: table of the network in 8-bit integers with different parts kept in float) |
 | What mAP sees | `#/map` | title, SVG box overlap |
 | Max-pool is the NMS | `#/peaks` | title, SVG peak grid |

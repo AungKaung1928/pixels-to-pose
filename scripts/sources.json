@@ -34,6 +34,21 @@
     "commit": "5ff436a09880a1e79d09f4db78f3f600d87665f8",
     "path": "runs/baseline_v2/metrics.json"
   },
+  "cube/easy/baseline_sat_easy.json": {
+    "repo": "AungKaung1928/mujoco-cube-pose-cnn",
+    "commit": "5f9207ef6e5a141720aaf27ae2ac063b8f90c3d6",
+    "path": "runs/baseline_sat_easy/metrics.json"
+  },
+  "cube/easy/baseline_v2_easy.json": {
+    "repo": "AungKaung1928/mujoco-cube-pose-cnn",
+    "commit": "5f9207ef6e5a141720aaf27ae2ac063b8f90c3d6",
+    "path": "runs/baseline_v2_easy/metrics.json"
+  },
+  "cube/easy/easy_softargmax.json": {
+    "repo": "AungKaung1928/mujoco-cube-pose-cnn",
+    "commit": "5f9207ef6e5a141720aaf27ae2ac063b8f90c3d6",
+    "path": "runs/easy_softargmax/metrics.json"
+  },
   "cube/hard_flat.json": {
     "repo": "AungKaung1928/mujoco-cube-pose-cnn",
     "commit": "5ff436a09880a1e79d09f4db78f3f600d87665f8",
