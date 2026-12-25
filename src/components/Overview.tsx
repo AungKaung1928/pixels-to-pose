@@ -1,6 +1,8 @@
 import { chapterKind } from '../content/pipeline'
 import { DEFAULT } from '../content/camera'
 import { VALUE, shift7 } from '../content/overview'
+import { HEADLINE } from '../content/fusion'
+import { CARD } from '../content/box'
 import { useLang } from '../i18n'
 import { PixelFall } from './PixelFall'
 import { Thumb } from './Thumb'
@@ -19,8 +21,8 @@ const TEXT = {
       peaks: 'to decode peaks with a max-pool',
       real: 'mAP: renders → real photos',
       int8: 'faster with INT8, one CPU thread',
-      fusion: 'shift of far LiDAR points in the image for 1° of pitch error (real KITTI drive)',
-      box: 'of a far object’s LiDAR points still land in its camera box at 2° of yaw error (real KITTI drive)',
+      fusion: `shift of far LiDAR points in the image for ${HEADLINE.rot}° of pitch error (real KITTI drive)`,
+      box: `of a far object’s LiDAR points still land in its camera box at ${CARD.size}° of yaw error (real KITTI drive)`,
     },
   },
   ja: {
@@ -33,8 +35,8 @@ const TEXT = {
       peaks: 'max-pool でピークをデコードする時間',
       real: 'mAP: レンダリング → 実写真',
       int8: 'INT8 での高速化、CPU 1 スレッド',
-      fusion: 'ピッチが 1° ずれたとき、遠い LiDAR 点が画像上で動く量 (KITTI の実データ)',
-      box: 'ヨーが 2° ずれたとき、遠い物体の LiDAR 点がカメラのボックスに残る割合 (KITTI の実データ)',
+      fusion: `ピッチが ${HEADLINE.rot}° ずれたとき、遠い LiDAR 点が画像上で動く量 (KITTI の実データ)`,
+      box: `ヨーが ${CARD.size}° ずれたとき、遠い物体の LiDAR 点がカメラのボックスに残る割合 (KITTI の実データ)`,
     },
   },
 }

@@ -15,17 +15,22 @@ const DOTS = Array.from({ length: 60 }, (_, i) => [((i % 12) + 0.5) / 12, (Math.
 
 const lost = (axis: BoxRow['axis'], size: number, i: number) => 100 - pct(boxRow(axis, size).kept[i])
 const m = (axis: BoxRow['axis'], size: number) => boxRow(axis, size).depthErr[1].toFixed(2)
+// The errors the note under the table quotes; its sentences print these same values.
+const NOTE = { yaw: 2, pitch: 1, tx: 0.1 }
 const N = {
   f: F_PX.toFixed(1),
   split: SPLIT_M,
-  farPlus: lost('yaw', 2, 1),
-  farMinus: lost('yaw', -2, 1),
-  nearPlus: lost('yaw', 2, 0),
-  nearMinus: lost('yaw', -2, 0),
-  txKept: Math.floor(Math.min(...[0.1, -0.1].flatMap((s) => boxRow('tx', s).kept)) * 100),
+  yaw: NOTE.yaw,
+  pitch: NOTE.pitch,
+  txCm: NOTE.tx * 100,
+  farPlus: lost('yaw', NOTE.yaw, 1),
+  farMinus: lost('yaw', -NOTE.yaw, 1),
+  nearPlus: lost('yaw', NOTE.yaw, 0),
+  nearMinus: lost('yaw', -NOTE.yaw, 0),
+  txKept: Math.floor(Math.min(...[NOTE.tx, -NOTE.tx].flatMap((s) => boxRow('tx', s).kept)) * 100),
   depth0: m('none', 0),
-  depthPlus: m('pitch', 1),
-  depthMinus: m('pitch', -1),
+  depthPlus: m('pitch', NOTE.pitch),
+  depthMinus: m('pitch', -NOTE.pitch),
   objects: COUNTS.objects,
   frames: COUNTS.instances,
   min: COUNTS.minPoints,
@@ -63,7 +68,7 @@ const T = {
     cols: ['Error', `Points kept, under ${N.split} m`, `Points kept, ${N.split} m or more`, `Depth off, under ${N.split} m`, `Depth off, ${N.split} m or more`],
     none: 'none',
     axes: { yaw: 'yaw', pitch: 'pitch', roll: 'roll', tx: 'x (sideways)', ty: 'y (up-down)', tz: 'z (forward)' },
-    note: `A rotation error costs far objects more, in both directions: at 2° of yaw, ${N.farPlus} % and ${N.farMinus} % of a far object’s points leave its box, against ${N.nearPlus} % and ${N.nearMinus} % under ${N.split} m. A 10 cm sideways offset keeps over ${N.txKept} % at both ranges: near and far lose about the same, as the rule says. The depth columns are what this fusion would report: the median distance of every LiDAR point inside the box, compared with the true median of the object’s own points. With the true calibration it is already ${N.depth0} m off for far objects, because a box also holds points of the background. At +1° of pitch it is ${N.depthPlus} m off: the points now inside the box lie on the road or behind the object. That depends on the direction: at −1° it is ${N.depthMinus} m.`,
+    note: `A rotation error costs far objects more, in both directions: at ${N.yaw}° of yaw, ${N.farPlus} % and ${N.farMinus} % of a far object’s points leave its box, against ${N.nearPlus} % and ${N.nearMinus} % under ${N.split} m. A ${N.txCm} cm sideways offset keeps over ${N.txKept} % at both ranges: near and far lose about the same, as the rule says. The depth columns are what this fusion would report: the median distance of every LiDAR point inside the box, compared with the true median of the object’s own points. With the true calibration it is already ${N.depth0} m off for far objects, because a box also holds points of the background. At +${N.pitch}° of pitch it is ${N.depthPlus} m off: the points now inside the box lie on the road or behind the object. That depends on the direction: at −${N.pitch}° it is ${N.depthMinus} m.`,
     data: `Real data: KITTI raw drive ${BOX_DRIVE}, ${N.frames} object-frames of ${N.objects} labelled objects (${N.van} van, ${N.car} car, ${N.cyclist} cyclist, ${N.pedestrian} pedestrian), each with at least ${N.min} LiDAR points. Frames of the same object are not independent, so read this as ${N.objects} objects, not ${N.frames} samples. The camera box is the labelled 3D box projected with the true calibration, which is a perfect detector; a real detector’s boxes are not this exact. The two object widths in the sketch are examples, not measurements.`,
     source: 'camera-lidar-perception runs/box_fusion.json',
   },
@@ -94,7 +99,7 @@ const T = {
     cols: ['誤差', `残った点 (${N.split} m 未満)`, `残った点 (${N.split} m 以上)`, `距離の誤差 (${N.split} m 未満)`, `距離の誤差 (${N.split} m 以上)`],
     none: 'なし',
     axes: { yaw: 'ヨー', pitch: 'ピッチ', roll: 'ロール', tx: 'x (横)', ty: 'y (上下)', tz: 'z (前後)' },
-    note: `回転の誤差は、どちらの向きでも遠い物体に大きく効きます。ヨー 2° では、遠い物体の点の ${N.farPlus} % と ${N.farMinus} % がボックスの外に出ます。${N.split} m 未満では ${N.nearPlus} % と ${N.nearMinus} % です。横に 10 センチずれても、どちらの距離でも ${N.txKept} % より多く残ります。近くても遠くてもほぼ同じで、上の式のとおりです。距離の誤差の列は、このフュージョンが出す値です。ボックスの中に入ったすべての LiDAR 点の距離の中央値を、物体自身の点の中央値と比べます。正しいキャリブレーションでも、遠い物体ではすでに ${N.depth0} m ずれています。ボックスには背景の点も入るからです。ピッチが +1° ずれると ${N.depthPlus} m ずれます。ボックスに入った点が路面や物体の後ろのものになるためです。これは向きで変わり、−1° では ${N.depthMinus} m です。`,
+    note: `回転の誤差は、どちらの向きでも遠い物体に大きく効きます。ヨー ${N.yaw}° では、遠い物体の点の ${N.farPlus} % と ${N.farMinus} % がボックスの外に出ます。${N.split} m 未満では ${N.nearPlus} % と ${N.nearMinus} % です。横に ${N.txCm} センチずれても、どちらの距離でも ${N.txKept} % より多く残ります。近くても遠くてもほぼ同じで、上の式のとおりです。距離の誤差の列は、このフュージョンが出す値です。ボックスの中に入ったすべての LiDAR 点の距離の中央値を、物体自身の点の中央値と比べます。正しいキャリブレーションでも、遠い物体ではすでに ${N.depth0} m ずれています。ボックスには背景の点も入るからです。ピッチが +${N.pitch}° ずれると ${N.depthPlus} m ずれます。ボックスに入った点が路面や物体の後ろのものになるためです。これは向きで変わり、−${N.pitch}° では ${N.depthMinus} m です。`,
     data: `実データ: KITTI raw のドライブ ${BOX_DRIVE}。ラベル付き物体 ${N.objects} 個の、のべ ${N.frames} 個の物体フレーム (バン ${N.van}、乗用車 ${N.car}、自転車 ${N.cyclist}、歩行者 ${N.pedestrian})。それぞれ LiDAR 点が ${N.min} 個以上あります。同じ物体のフレームは独立ではないので、${N.frames} サンプルではなく ${N.objects} 個の物体として読んでください。カメラのボックスは、ラベルの 3D ボックスを正しいキャリブレーションで投影したもの、つまり完全な検出器です。実際の検出器のボックスはここまで正確ではありません。略図の 2 つの物体の幅は例であり、計測値ではありません。`,
     source: 'camera-lidar-perception runs/box_fusion.json',
   },
