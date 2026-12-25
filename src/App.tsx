@@ -8,6 +8,7 @@ import { KeypointChapter } from './KeypointChapter'
 import { MapChapter } from './MapChapter'
 import { PeakChapter } from './PeakChapter'
 import { RealChapter } from './RealChapter'
+import { SearchChapter } from './SearchChapter'
 import { ChapterNav } from './components/ChapterNav'
 import { Overview } from './components/Overview'
 import { Pipeline } from './components/Pipeline'
@@ -30,6 +31,7 @@ const T = {
       int8: 'Shrink the detector',
       fusion: 'One degree off',
       box: 'What the box keeps',
+      search: 'Find the error without labels',
     },
   },
   ja: {
@@ -45,6 +47,7 @@ const T = {
       int8: '検出器を小さくする',
       fusion: '1 度のずれ',
       box: 'ボックスに残る点',
+      search: 'ラベルなしで誤差を探す',
     },
   },
 }
@@ -60,6 +63,7 @@ const CHAPTERS: Record<ChapterId, () => React.JSX.Element> = {
   int8: Int8Chapter,
   fusion: FusionChapter,
   box: BoxChapter,
+  search: SearchChapter,
 }
 
 export default function App() {

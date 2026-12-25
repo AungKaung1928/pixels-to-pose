@@ -6,6 +6,7 @@ import { rows } from '../content/int8'
 import { KP_DEFAULT } from '../content/keypoints'
 import { PEAK_GRID } from '../content/peaks'
 import { realGap } from '../content/real'
+import { RUNS } from '../content/search'
 import { metresPerPixel } from './camera'
 import { measured } from './iou'
 import { heatmap, peaks } from './maxpool'
@@ -58,5 +59,7 @@ export function thumb(id: ChapterId): Thumb {
       return { bars: scale(rowOf('tx', HEADLINE.trans).shift), lit: [FAR] }
     case 'box': // share of a far object's points kept at each measured yaw size; lit: the overview card's size
       return { bars: scale(boxSizes(CARD.axis).map((s) => boxRow(CARD.axis, s).kept[1])), lit: at(boxSizes(CARD.axis).indexOf(CARD.size)) }
+    case 'search': // distance of the pitch optimum from the calibration per drive, last score; lit: the drive predicted first
+      return { bars: scale(RUNS.oriented.map((r) => Math.abs(r.pitch[0]))), lit: at(RUNS.oriented.findIndex((r) => r.first)) }
   }
 }

@@ -27,7 +27,7 @@ describe('chapter count in words', () => {
 
 // The README chapter table quotes the overview card of each chapter; same order as the app.
 describe('README chapter table = overview cards', () => {
-  const lines = readme.split('\n').filter((l) => /^\| \d\. /.test(l))
+  const lines = readme.split('\n').filter((l) => /^\| \d+\. /.test(l))
   it('one row per chapter, each opening with that chapter card value', () => {
     expect(lines).toHaveLength(CHAPTER_IDS.length)
     CHAPTER_IDS.forEach((id, i) => expect(lines[i].split('|')[2].trim().startsWith(VALUE[id])).toBe(true))

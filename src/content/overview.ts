@@ -6,6 +6,7 @@ import { rows, speedup } from './int8'
 import { realGap } from './real'
 import { FAR, HEADLINE, rowOf } from './fusion'
 import { CARD, boxRow, pct } from './box'
+import { CARD as SEARCH } from './search'
 import { metresPerPixel } from '../lib/camera'
 import { measured } from '../lib/iou'
 import type { ChapterId } from '../lib/route'
@@ -26,4 +27,5 @@ export const VALUE: Record<ChapterId, string> = {
   int8: `${speedup(row('fp32'), row('int8-static')).toFixed(1)}×`,
   fusion: `${rowOf('pitch', HEADLINE.rot).shift[FAR].toFixed(1)} px`,
   box: `${pct(boxRow(CARD.axis, CARD.size).kept[1])} %`,
+  search: `${SEARCH.pitch} / ${SEARCH.n}`,
 }

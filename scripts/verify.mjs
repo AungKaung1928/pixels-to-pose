@@ -21,6 +21,7 @@ const CHAPTERS = [
   { id: 'int8', svg: false },
   { id: 'fusion', svg: true },
   { id: 'box', svg: true },
+  { id: 'search', svg: true },
 ]
 
 function findChrome() {

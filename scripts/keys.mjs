@@ -167,15 +167,15 @@ try {
   report('drag hint shown on open, gone after the first slider move', shown.includes('drag') && gone === 'none' ? [] : [`before: ${shown}, after: ${gone}`])
 
   // Play opens the next chapter after one beat (2.4 s), lights its node, and stops on the last chapter.
-  await open('#/fusion')
+  await open('#/box')
   await js(`document.getElementById('pipe-play').click()`)
   await sleep(2800)
   const played = await js(`location.hash + ' ' + document.querySelector('.pipe-node[aria-current="step"]')?.id`)
   await sleep(2800)
   const stopped = await js(`location.hash + ' ' + document.getElementById('pipe-play').getAttribute('aria-pressed')`)
-  report('Play: #/fusion → #/box, lights the detector node, stops on the last chapter', [
-    ...(played === '#/box node-net' ? [] : [`after one beat: ${played}, expected #/box node-net`]),
-    ...(stopped === '#/box false' ? [] : [`after two beats: ${stopped}, expected #/box false`]),
+  report('Play: #/box → #/search, lights the camera node, stops on the last chapter', [
+    ...(played === '#/search node-camera' ? [] : [`after one beat: ${played}, expected #/search node-camera`]),
+    ...(stopped === '#/search false' ? [] : [`after two beats: ${stopped}, expected #/search false`]),
   ])
 
   // Steps: Next three times on chapter 1 reaches step 4, lights the measured-results line, and disables Next.
@@ -189,7 +189,7 @@ try {
 
   // Every Tab stop on every chapter page shows focus: a CSS outline, or the stroke the pipeline nodes draw instead.
   // Tab until focus leaves the page (back to body), so every stop is visited; fail if that takes more than 80 presses.
-  for (const id of ['camera', 'detect', 'keypoints', 'map', 'peaks', 'real', 'int8', 'fusion', 'box']) {
+  for (const id of ['camera', 'detect', 'keypoints', 'map', 'peaks', 'real', 'int8', 'fusion', 'box', 'search']) {
     await open(`#/${id}`)
     const hidden = new Set()
     let stops = 0
@@ -254,6 +254,29 @@ try {
       ...(none ? [] : ['Replay button shown under reduced motion']),
     ])
   }
+
+  // Chapter 10: a drive or a score button redraws the dots and the readout; a drive the new score has no run for
+  // falls back to that score's first drive.
+  await open('#/search')
+  const read = () => js(`[document.querySelectorAll('.sr-dot').length, [...document.querySelectorAll('.readout dd')].slice(0, 2).map((d) => d.textContent).join(' / '), document.querySelector('[id^="sr-drive-"][aria-pressed="true"]').id].join(' | ')`)
+  const click = async (id) => {
+    await js(`document.getElementById('${id}').click()`)
+    await sleep(150)
+  }
+  const opened = await read()
+  await click('sr-drive-0005')
+  const other = await read()
+  await click('sr-score-oriented')
+  await click('sr-drive-0013')
+  const fresh = await read()
+  await click('sr-score-ring')
+  const fallback = await read()
+  report('Search: drive and score buttons redraw the plane; a missing drive falls back to the first', [
+    ...(opened === '8 | −0.85° ± 0.73° / −2.50° ± 0.00° | sr-drive-0001' ? [] : [`on open: ${opened}`]),
+    ...(other !== opened && other.endsWith('sr-drive-0005') ? [] : [`after drive 0005: ${other}`]),
+    ...(fresh.endsWith('sr-drive-0013') ? [] : [`after third score, drive 0013: ${fresh}`]),
+    ...(fallback.endsWith('sr-drive-0005') && fallback !== other ? [] : [`after first score: ${fallback}`]),
+  ])
 
   // Language toggle: clicking 日本語 switches the title and <html lang>, and the choice survives a reload.
   await open('#/map')

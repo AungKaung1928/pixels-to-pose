@@ -3,6 +3,7 @@ import { DEFAULT } from '../content/camera'
 import { VALUE, shift7 } from '../content/overview'
 import { HEADLINE } from '../content/fusion'
 import { CARD } from '../content/box'
+import { CARD as SEARCH, TOL } from '../content/search'
 import { useLang } from '../i18n'
 import { PixelFall } from './PixelFall'
 import { Thumb } from './Thumb'
@@ -12,7 +13,7 @@ import type { ChapterId } from '../lib/route'
 
 const TEXT = {
   en: {
-    intro: 'Course 1, Pixels to Pose: seven steps from camera pixels to a scored pose, then two steps of adding a LiDAR. Each card shows one number, measured except the pixel size (chapter 1, a formula); open a chapter to change the setting behind it.',
+    intro: 'Course 1, Pixels to Pose: seven steps from camera pixels to a scored pose, then three steps of adding a LiDAR. Each card shows one number, measured except the pixel size (chapter 1, a formula); open a chapter to change the setting behind it.',
     note: {
       camera: `width one pixel covers on the cube-centre plane ${DEFAULT.d} m from the lens, ${DEFAULT.res} px (pinhole formula)`,
       detect: 'median error: OpenCV with one fitted scalar → learned',
@@ -23,10 +24,11 @@ const TEXT = {
       int8: 'faster with INT8, one CPU thread',
       fusion: `shift of far LiDAR points in the image for ${HEADLINE.rot}° of pitch error (real KITTI drive)`,
       box: `of a far object’s LiDAR points still land in its camera box at ${CARD.size}° of yaw error (real KITTI drive)`,
+      search: `held-out drives where a label-free search found the pitch calibration within ${TOL.pitch}° (yaw within ${TOL.yaw}°: ${SEARCH.yaw} of ${SEARCH.n}; real KITTI drives)`,
     },
   },
   ja: {
-    intro: 'コース 1「Pixels to Pose」: カメラの画素から評価済みの姿勢までの 7 ステップと、LiDAR を加える 2 ステップ。各カードは数値を 1 つ示します (第 1 章の画素サイズは式から計算、他は計測値)。章を開くと、その数値の設定を変えられます。',
+    intro: 'コース 1「Pixels to Pose」: カメラの画素から評価済みの姿勢までの 7 ステップと、LiDAR を加える 3 ステップ。各カードは数値を 1 つ示します (第 1 章の画素サイズは式から計算、他は計測値)。章を開くと、その数値の設定を変えられます。',
     note: {
       camera: `レンズから ${DEFAULT.d} m のキューブ中心の平面で、${DEFAULT.res} px のとき 1 画素が覆う幅 (ピンホールの式)`,
       detect: '誤差の中央値: スカラー 1 つをフィットした OpenCV → 学習',
@@ -37,6 +39,7 @@ const TEXT = {
       int8: 'INT8 での高速化、CPU 1 スレッド',
       fusion: `ピッチが ${HEADLINE.rot}° ずれたとき、遠い LiDAR 点が画像上で動く量 (KITTI の実データ)`,
       box: `ヨーが ${CARD.size}° ずれたとき、遠い物体の LiDAR 点がカメラのボックスに残る割合 (KITTI の実データ)`,
+      search: `ラベルなしの探索がピッチのキャリブレーションを ${TOL.pitch}° 以内で見つけた、未使用ドライブの数 (ヨーは ${TOL.yaw}° 以内が ${SEARCH.n} 本中 ${SEARCH.yaw} 本、KITTI の実データ)`,
     },
   },
 }

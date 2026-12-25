@@ -16,7 +16,8 @@ describe('neighbours', () => {
     expect(neighbours('map')).toEqual(['keypoints', 'peaks'])
     expect(neighbours('int8')).toEqual(['real', 'fusion'])
     expect(neighbours('fusion')).toEqual(['int8', 'box'])
-    expect(neighbours('box')).toEqual(['fusion', null])
+    expect(neighbours('box')).toEqual(['fusion', 'search'])
+    expect(neighbours('search')).toEqual(['box', null])
   })
   it('walks every chapter exactly once going forward', () => {
     const seen = []

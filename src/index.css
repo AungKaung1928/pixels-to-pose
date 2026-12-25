@@ -1121,3 +1121,27 @@ td.num {
 .fu-table th[scope='row'] {
   white-space: nowrap;
 }
+/* Chapter 10 plane: KITTI's calibration at the crossing of the two centre lines, the open drive's subset optima as
+   ink dots, the other drives' means as rings. */
+.sr-zero {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+.sr-dot {
+  fill: var(--ink);
+  opacity: 0.8;
+}
+.sr-other {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+/* Drive names next to the rings keep a surface-coloured edge, so a grid line or the frame behind stays out of the digits. */
+.sr-name {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
