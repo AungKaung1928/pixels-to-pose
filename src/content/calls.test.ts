@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import src from '../RealCalls.tsx?raw'
 import raw from '../data/real_hope_confusion.json'
-import { CLASSES, IMAGES, MATCH_IOU, MODELS, SCORE, calls, facts, rowsOf } from './calls'
+import { CLASSES, IMAGES, MATCH_IOU, MODELS, SAME_MATCHING, SCORE, calls, facts, rowsOf } from './calls'
 import { COUNTS } from './real'
 
 describe('confusion counts (mujoco-clutter-detect runs/real_hope_confusion.json)', () => {
@@ -31,6 +31,19 @@ describe('confusion counts (mujoco-clutter-detect runs/real_hope_confusion.json)
     const c = calls('sim', 'easy')
     const f = facts(c)
     expect([c.table.cylinder.box, f.found('cylinder'), c.table.sphere.box, f.found('sphere'), c.table.nothing.box, f.nothing]).toEqual([513, 1192, 186, 872, 412, 681])
+  })
+  it('photos, detector trained again on label textures: the second table of the source results page, same matching', () => {
+    const c = calls('real', 'texl')
+    expect(SAME_MATCHING).toBe(true)
+    expect(c.objects).toEqual(calls('real', 'hard').objects)
+    expect(rowsOf(c).map((on) => [on, ...CLASSES.map((cls) => c.table[on][cls])])).toEqual([
+      ['box', 33, 4, 0],
+      ['cylinder', 40, 10, 7],
+      ['ignored', 27, 16, 2],
+      ['nothing', 78, 18, 43],
+    ])
+    const f = facts(c)
+    expect([f.detections, f.nothing, f.found('cylinder')]).toEqual([278, 139, 57])
   })
   it('the photos are the same 50 as in the rest of the chapter: 585 scored objects', () => {
     const c = calls('real', 'easy')

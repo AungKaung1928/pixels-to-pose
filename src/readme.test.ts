@@ -7,6 +7,10 @@ import type { Walkthrough } from './content/pixelFall'
 import { VALUE } from './content/overview'
 import { methods } from './content/detect'
 import { CHAPTER_IDS } from './lib/route'
+import { variant } from './content/softint8'
+import { calls, facts as callFacts } from './content/calls'
+import { ofFp32 } from './content/profile'
+import { at } from './content/pitchwhy'
 
 // The README's headline number is the soft-argmax row of the chapter 2 table; the two must not drift apart.
 describe('README headline number', () => {
@@ -31,6 +35,16 @@ describe('README chapter table = overview cards', () => {
   it('one row per chapter, each opening with that chapter card value', () => {
     expect(lines).toHaveLength(CHAPTER_IDS.length)
     CHAPTER_IDS.forEach((id, i) => expect(lines[i].split('|')[2].trim().startsWith(VALUE[id])).toBe(true))
+  })
+  it('rows 3, 6, 7 and 8: the second fact of each row is the chapter’s own value', () => {
+    const mm = (id: 'all' | 'head') => variant(id).medianMm.toFixed(2)
+    expect(lines[2]).toContain(`as 8-bit integers the same network gets ${mm('all')} mm, worse than the OpenCV baseline; ${mm('head')} mm with the soft-argmax kept in float`)
+    const photo = calls('real', 'hard')
+    expect(lines[5]).toContain(`${callFacts(photo).called('box')} of the ${photo.detections} confident detections are called box, ${photo.table.nothing.box} of them on no object`)
+    const pc = (v: number) => Math.round(v * 100)
+    expect(lines[6]).toContain(`leaves ${pc(ofFp32('prune50', 'macs'))} % of the multiply-adds and still ${pc(ofFp32('prune50', 'ms'))} % of the time`)
+    expect(lines[7]).toContain(`sees +1° in ${pc(at(1).worse)} % of frames and −1° in ${pc(at(-1).worse)} %`)
+    expect(at(-1).score).toBeLessThan(at(0).score)
   })
   it('chapter 2 row: OpenCV median without the fitted scalar', () => {
     expect(lines[1]).toContain(`OpenCV without it: ${methods.find((m) => m.id === 'sat')!.median.toFixed(2)} mm`)
