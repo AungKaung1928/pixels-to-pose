@@ -16,7 +16,7 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | Ask for a coordinate | `#/keypoints` | title, SVG plot (last part: table of the network in 8-bit integers with different parts kept in float) |
 | What mAP sees | `#/map` | title, SVG box overlap |
 | Max-pool is the NMS | `#/peaks` | title, SVG peak grid |
-| Same detector, real photos | `#/real` | title, a table or control; keys.mjs: the image and model buttons swap the table of where confident detections land |
+| Same detector, real photos | `#/real` | title, a table or control; keys.mjs: the image and model buttons swap the table of where confident detections land; a table of image statistics (detail, saturation, noise) for the photos and each sim look |
 | Shrink the detector | `#/int8` | title, a table or control (last part: per-operator profile of four variants) |
 | One degree off | `#/fusion` | title, SVG plot (formula line, measured depth-range means); last part: table of the edge-score change by height above the ground |
 | What the box keeps | `#/box` | title, SVG sketch (camera box to scale, points after the error) |

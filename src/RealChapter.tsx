@@ -4,6 +4,7 @@ import { Replay } from './components/Replay'
 import { useAutoplay } from './lib/autoplay'
 import { THRESHOLDS } from './lib/iou'
 import { RealCalls } from './RealCalls'
+import { RealDetail } from './RealDetail'
 import { useLang } from './i18n'
 
 const T = {
@@ -167,6 +168,7 @@ export function RealChapter() {
         </div>
         <p className="muted">{t.whyNote}</p>
         <RealCalls />
+        <RealDetail />
         <h2>{t.retrain}</h2>
         <div className="table-scroll">
           <table>

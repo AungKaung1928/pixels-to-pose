@@ -209,6 +209,11 @@
     "commit": "381783adacbc73c4e05a8d4dc9c9a118a99c35c1",
     "path": "runs/real_hope_texl.json"
   },
+  "render_detail.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "f9a0131db3458914961f63f322336609e8d06c84",
+    "path": "runs/render_detail.json"
+  },
   "sanity_ap.json": {
     "repo": "AungKaung1928/mujoco-clutter-detect",
     "commit": "07a11bb7d95d2a452f35104dc98d7097d92afcb4",
