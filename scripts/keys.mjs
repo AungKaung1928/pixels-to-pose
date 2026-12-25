@@ -294,6 +294,20 @@ try {
     ...(g2 === '2.0° | 0.73 m | 3.6× | 6.6 m' && here === '#/ground 21' ? [] : [`after arrow right: ${g2} at ${here}`]),
   ])
 
+  // Chapter 6, where the detections land: the image and model buttons swap the count table and its readout.
+  await open('#/real')
+  const landed = () => js(`[document.querySelectorAll('#calls-table tbody tr').length, [...document.querySelectorAll('#calls-readout dd')].map((d) => d.textContent).join(' / ')].join(' | ')`)
+  const onPhotos = await landed()
+  await click('calls-images-sim')
+  const onRenders = await landed()
+  await click('calls-model-easy')
+  const fixedLook = await landed()
+  report('Real: image and model buttons swap the table of where detections land', [
+    ...(onPhotos === '4 | 398 / 34 (9 %) / 299 (75 %) / 353 (89 %)' ? [] : [`photos: ${onPhotos}`]),
+    ...(onRenders.startsWith('4 | 8,982 / 8,937 (99 %)') ? [] : [`renders: ${onRenders}`]),
+    ...(fixedLook.startsWith('4 | 4,158 / ') && fixedLook !== onRenders ? [] : [`fixed-look model: ${fixedLook}`]),
+  ])
+
   // Language toggle: clicking 日本語 switches the title and <html lang>, and the choice survives a reload.
   await open('#/map')
   const enTitle = await js(`document.querySelector('h1').textContent`)

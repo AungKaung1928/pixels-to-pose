@@ -149,6 +149,11 @@
     "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
     "path": "runs/real_hope.json"
   },
+  "real_hope_confusion.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "f9a0131db3458914961f63f322336609e8d06c84",
+    "path": "runs/real_hope_confusion.json"
+  },
   "real_hope_gap.json": {
     "repo": "AungKaung1928/mujoco-clutter-detect",
     "commit": "6f584a0a3d61b8c0fce3f02da53c6a37d7b511e8",

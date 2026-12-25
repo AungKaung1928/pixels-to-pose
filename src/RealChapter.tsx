@@ -3,6 +3,7 @@ import { COUNTS, RETRAIN_CI, RETRAIN_TEXTURED, TEX_RENDERS, realGap, retrain, wh
 import { Replay } from './components/Replay'
 import { useAutoplay } from './lib/autoplay'
 import { THRESHOLDS } from './lib/iou'
+import { RealCalls } from './RealCalls'
 import { useLang } from './i18n'
 
 const T = {
@@ -165,6 +166,7 @@ export function RealChapter() {
           </table>
         </div>
         <p className="muted">{t.whyNote}</p>
+        <RealCalls />
         <h2>{t.retrain}</h2>
         <div className="table-scroll">
           <table>

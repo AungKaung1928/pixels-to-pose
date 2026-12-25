@@ -12,11 +12,11 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | Pipeline diagram on every chapter | top of `#/<chapter>`: Camera → Image → Detector → Heatmap → Peak pick → Coordinates → mAP, one hue per part type, legend once | exactly one node lit; caption names the chapter; Back/Next open the chapters before and after (wrapping); Play present; not on the overview |
 | One chapter per screen | `#/<chapter>` | that chapter alone in `main`; all 11 routes show 11 different titles |
 | How big is one pixel? | `#/camera` | title, a table or control |
-| Classical or learned? | `#/detect` | title, a table or control |
+| Classical or learned? | `#/detect` | title, a table or control (second part: strip plot and table of five training seeds) |
 | Ask for a coordinate | `#/keypoints` | title, SVG plot |
 | What mAP sees | `#/map` | title, SVG box overlap |
 | Max-pool is the NMS | `#/peaks` | title, SVG peak grid |
-| Same detector, real photos | `#/real` | title, a table or control |
+| Same detector, real photos | `#/real` | title, a table or control; keys.mjs: the image and model buttons swap the table of where confident detections land |
 | Shrink the detector | `#/int8` | title, a table or control |
 | One degree off | `#/fusion` | title, SVG plot (formula line, measured depth-range means) |
 | What the box keeps | `#/box` | title, SVG sketch (camera box to scale, points after the error) |
