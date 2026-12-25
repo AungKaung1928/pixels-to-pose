@@ -17,15 +17,16 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | What mAP sees | `#/map` | title, SVG box overlap |
 | Max-pool is the NMS | `#/peaks` | title, SVG peak grid |
 | Same detector, real photos | `#/real` | title, a table or control; keys.mjs: the image and model buttons swap the table of where confident detections land |
-| Shrink the detector | `#/int8` | title, a table or control |
+| Shrink the detector | `#/int8` | title, a table or control (last part: per-operator profile of four variants) |
 | One degree off | `#/fusion` | title, SVG plot (formula line, measured depth-range means) |
 | What the box keeps | `#/box` | title, SVG sketch (camera box to scale, points after the error) |
 | Find the error without labels | `#/search` | title, SVG plane (subset optima of the open drive, prediction frame, other drives' means); keys.mjs: choosing a score and a drive changes the dots and the readout |
 | Where is the ground? | `#/ground` | title, SVG side view (level cut, ground at the fitted tilt, the stretch where ground passes the cut); keys.mjs: a scan button changes the tilt, arrows on the distance slider change the rise |
 | Bottom Back / Next | end of every chapter, and the arrow keys (not while a slider has focus) | links open the chapter before/after, the overview past either end; Next names the next chapter by number |
 | Phone contents row | ≤ 600 px: one sideways row, open chapter scrolled into view and underlined | covered by the 390 px width check |
-| English / Japanese | header buttons, browser language | every chapter title differs between `en` and `ja` |
+| English / Japanese | header buttons, browser language | every chapter title differs between `en` and `ja`; each number with a decimal point or three or more digits appears equally often on both pages (overview and every chapter) |
 | Phone width | 390 px | no sideways page scroll on the overview or any chapter, either language |
+| Tablet width | 768 px | no sideways page scroll on the overview or any chapter (English) |
 | No runtime errors | whole page | no console errors in either language |
 | Figures move on their own | every chapter, within 1 s, no click; any key or pointer stops; Replay restarts (Real, Map, Peaks, Keypoints); none under reduced motion | verify.mjs: slider value still / after 1 s; keys.mjs: key stops, Replay restarts, Int8 bars animate, no Replay under reduced motion |
 | Visible keyboard focus | every Tab stop on all 11 chapters | keys.mjs tabs each chapter until focus leaves the page |

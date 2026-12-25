@@ -104,6 +104,11 @@
     "commit": "3c75d1627853c60af987def0a89e08c305b470e6",
     "path": "runs/edge_vs_classical.json"
   },
+  "int8/op_profile.json": {
+    "repo": "AungKaung1928/mujoco-clutter-detect",
+    "commit": "f9a0131db3458914961f63f322336609e8d06c84",
+    "path": "runs/op_profile.json"
+  },
   "int8/prune_25.json": {
     "repo": "AungKaung1928/mujoco-clutter-detect",
     "commit": "3c75d1627853c60af987def0a89e08c305b470e6",

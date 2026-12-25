@@ -97,10 +97,10 @@ mkdirSync(OUT, { recursive: true })
 // Phone width: headless Chrome cannot open a 390 px window on every platform, so a same-origin page holds the
 // site (at the frame page's own hash) in a 390 px frame and prints the page's scroll width next to the frame's width, naming the element that
 // sticks out furthest on overflow.
-const FRAME = join(ROOT, 'dist', '_frame.html')
-writeFileSync(
-  FRAME,
-  `<!doctype html><body style="margin:0"><iframe id="f" style="width:390px;height:844px;border:0"></iframe><script>
+// The same frame page at tablet width (768 px): between the phone layout and the desktop one, where two-column blocks start.
+const FRAMES = { 390: join(ROOT, 'dist', '_frame.html'), 768: join(ROOT, 'dist', '_frame768.html') }
+const framePage = (w, h) =>
+  `<!doctype html><body style="margin:0"><iframe id="f" style="width:${w}px;height:${h}px;border:0"></iframe><script>
 const f = document.getElementById('f')
 f.onload = () => setTimeout(() => {
   const w = f.contentWindow
@@ -120,8 +120,9 @@ f.onload = () => setTimeout(() => {
   document.body.append('PHONE ' + d.scrollWidth + ' ' + d.clientWidth + ' ' + who + ' ')
 }, 1000)
 f.src = '/' + location.hash
-</script>`,
-)
+</script>`
+writeFileSync(FRAMES[390], framePage(390, 844))
+writeFileSync(FRAMES[768], framePage(768, 1024))
 const server = await startServer()
 let failed = 0
 let pages = 0
@@ -131,10 +132,10 @@ const report = (name, bad) => {
   console.log(`${bad.length ? 'FAIL' : 'ok  '} ${name}${bad.length ? '\n     ' + bad.join('\n     ') : ''}`)
 }
 
-const phone = (hash, lang) => {
-  const p = load('_frame.html' + hash, { lang, shot: lang === 'en' ? `${hash.slice(2) || 'overview'}-phone.png` : undefined })
+const phone = (hash, lang, w = 390) => {
+  const p = load((w === 390 ? '_frame.html' : `_frame${w}.html`) + hash, { lang, shot: lang === 'en' && w === 390 ? `${hash.slice(2) || 'overview'}-phone.png` : undefined })
   const m = p.dom.match(/PHONE (\d+) (\d+) ([^ ]*)/)
-  if (!m) return ['390 px frame not measured']
+  if (!m) return [`${w} px frame not measured`]
   return Number(m[1]) > Number(m[2]) ? [`page is ${m[1]} px wide in a ${m[2]} px frame (sticks out furthest: ${m[3]})`] : []
 }
 // Contents list: one link per chapter, in order.
@@ -146,11 +147,26 @@ const englishLines = (dom) =>
     .map((x) => x.replace(/&[a-z]+;/g, ' ').trim())
     .filter((x) => /[A-Za-z]+(?: [A-Za-z]+){3,}/.test(x) && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(x))
 
+// Measured values read the same in both languages: each number with a decimal point or three or more digits is on
+// the English and the Japanese page the same number of times (figures aside: their tick labels are not translated text).
+const numbers = (dom) => {
+  const seen = new Map()
+  const text = mainOf(dom).replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ')
+  for (const v of text.match(/\d+(?:,\d{3})+(?:\.\d+)?|\d+\.\d+|\d{3,}/g) ?? []) seen.set(v, (seen.get(v) ?? 0) + 1)
+  return seen
+}
+const parity = (enDom, jaDom) => {
+  const [e, j] = [numbers(enDom), numbers(jaDom)]
+  const off = [...new Set([...e.keys(), ...j.keys()])].filter((v) => e.get(v) !== j.get(v)).map((v) => `${v} (en ${e.get(v) ?? 0}, ja ${j.get(v) ?? 0})`)
+  return off.length ? [`numbers differ between English and Japanese: ${off.slice(0, 8).join(', ')}`] : []
+}
+
 const contents = (dom) => {
   const links = [...dom.matchAll(/<a href="#\/([\w-]+)"/g)].map((m) => m[1])
   return links.join() === CHAPTERS.map((c) => c.id).join() ? [] : [`contents links ${links.join()}`]
 }
 
+const overviewDom = {}
 try {
   // Overview: the empty hash, "#/" and an unknown chapter all land on it.
   for (const lang of ['en', 'ja']) {
@@ -173,12 +189,15 @@ try {
       if ((fall.match(/<button id="fall-\w+" type="button" aria-current="step"/g) ?? []).length !== 1) bad.push('Pixel Fall does not light exactly one step')
       if ((fall.match(/id="fall-scene-\d"/g) ?? []).length !== 3) bad.push('Pixel Fall does not offer three pictures')
       if (lang === 'ja') for (const line of englishLines(p.dom)) bad.push(`English left on the Japanese overview: "${line.slice(0, 80)}"`)
+      if (!hash) overviewDom[lang] = p.dom
       report(`overview at "${hash}" (${lang})`, bad)
     }
     report(`overview at 390 px (${lang})`, phone('', lang))
+    if (lang === 'en') report('overview at 768 px (en)', phone('', lang, 768))
     const still = load('', { lang, reduce: true }).dom.match(/class="fall-stage" data-step="(\w+)" data-pos="([\d.]+)"/)
     report(`Pixel Fall under reduced motion opens on the answer (${lang})`, still?.[1] === 'check' && still[2] === '7.00' ? [] : [`got ${still?.[0] ?? 'no figure'}`])
   }
+  report('overview: numbers equal in English and Japanese', parity(overviewDom.en, overviewDom.ja))
   const titles = []
   for (const ch of CHAPTERS) {
     const hash = `#/${ch.id}`
@@ -220,6 +239,7 @@ try {
     for (const line of englishLines(ja.dom)) bad.push(`English left on the Japanese page: "${line.slice(0, 80)}"`)
     if (!/<html lang="ja"/.test(ja.dom)) bad.push('Japanese page does not set <html lang="ja">')
     if (h1Of(mainOf(ja.dom)) === h1Of(e)) bad.push(`title not translated in ja: "${h1Of(e)}"`)
+    bad.push(...parity(en.dom, ja.dom))
     // Pipeline diagram: exactly one node lit, the caption names this chapter, Back/Next open the chapters around it.
     const i = CHAPTERS.indexOf(ch)
     const lit = en.dom.match(/class="pipe-node k-\w+ on"[^>]*aria-current="step"/g) ?? []
@@ -239,12 +259,13 @@ try {
     titles.push(h1Of(e))
     report(hash, bad)
     for (const lang of ['en', 'ja']) report(`${hash} at 390 px (${lang})`, phone(hash, lang))
+    report(`${hash} at 768 px (en)`, phone(hash, 'en', 768))
   }
   // Each route opens its own chapter: a route wired to another chapter's component repeats that title.
   report('every chapter route shows its own title', new Set(titles).size === CHAPTERS.length ? [] : [`titles: ${titles.join(' | ')}`])
 } finally {
   server.kill()
-  rmSync(FRAME, { force: true })
+  for (const f of Object.values(FRAMES)) rmSync(f, { force: true })
 }
 
 console.log(`${pages - failed}/${pages} checks passed, screenshots in verify-out/`)

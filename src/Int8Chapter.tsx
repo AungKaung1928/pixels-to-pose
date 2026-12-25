@@ -1,6 +1,17 @@
 import { useState } from 'react'
 import { rows, source } from './content/int8'
+import { PROFILE, ofFp32, prof, profile } from './content/profile'
 import { useLang } from './i18n'
+
+const share = (v: number) => Math.round(v * 100)
+const P = {
+  conv: share(prof('fp32').convShare),
+  pruneMacs: share(ofFp32('prune50', 'macs')),
+  pruneMs: share(ofFp32('prune50', 'ms')),
+  int8Ms: share(ofFp32('int8-static', 'ms')),
+  images: PROFILE.images,
+  ort: PROFILE.ort,
+}
 
 const T = {
   en: {
@@ -16,6 +27,11 @@ const T = {
     noValue: 'not measured',
     table: 'All variants',
     cols: ['Variant', 'mAP@[.5:.95]', 'ms, 1 thread', 'ms, 4 threads', 'MB'],
+    profTitle: 'Where the time goes, one thread',
+    profCols: ['Variant', 'ms per image', 'Time of fp32', 'Time in convolutions', 'Multiply-adds of fp32'],
+    profNames: { fp32: 'fp32 detector', prune50: 'Pruned 50 % of channels', 'int8-static': 'INT8 static', 'int8-dynamic': 'INT8 dynamic' },
+    profNote: `Profiled per operator: convolutions take ${P.conv} % of the fp32 detector’s time, so nothing else is worth tuning. Pruning half the channels leaves ${P.pruneMacs} % of the multiply-adds and still ${P.pruneMs} % of the time, because the narrower convolutions run less efficiently. Static INT8 keeps every channel and runs in ${P.int8Ms} % of the time. This is a separate session from the table above (${P.images} images, ONNX Runtime ${P.ort}), so its times differ a little. The profiler counts multiply-adds only for float convolutions.`,
+    profSource: 'mujoco-clutter-detect runs/op_profile.json',
     caveat:
       'Simulated cluttered table, 2000 validation images, 8992 objects; one training seed (0), validation images rendered from a separate seed. Model time only, batch 1, one idle x86 CPU; decoding adds 0.18 ms. Not measured on a Jetson or any accelerator. The classical time comes from another session: timed together in one Python process, classical took 1.80 ms, INT8 1.56 ms as a model and 1.94 ms end to end, so in Python INT8 wins as a model but not end to end. With the same INT8 graph and the decode written in C++, INT8 end to end was under the classical pipeline in all six timing runs, by 0.5–7.8 %.',
   },
@@ -32,6 +48,11 @@ const T = {
     noValue: '未計測',
     table: 'すべての構成',
     cols: ['構成', 'mAP@[.5:.95]', 'ms (1 スレッド)', 'ms (4 スレッド)', 'MB'],
+    profTitle: '時間の内訳 (1 スレッド)',
+    profCols: ['構成', '画像 1 枚の ms', 'fp32 に対する時間', '畳み込みの時間', 'fp32 に対する積和演算'],
+    profNames: { fp32: 'fp32 検出器', prune50: 'チャネル 50 % を枝刈り', 'int8-static': 'INT8 静的', 'int8-dynamic': 'INT8 動的' },
+    profNote: `演算子ごとに計測すると、fp32 検出器の時間の ${P.conv} % は畳み込みです。他の部分を調整しても意味がありません。チャネルの半分を枝刈りすると、積和演算は ${P.pruneMacs} % に減りますが、時間は ${P.pruneMs} % 残ります。幅の狭い畳み込みは効率が落ちるためです。静的 INT8 はチャネルをすべて残したまま、${P.int8Ms} % の時間で動きます。これは上の表とは別のセッションでの計測 (画像 ${P.images} 枚、ONNX Runtime ${P.ort}) なので、時間は少し違います。プロファイラが積和演算を数えるのは、浮動小数点の畳み込みだけです。`,
+    profSource: 'mujoco-clutter-detect runs/op_profile.json',
     caveat:
       'シミュレーションの散らかったテーブル、検証画像 2000 枚、物体 8992 個。学習シードは 1 つ (0)、検証画像は別のシードで生成しています。モデル時間のみ、バッチ 1、アイドル状態の x86 CPU 1 台。デコードに 0.18 ms 加わります。Jetson やアクセラレータでは計測していません。古典的手法の時間は別のセッションで計測したものです。1 つの Python プロセスで同時に計測すると、古典的手法 1.80 ms、INT8 はモデルのみで 1.56 ms、end-to-end で 1.94 ms でした。Python では INT8 はモデル単体では速いものの、end-to-end では古典的手法より遅くなります。同じ INT8 グラフでデコードを C++ で書くと、6 回の計測すべてで INT8 の end-to-end は古典的手法より速く、差は 0.5–7.8 % でした。',
   },
@@ -112,6 +133,37 @@ export function Int8Chapter() {
       <p className="muted">
         <a href={source.ref} lang="en">
           {source.label}
+        </a>
+      </p>
+      <h2>{t.profTitle}</h2>
+      <div className="table-scroll">
+        <table className="fu-table">
+          <thead>
+            <tr>
+              {t.profCols.map((c, i) => (
+                <th key={c} scope="col" className={i ? 'num' : undefined}>
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {profile.map((r) => (
+              <tr key={r.id}>
+                <th scope="row">{t.profNames[r.id]}</th>
+                <td className="num">{r.ms.toFixed(2)}</td>
+                <td className="num">{share(ofFp32(r.id, 'ms'))} %</td>
+                <td className="num">{share(r.convShare)} %</td>
+                <td className="num">{r.macs === null ? '—' : `${share(ofFp32(r.id, 'macs'))} %`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted">{t.profNote}</p>
+      <p className="muted">
+        <a href={source.ref} lang="en">
+          {t.profSource}
         </a>
       </p>
     </section>
