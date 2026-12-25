@@ -35,6 +35,8 @@ export const FACTS = {
   closed: (cell('easy', 'photo').score.hard - cell('easy', 'none').score.hard) / gap, // share of the gap photometric augmentation closes
   onTop: cell('hard', 'photo').score.hard - cell('hard', 'none').score.hard, // photometric augmentation added to randomisation
   onTopTime: cell('hard', 'photo').trainS / cell('hard', 'none').trainS - 1,
+  geomRandomised: cell('hard', 'geom').score.hard,
+  geomOnTop: cell('hard', 'geom').score.hard - cell('hard', 'none').score.hard, // geometric augmentation added to randomisation
   back: cell('hard', 'none').score.hard - cell('hard', 'none').score.easy, // randomised model taken to the fixed look
   forth: cell('easy', 'none').score.easy - cell('easy', 'none').score.hard,
   foundFixed: cell('easy', 'none').found.hard,

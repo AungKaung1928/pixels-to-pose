@@ -41,6 +41,9 @@ describe('ablation run file (mujoco-clutter-detect runs/ablation.json)', () => {
     expect(FACTS.forth.toFixed(2)).toBe('0.75')
     expect(Math.round(FACTS.foundFixed * 100)).toBe(29)
     expect(FACTS.geom.toFixed(2)).toBe('0.18')
+    expect([FACTS.randomised.toFixed(4), FACTS.geomRandomised.toFixed(4), FACTS.geomOnTop.toFixed(3)]).toEqual(['0.8735', '0.8893', '0.016'])
+    expect(FACTS.geomOnTop).toBe(raw['hard/geom'].mAP - raw['hard/none'].mAP)
+    expect(FACTS.geomOnTop).toBeGreaterThan(0.01) // the line the caveat names
   })
   it('card and README row', () => {
     expect(CARD).toEqual(['0.15', '0.52'])
@@ -50,5 +53,9 @@ describe('ablation run file (mujoco-clutter-detect runs/ablation.json)', () => {
   it('both languages are written from the same values', () => {
     expect(src).toContain('adds ${N.onTop} for ${N.onTopTime} % more training time')
     expect(src).toContain('増えるのは ${N.onTop} で、学習時間は ${N.onTopTime} % 延びます')
+    expect(src).toContain('adds ${N.geomOnTop} there (${N.randomised4} → ${N.geomRandomised} in the table)')
+    expect(src).toContain('そこで ${N.geomOnTop} 増やします (表の ${N.randomised4} → ${N.geomRandomised})')
+    expect(src).not.toContain('by one amount')
+    expect(src).not.toContain('同じ量だけ')
   })
 })
