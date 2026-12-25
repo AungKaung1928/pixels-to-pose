@@ -3,6 +3,7 @@ import { Marks } from './components/Marks'
 import { THRESHOLDS, iouShift, measured, passedThresholds } from './lib/iou'
 import { Replay } from './components/Replay'
 import { useAutoplay } from './lib/autoplay'
+import { MapHidden } from './MapHidden'
 import { useLang } from './i18n'
 
 const W = 28 // px, median object side in the clutter-detect validation set
@@ -119,6 +120,7 @@ export function MapChapter() {
           </a>
         </p>
       </section>
+      <MapHidden />
     </>
   )
 }

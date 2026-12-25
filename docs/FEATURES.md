@@ -14,7 +14,7 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | How big is one pixel? | `#/camera` | title, a table or control |
 | Classical or learned? | `#/detect` | title, a table or control (then a table of the same methods on the fixed look; last part: strip plot and table of five training seeds) |
 | Ask for a coordinate | `#/keypoints` | title, SVG plot (last part: table of the network in 8-bit integers with different parts kept in float) |
-| What mAP sees | `#/map` | title, SVG box overlap |
+| What mAP sees | `#/map` | title, SVG box overlap (last part: table of AP per class and recall by visibility, classical against learned) |
 | Max-pool is the NMS | `#/peaks` | title, SVG peak grid |
 | Same detector, real photos | `#/real` | title, a table or control; keys.mjs: the image and model buttons swap the table of where confident detections land; a table of image statistics (detail, saturation, noise) for the photos and each sim look |
 | Shrink the detector | `#/int8` | title, a table or control (then a table of three calibration methods; last part: per-operator profile of four variants) |
