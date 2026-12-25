@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MEASURED_SILHOUETTE } from '../content/camera'
+import { MEASURED_SILHOUETTE, SILHOUETTE_FILE } from '../content/camera'
 import { averagedFloor, metresPerPixel, silhouettePixels, topFacePixels } from './camera'
 
 describe('pinhole numbers match mujoco-cube-pose-cnn README', () => {
@@ -9,8 +9,16 @@ describe('pinhole numbers match mujoco-cube-pose-cnn README', () => {
     expect(1 / m).toBeCloseTo(367.9, 0)
   })
   // The camera sees the top face, 3 cm nearer the lens than the cube centre. Counted on the 2,000 `easy`
-  // validation images of mujoco-cube-pose-cnn with the red mask of baseline_cv.py (2026-12-24):
-  // 532 to 656 pixels, median 576. The centre-plane count (about 487) is outside that range.
+  // validation images of mujoco-cube-pose-cnn (runs/silhouette_pixels.json): 562 to 608 pixels, median 584.
+  // The centre-plane count (about 487) is outside that range.
+  it('the counted range is the run file’s, and the file’s own pinhole numbers are this module’s', () => {
+    expect(MEASURED_SILHOUETTE).toEqual({ images: 2000, min: 562, median: 584, max: 608 })
+    expect([SILHOUETTE_FILE.regime, SILHOUETTE_FILE.split]).toEqual(['easy', 'val'])
+    expect(m * 1000).toBeCloseTo(SILHOUETTE_FILE.mm_per_px, 3)
+    expect(silhouettePixels(0.06, m)).toBeCloseTo(SILHOUETTE_FILE.pinhole_px2.at_cube_centre_plane, 0)
+    expect(topFacePixels(0.06, 0.42, 45, 128)).toBeCloseTo(SILHOUETTE_FILE.pinhole_px2.top_face, 0)
+    expect(averagedFloor(m, MEASURED_SILHOUETTE.median) * 1000).toBeCloseTo(SILHOUETTE_FILE.sqrt_n_floor_mm.with_median, 3)
+  })
   it('the top face of the 6 cm cube covers about 565 pixels, inside the range counted on the renders', () => {
     const n = topFacePixels(0.06, 0.42, 45, 128)
     expect(Math.round(n)).toBe(565)

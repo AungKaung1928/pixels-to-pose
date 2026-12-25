@@ -34,7 +34,7 @@ const T = {
       'At the measured setting both methods land below one pixel.',
     ],
     note: `After averaging = pixel size / √(pixels covered). It is a rule of thumb for independent pixel errors, not a hard limit; lighting, blur and the method add their own error. The camera sees the top face, 3 cm nearer the lens than the cube centre, so the face is counted at its own distance. On the ${SEEN.images.toLocaleString('en')} rendered validation images the cube covers ${SEEN.min} to ${SEEN.max} pixels (median ${SEEN.median}); the side faces show when the cube is off centre.`,
-    source: 'mujoco-cube-pose-cnn docs/RESULTS.md (task definition, results) and scene.xml camera `top`',
+    source: 'mujoco-cube-pose-cnn docs/RESULTS.md (task definition, results), runs/silhouette_pixels.json and scene.xml camera `top`',
   },
   ja: {
     eyebrow: 'カメラモデル',
@@ -59,7 +59,7 @@ const T = {
       '計測した設定では、2 つの手法はどちらも 1 ピクセルより小さい誤差です。',
     ],
     note: `平均した後 = ピクセルの大きさ / √(覆うピクセル数)。独立したピクセル誤差に対する目安で、厳密な限界ではありません。照明、ぼけ、手法そのものの誤差は別に加わります。カメラに見えるのは上面で、キューブ中心より 3 cm レンズに近いので、上面はその距離で数えます。レンダリングした検証画像 ${SEEN.images.toLocaleString('en')} 枚では、キューブは ${SEEN.min}〜${SEEN.max} ピクセル (中央値 ${SEEN.median}) を覆います。中心から外れると側面も見えるためです。`,
-    source: 'mujoco-cube-pose-cnn docs/RESULTS.md (タスク定義と結果)、scene.xml のカメラ `top`',
+    source: 'mujoco-cube-pose-cnn docs/RESULTS.md (タスク定義と結果)、runs/silhouette_pixels.json、scene.xml のカメラ `top`',
   },
 }
 
