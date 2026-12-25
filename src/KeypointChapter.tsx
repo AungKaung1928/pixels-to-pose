@@ -3,6 +3,7 @@ import { argmax, blob, softArgmax, softmax } from './lib/softargmax'
 import { HEADS, KP_DEFAULT } from './content/keypoints'
 import { Replay } from './components/Replay'
 import { useAutoplay } from './lib/autoplay'
+import { KeypointInt8 } from './KeypointInt8'
 import { useLang } from './i18n'
 
 const N = KP_DEFAULT.cells
@@ -155,6 +156,7 @@ export function KeypointChapter() {
           </a>
         </p>
       </section>
+      <KeypointInt8 />
     </>
   )
 }

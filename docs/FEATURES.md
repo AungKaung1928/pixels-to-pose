@@ -13,7 +13,7 @@ when any item is broken. Screenshots land in `verify-out/` (not committed).
 | One chapter per screen | `#/<chapter>` | that chapter alone in `main`; all 12 routes show 12 different titles |
 | How big is one pixel? | `#/camera` | title, a table or control |
 | Classical or learned? | `#/detect` | title, a table or control (second part: strip plot and table of five training seeds) |
-| Ask for a coordinate | `#/keypoints` | title, SVG plot |
+| Ask for a coordinate | `#/keypoints` | title, SVG plot (last part: table of the network in 8-bit integers with different parts kept in float) |
 | What mAP sees | `#/map` | title, SVG box overlap |
 | Max-pool is the NMS | `#/peaks` | title, SVG peak grid |
 | Same detector, real photos | `#/real` | title, a table or control; keys.mjs: the image and model buttons swap the table of where confident detections land |
